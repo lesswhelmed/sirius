@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Instrument_Serif, JetBrains_Mono, Newsreader } from "next/font/google";
 import "./tailwind.css";
 import { SITE_NAME, SITE_URL } from "../lib/site";
+import { APP_STORE_ID } from "../lib/app-store";
 import { ThemeProvider } from "./_theme/theme-provider";
 import { ThemeScript } from "./_theme/theme-script";
 
@@ -34,6 +35,9 @@ export const metadata: Metadata = {
   description:
     "Lesswhelmed is the life-context engine. Capture anything — links, photos, notes, repos, videos, documents, even voice memos — and AI drafts a clean, organized post you review and keep. Every capture becomes private context about your life. Private by default, yours to export.",
   applicationName: SITE_NAME,
+  // iOS Safari Smart App Banner: shows Apple's own "GET"/"Open" bar site-wide.
+  // Every other iOS browser gets the custom <AppStoreBar/> instead.
+  itunes: { appId: APP_STORE_ID },
 };
 
 export default function RootLayout({
