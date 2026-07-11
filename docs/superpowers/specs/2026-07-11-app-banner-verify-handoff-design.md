@@ -106,8 +106,12 @@ systematic-debugging and fix; the fix is in-scope for this work. On-device
 
 ## Part 3 — Universal Links
 
-So `https://lesswhelmed.com/email-verified` (from the verification email
-redirect, or any future scoped path) opens the app directly when installed.
+So tapping the verification email on an iPhone with the app installed opens
+the app directly. **Correction to the original approval (user-approved
+2026-07-11):** iOS Universal Links do NOT fire on HTTP redirects — only on
+direct link taps. The emailed link points at `/api/auth/verify-email?token=…`
+(which 302s to the callback), so the AASA must scope the VERIFY ENDPOINT
+itself, not `/email-verified`.
 
 - **AASA route** (`.well-known/apple-app-site-association/route.ts`): add an
   `applinks` block alongside `webcredentials`:
@@ -118,28 +122,39 @@ redirect, or any future scoped path) opens the app directly when installed.
       "details": [
         {
           "appIDs": ["L7U86T3YRV.dev.copt.sirius"],
-          "components": [{ "/": "/email-verified", "comment": "verify handoff" }]
+          "components": [
+            { "/": "/api/auth/verify-email", "comment": "verification email tap opens the app" }
+          ]
         }
       ]
     }
   }
   ```
 
-  Scope is deliberately narrow (`/email-verified` only); extensible later to
-  `/u/*` invites and `/listing/*`.
+  Scope is deliberately narrow; extensible later to `/u/*` invites and
+  `/listing/*`. With the app installed, the tap opens the APP carrying the
+  token (the web endpoint is never hit); the app verifies the token itself and
+  ends up signed in (`autoSignInAfterVerification` sets the session cookie on
+  the verify response, stored by the expo client). Without the app, Safari
+  hits the endpoint → interstitial, exactly as Part 2.
 - **`apps/mobile/app.json`**: `associatedDomains` gains
   `"applinks:lesswhelmed.com"` (beside the existing webcredentials entry).
   This is a NATIVE change → fingerprint change → requires a new EAS build +
   App Store release (next release train; remember the marketing-version bump
   rule). Until it ships, iPhone users use the interstitial's buttons — still a
   clean handoff.
+- **New mobile screen `apps/mobile/src/app/(auth)/verify-link.tsx`**: consumes
+  the universal link. Reads `?token=`, calls
+  `authClient.verifyEmail({ query: { token } })` (the expo client stores the
+  session cookie from the response — user ends up verified AND signed in),
+  clears the verify-pending flag, routes to `/`. On error (expired/invalid
+  token): alert + route to sign-in (attempting an unverified sign-in already
+  routes to verify-pending with its Resend button). Register in
+  `apps/mobile/docs/ROUTES.md`.
 - **`apps/mobile/src/app/+native-intent.ts`**: map an incoming
-  `https://lesswhelmed.com/email-verified` universal link to the sign-in screen
-  with a "verified — sign in" notice (e.g. `/(auth)/sign-in?verified=1`; sign-in
-  screen renders a small success note for that param). The session cookie can
-  NOT ride an https redirect (expo server plugin only attaches `?cookie=` to
-  non-http(s) callbacks), so the user signs in manually — expected and safe.
-  Must never throw (expo-router constraint documented in the file).
+  `https://lesswhelmed.com/api/auth/verify-email?token=…` universal link to
+  `/verify-link?token=…`. Must never throw (expo-router constraint documented
+  in the file). Placed before the generic `cookie`/`error` param branches.
 
 ## Part 4 — Testing & verification
 
@@ -157,6 +172,6 @@ redirect, or any future scoped path) opens the app directly when installed.
 ## Out of scope
 
 - Android (app is iOS-only).
-- Universal-link scope beyond `/email-verified`.
+- Universal-link scope beyond `/api/auth/verify-email`.
 - Session handoff web→app (cookie transfer via universal link) — not safely
   possible; manual sign-in after universal-link open is accepted.
