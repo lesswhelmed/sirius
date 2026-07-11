@@ -26,10 +26,12 @@ function isIosDevice({ userAgent, platform, maxTouchPoints }: DetectInput) {
 }
 
 function isSafariProper(userAgent: string) {
-  // Safari-proper: has the Safari token, no third-party brand, and no
-  // Chrome-on-mac style token (iPadOS desktop UA has "Version/… Safari/…").
+  // Safari-proper: the UA ENDS with the Safari token (in-app browsers like
+  // Line/LinkedIn/Facebook keep the stock WKWebView UA and append their own
+  // token after it), has no third-party brand, and no Chrome-on-mac style
+  // token (iPadOS desktop UA has "Version/… Safari/…").
   return (
-    /Safari\//.test(userAgent) &&
+    /Safari\/[\d.]+$/.test(userAgent) &&
     /Version\//.test(userAgent) &&
     !NON_SAFARI_IOS.test(userAgent) &&
     !/Chrome\//.test(userAgent)

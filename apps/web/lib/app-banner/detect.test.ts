@@ -18,6 +18,10 @@ const MAC_CHROME =
   "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36";
 const ANDROID_CHROME =
   "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.6478.71 Mobile Safari/537.36";
+const IPHONE_LINE_INAPP =
+  "Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1 Line/14.0.0/IAB";
+const IPHONE_LINKEDIN_INAPP =
+  "Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1 LinkedInApp";
 
 const base = {
   platform: "iPhone",
@@ -97,6 +101,18 @@ describe("shouldShowAppStoreBar", () => {
         dismissedAt: base.now - 24 * 60 * 60 * 1000,
       }),
     ).toBe(false);
+  });
+
+  test("iPhone in-app webview keeping stock Safari tokens (Line) → true", () => {
+    expect(shouldShowAppStoreBar({ ...base, userAgent: IPHONE_LINE_INAPP })).toBe(
+      true,
+    );
+  });
+
+  test("iPhone in-app webview keeping stock Safari tokens (LinkedIn) → true", () => {
+    expect(
+      shouldShowAppStoreBar({ ...base, userAgent: IPHONE_LINKEDIN_INAPP }),
+    ).toBe(true);
   });
 
   test("dismissed 31 days ago → true again", () => {
