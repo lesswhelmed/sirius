@@ -1,12 +1,8 @@
 // Shared constants for the marketing surface.
 
-// App Store record (ascAppId from the submission kit). Links to the iOS listing.
-export const APP_STORE_URL = "https://apps.apple.com/us/app/sirius-ai/id6775729513";
-
-// Official Apple "Download on the App Store" badge (fetched from Apple's
-// marketing toolbox, unmodified per their brand guidelines — it keeps its own
-// rounded corners, the one intentional exception to our zero-radius rule).
-export const APP_STORE_BADGE = "/product/app-store-badge.svg";
+// App Store record + badge now live in the shared web lib (also consumed by
+// the root layout's Smart App Banner and the /email-verified interstitial).
+export { APP_STORE_BADGE, APP_STORE_URL } from "../../lib/app-store";
 
 // Shared caption under the CTA block — the primary path is web sign-up; the
 // native app is iOS-only, so we say so plainly.
