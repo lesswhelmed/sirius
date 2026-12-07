@@ -36,6 +36,7 @@ unless "Depends on" says otherwise.
 | 016 | "Connect the Dots" narrative — design/spike | P2 | M | — | TODO |
 | 017 | Close the SSRF-guard security test gaps | P2 | S | 012 (done) | TODO |
 | 018 | Widen SSRF block IPv6 ranges (fe80::/10 + NAT64 hex) | P3 | S | 012 (done) | TODO |
+| 019 | Replace paid IG/X scraper with free fetchers (FxEmbed + direct page JSON) | P1 | M | Step 0 VPS probe | TODO |
 
 Status values: TODO | IN PROGRESS | DONE | BLOCKED (one-line reason) | REJECTED (one-line rationale)
 
