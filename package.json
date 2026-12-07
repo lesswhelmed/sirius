@@ -54,11 +54,11 @@
 		"deploy": "bash scripts/deploy-remote.sh"
 	},
 	"devDependencies": {
-		"@tailwindcss/postcss": "^4.3.1",
-		"expo-mcp": "~0.2.1",
-		"prettier": "^3.8.4",
-		"tailwindcss": "^4",
-		"turbo": "^2.9.18",
+		"@tailwindcss/postcss": "^4.3.5",
+		"expo-mcp": "~0.2.4",
+		"prettier": "^3.10.2",
+		"tailwindcss": "^4.3.5",
+		"turbo": "^2.11.14",
 		"typescript": "~6.0.3"
 	},
 	"engines": {
@@ -71,7 +71,7 @@
 	],
 	"dependencies": {
 		"@react-native-ai/apple": "^0.12.0",
-		"better-auth": "^1.6.20"
+		"better-auth": "^1.7.30"
 	},
 	"//trustedDependencies": "llama.rn 0.12.4 fetches its native artifacts (the rnllama xcframework / Android libs) via a postinstall (install/download-native-artifacts.js); bun blocks postinstalls by default. Without this, EVERY install — local AND EAS cloud — produces a build with no native llama, breaking on-device AI. Keep it trusted.",
 	"trustedDependencies": [
@@ -80,10 +80,11 @@
 	"overrides": {
 		"llama.rn": "0.12.4",
 		"kysely": "0.28.17",
-		"expo": "56.0.14",
-		"expo-asset": "56.0.18",
-		"expo-constants": "56.0.20",
-		"expo-linking": "56.0.15",
+		"effect": "3.22.6",
+		"expo": "56.0.24",
+		"expo-asset": "56.0.25",
+		"expo-constants": "56.0.27",
+		"expo-linking": "56.0.19",
 		"react": "19.2.3",
 		"react-dom": "19.2.3"
 	}

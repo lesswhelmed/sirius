@@ -10,14 +10,14 @@
 		"check-types": "tsc --noEmit"
 	},
 	"dependencies": {
-		"@ai-sdk/google": "^3.0.88",
-		"ai": "^6.0.218"
+		"@ai-sdk/google": "^3.0.152",
+		"ai": "^6.0.343"
 	},
 	"devDependencies": {
 		"@repo/eslint-config": "*",
 		"@repo/typescript-config": "*",
-		"@types/node": "^22.15.3",
-		"eslint": "^9.39.1",
+		"@types/node": "^22.20.7",
+		"eslint": "^9.39.5",
 		"typescript": "~6.0.3"
 	}
 }

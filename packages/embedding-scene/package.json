@@ -11,19 +11,19 @@
 		"check-types": "tsc --noEmit"
 	},
 	"devDependencies": {
-		"@react-three/fiber": "^9.3.0",
+		"@react-three/fiber": "^9.8.2",
 		"@repo/eslint-config": "*",
 		"@repo/typescript-config": "*",
-		"@types/node": "^22.15.3",
-		"@types/react": "~19.2.14",
+		"@types/node": "^22.20.7",
+		"@types/react": "~19.2.18",
 		"@types/three": "^0.182.0",
-		"eslint": "^9.39.1",
+		"eslint": "^9.39.5",
 		"three": "^0.182.0",
 		"typescript": "~6.0.3"
 	},
 	"peerDependencies": {
 		"@react-three/fiber": "^9.0.0",
-		"react": "^19.2.0",
+		"react": "^19.2.3",
 		"three": "^0.181.0 || ^0.182.0"
 	}
 }

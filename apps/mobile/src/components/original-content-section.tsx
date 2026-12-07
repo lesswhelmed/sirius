@@ -19,7 +19,7 @@ import { Eyebrow } from "@/components/sirius";
 import type { Theme } from "@/constants/theme";
 import { useTheme, useThemedStyles } from "@/constants/theme-context";
 import { apiGet } from "@/lib/api";
-import { authBaseURL, authClient } from "@/lib/auth-client";
+import { authBaseURL, getSessionCookie } from "@/lib/auth-client";
 
 // Mirrors the buildOriginalContent shape returned by GET /api/app/posts/[slug]/original.
 type OriginalNote = {
@@ -69,7 +69,7 @@ function AudioPlayer({ audio }: { audio: OriginalAudio }) {
   // jar with the better-auth client, so we pass it explicitly (same move as
   // uploadFile in lib/api.ts).
   const source = useMemo(() => {
-    const cookie = authClient.getCookie();
+    const cookie = getSessionCookie();
     return {
       uri: `${authBaseURL}${audio.src}`,
       headers: cookie ? { Cookie: cookie } : undefined,
