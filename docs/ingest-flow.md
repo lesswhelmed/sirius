@@ -174,8 +174,8 @@ order is `writePost → assignOrg (enqueue recompute) → retain originals → m
 The worker writes images at **runtime**, but `next start` only serves `public/` files that
 existed at build time. Two catch-all route handlers bridge the gap:
 `apps/web/app/sight/[...path]/route.ts` and `apps/web/app/social/[...path]/route.ts`
-(both via `apps/web/lib/media/serve-media.ts`, path-traversal-guarded). In production a
-Caddy `file_server` fronts these paths off disk; the Next handlers are the dev/fallback path.
+(both via `apps/web/lib/media/serve-media.ts`, path-traversal-guarded). They serve these paths
+in dev and production; Caddy only reverse-proxies.
 
 ### Retained originals (private)
 

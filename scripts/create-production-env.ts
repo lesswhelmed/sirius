@@ -37,8 +37,8 @@ function template(): string {
 # ─── Deploy orchestration (read by scripts/deploy-remote.sh) ────────────────
 DEPLOY_APP_NAME=sirius
 DEPLOY_BRANCH=main
-DEPLOY_HOST=172.239.45.200
-DEPLOY_SSH_KEY=~/.ssh/id_copt_dev_v1
+DEPLOY_HOST=5.161.206.166
+DEPLOY_SSH_KEY=~/.ssh/id_ed25519_hetzner
 DEPLOY_APP_DIR=/home/deploy/apps/sirius
 DEPLOY_VERIFY_URL=https://lesswhelmed.com
 
@@ -69,8 +69,12 @@ INGEST_STAGING_DIR=/home/deploy/data/sirius/ingest-staging
 INGEST_POLL_INTERVAL_MS=5000
 INGEST_WORKER_CONCURRENCY=2
 INGEST_SHUTDOWN_DRAIN_MS=30000
-SIGHT_IMAGE_DIR=/home/deploy/apps/sirius/apps/web/public/sight
-SOCIAL_IMAGE_DIR=/home/deploy/apps/sirius/apps/web/public/social
+# Runtime-written files: all under /home/deploy/data/sirius, never in the checkout.
+# deploy.sh creates each dir (mode 700). The Next route handlers serve /sight + /social.
+SIGHT_IMAGE_DIR=/home/deploy/data/sirius/sight
+SOCIAL_IMAGE_DIR=/home/deploy/data/sirius/social
+ORIGINALS_DIR=/home/deploy/data/sirius/originals
+ARCHIVES_DIR=/home/deploy/data/sirius/archives
 
 # ─── Worker → web cache invalidation ────────────────────────────────────────
 # Shared secret; the worker sends it as Bearer to the revalidate endpoint.

@@ -59,6 +59,9 @@ async function handleMcp(request: Request): Promise<Response> {
 
 const httpServer = Bun.serve({
   port,
+  // Production binds loopback (MCP_HOSTNAME=127.0.0.1, set in ecosystem.config.cjs)
+  // so only Caddy can reach it. Unset keeps Bun's default (all interfaces) for dev.
+  ...(process.env.MCP_HOSTNAME ? { hostname: process.env.MCP_HOSTNAME } : {}),
   idleTimeout: 120,
   async fetch(request) {
     const url = new URL(request.url);

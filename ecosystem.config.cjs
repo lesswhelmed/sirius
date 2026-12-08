@@ -17,12 +17,13 @@ module.exports = {
 		{
 			name: "sirius-web",
 			script: "bun",
-			args: "run start",
+			// Bind to loopback only: Caddy is the sole public entry point.
+			args: "run start -H 127.0.0.1",
 			interpreter: "none",
 			cwd: path.join(ROOT, "apps", "web"),
 			env: {
 				NODE_ENV: "production",
-				// Shared server: copt-dev owns 3000, botanical-bros 6940; sirius = 3003.
+				// Shared server: copt-dev owns 3000; sirius-web = 3003.
 				PORT: 3003,
 				// `next start` resolves distDir from BUILD_DIR (see apps/web/next.config.js),
 				// so it serves the build symlinked at .next-builds/current.
@@ -61,9 +62,9 @@ module.exports = {
 			cwd: path.join(ROOT, "apps", "mcp"),
 			env: {
 				NODE_ENV: "production",
-				// Shared server port map: copt-dev 3000, sirius-web 3003,
-				// botanical-bros 6940; the MCP server takes the free 3005.
+				// Shared server port map: copt-dev 3000, sirius-web 3003, sirius-mcp 3005.
 				MCP_PORT: 3005,
+				MCP_HOSTNAME: "127.0.0.1",
 			},
 			instances: 1,
 			exec_mode: "fork",

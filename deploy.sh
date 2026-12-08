@@ -2,7 +2,8 @@
 # Production deploy script for sirius-2-simple. Idempotent; safe to re-run.
 # Runs ON THE SERVER inside the app checkout (/home/deploy/apps/sirius).
 # Assumes:
-#   - bun + pm2 installed on the host (loaded via ~/.bashrc)
+#   - bun (~/.bun) + pm2 (under nvm) installed for the deploy user. Non-interactive
+#     SSH does not load ~/.bashrc, so this script loads both itself.
 #   - this repo is the deploy checkout (run from its root)
 #   - .env populated with DATABASE_URL, INGEST_TOKEN, GEMINI_API_KEY, etc.
 #
@@ -13,6 +14,14 @@
 set -euo pipefail
 
 cd "$(dirname "$0")"
+
+# Toolchain: nvm (node + pm2) and bun. nvm.sh can return non-zero, so relax -e around it.
+export NVM_DIR="$HOME/.nvm"
+set +e; [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh" >/dev/null; set -e
+export PATH="$HOME/.bun/bin:$PATH"
+for bin in bun pm2 git; do
+  command -v "$bin" >/dev/null 2>&1 || { echo "ERROR: $bin not found on PATH" >&2; exit 1; }
+done
 
 WEB_BUILDS_DIR="apps/web/.next-builds"
 KEEP_BUILDS=3
@@ -84,6 +93,22 @@ require_app_env() {
 	fi
 }
 
+# Runtime-written files live under ~/data/sirius, never in the checkout (shared-server
+# convention). Create every configured dir, owner-only: they hold user uploads,
+# private originals, archives and quarantined material.
+echo "==> preflight: runtime data dirs"
+[ -f .env ] || { echo "ERROR: .env missing in $(pwd)" >&2; exit 1; }
+[ "$(stat -c %a .env 2>/dev/null || echo 600)" = "600" ] || { echo "    chmod 600 .env"; chmod 600 .env; }
+for var in INGEST_STAGING_DIR SIGHT_IMAGE_DIR SOCIAL_IMAGE_DIR ORIGINALS_DIR ARCHIVES_DIR QUARANTINE_DIR; do
+  dir="$(grep -E "^${var}=" .env | tail -1 | cut -d= -f2- | tr -d "\"'" || true)"
+  if [ -z "$dir" ]; then
+    echo "ERROR: $var is not set in .env (must point under $HOME/data/sirius)" >&2
+    exit 1
+  fi
+  mkdir -p "$dir" && chmod 700 "$dir"
+  echo "    $var=$dir"
+done
+
 ensure_env_symlink web
 ensure_env_symlink worker
 ensure_env_symlink mcp
@@ -125,6 +150,36 @@ ln -sfn "$DEPLOY_ID" "$WEB_BUILDS_DIR/current"
 
 echo "==> pm2 startOrReload"
 pm2 startOrReload ecosystem.config.cjs --update-env
+
+# Caddy: install our own site file into the shared /etc/caddy/sites/ (imported by
+# the main Caddyfile that copt-dev's provisioning owns). Validate the WHOLE config
+# with the new file in place; reload only if valid, otherwise restore the previous
+# file and stop the deploy. Unchanged file = no reload.
+echo "==> caddy site file"
+CADDY_SRC="infra/caddy/sirius.caddy"
+CADDY_DST="/etc/caddy/sites/sirius.caddy"
+if ! sudo -n grep -qE '^import /etc/caddy/sites/\*\.caddy' /etc/caddy/Caddyfile 2>/dev/null; then
+  echo "ERROR: /etc/caddy/Caddyfile does not import /etc/caddy/sites/*.caddy." >&2
+  echo "       Apply copt-dev's deploy/Caddyfile first (copt-dev: bun run server:caddy)." >&2
+  exit 1
+fi
+if sudo -n cmp -s "$CADDY_SRC" "$CADDY_DST"; then
+  echo "    unchanged"
+else
+  had_old=0
+  if sudo -n test -f "$CADDY_DST"; then sudo -n cp -p "$CADDY_DST" "$CADDY_DST.bak"; had_old=1; fi
+  sudo -n install -m 644 -o root -g root "$CADDY_SRC" "$CADDY_DST"
+  if sudo -n bash -c 'set -a; . /etc/caddy/acme.env; caddy validate --adapter caddyfile --config /etc/caddy/Caddyfile' >/tmp/sirius-caddy-validate.log 2>&1 \
+     && sudo -n systemctl reload caddy; then
+    echo "    installed + caddy reloaded"
+    sudo -n rm -f "$CADDY_DST.bak"
+  else
+    cat /tmp/sirius-caddy-validate.log >&2
+    if [ "$had_old" = 1 ]; then sudo -n mv "$CADDY_DST.bak" "$CADDY_DST"; else sudo -n rm -f "$CADDY_DST"; fi
+    echo "==> DEPLOY ABORTED: Caddy config invalid with $CADDY_SRC; previous site file restored" >&2
+    exit 1
+  fi
+fi
 
 # Warm the embedding-scene reverse-lookup index (Observatory / mobile Tree):
 # embed projects + posts, then smoke-check the scene. The taxonomy is grown

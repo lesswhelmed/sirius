@@ -79,3 +79,6 @@ docs/launch/app-store-review-guide.md
 # loop-mission Stop-hook state (per-session, never commit)
 .claude/loop-mission.flag
 .claude/.loop-mission-state/
+
+# Shared-server facts (IPs, access model) — local reference only, never committed.
+docs/deployment-new-server.md

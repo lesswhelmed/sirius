@@ -1,211 +1,123 @@
 # Deploying sirius to production (lesswhelmed.com)
 
-Production runs on the shared Linode server alongside other apps. The web app
-(`apps/web`) and the ingest worker (`apps/worker`) both run under PM2 from a
-single git checkout, loading the repo-root `.env`. Caddy terminates TLS and
-reverse-proxies `lesswhelmed.com` to the web app's localhost port.
+Production runs on the shared Hetzner server, next to copt.dev. The general rules for
+apps on that box (ports, directories, what not to touch) are in copt-dev's
+`docs/deployment/shared-server-app.md`. This file covers sirius only.
+
+Request path: internet → Caddy (80/443, automatic HTTPS) → `127.0.0.1:3003` (web) or
+`127.0.0.1:3005` (MCP) under PM2 → PostgreSQL on localhost.
 
 ## Production identity
 
-| Property  | Value                                                             |
-| --------- | ----------------------------------------------------------------- |
-| Domain    | `lesswhelmed.com`                                                 |
-| Server    | `172.239.45.200` (SSH user `deploy`, key `~/.ssh/id_copt_dev_v1`) |
-| App dir   | `/home/deploy/apps/sirius`                                        |
-| Data dir  | `/home/deploy/data/sirius`                                        |
-| Web port  | `3003` (3000=copt-dev, 6940=botanical-bros are taken)             |
-| PM2 procs | `sirius-web`, `sirius-worker`                                     |
+| Property    | Value                                                                    |
+| ----------- | ------------------------------------------------------------------------ |
+| Domains     | `lesswhelmed.com`, `mcp.lesswhelmed.com`                                 |
+| Server      | `5.161.206.166` / `2a01:4ff:f0:d647::1` (user `deploy`, key `~/.ssh/id_ed25519_hetzner`) |
+| App dir     | `/home/deploy/apps/sirius` (git checkout, HTTPS clone of the public repo) |
+| Data dir    | `/home/deploy/data/sirius` (staging, sight, social, originals, archives, quarantine) |
+| Logs        | `/home/deploy/logs/sirius-{web,worker,mcp}-{out,error}.log`              |
+| Ports       | `3003` web, `3005` MCP, both bound to `127.0.0.1` (3000 = copt.dev)       |
+| PM2 procs   | `sirius-web`, `sirius-worker`, `sirius-mcp`                              |
+| Database    | Postgres role + database `sirius`                                        |
+| Caddy       | `infra/caddy/sirius.caddy` → `/etc/caddy/sites/sirius.caddy` (installed by `deploy.sh`) |
 
-Redis is present on the server but **not used** by this app — the ingest queue
-is Postgres-backed (`IngestSubmission`). No Redis configuration is required.
-
-## One-time local setup
-
-```sh
-bun run env:production   # creates .env.production (never overwrites an existing one)
-```
-
-Then edit `.env.production` and replace every `<...>` placeholder:
-`DATABASE_URL`, `BETTER_AUTH_SECRET`, `RESEND_API_KEY`, `RESEND_FROM_EMAIL`,
-`GEMINI_API_KEY` (and optional `APIFY_TOKEN` / `YOUTUBE_DATA_API_KEY`).
-`INGEST_TOKEN` and `REVALIDATE_TOKEN` are pre-generated; rotate if you wish.
-
-`.env.production` is gitignored and is the local mirror of the server `.env`.
-
-## One-time server setup
-
-1. **DNS** — point `lesswhelmed.com` A record at `172.239.45.200`.
-
-2. **System packages (ffmpeg)** — the worker shells out to `ffmpeg` to extract a
-   poster frame from uploaded videos (`apps/worker/src/pipeline/video-thumbnail.ts`).
-   It degrades gracefully without it (video thumbnails are simply skipped), so this
-   is not strictly required, but install it so video posts get covers:
-
-   ```sh
-   ssh -i ~/.ssh/id_copt_dev_v1 deploy@172.239.45.200 "\
-     sudo DEBIAN_FRONTEND=noninteractive apt-get update -qq && \
-     sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ffmpeg && \
-     ffmpeg -version | head -1"
-   ```
-
-   `deploy.sh` also ensures ffmpeg on every run (idempotent — it only touches apt
-   when ffmpeg is missing), so a fresh host is covered by the first deploy too. If
-   ffmpeg lives somewhere off `PATH`, set `FFMPEG_PATH=/abs/path/to/ffmpeg` in `.env`.
-
-3. **Directories**
-
-   ```sh
-   ssh -i ~/.ssh/id_copt_dev_v1 deploy@172.239.45.200 "\
-     mkdir -p /home/deploy/apps/sirius \
-              /home/deploy/data/sirius/ingest-staging \
-              /home/deploy/logs"
-   ```
-
-4. **Postgres database/user** (run on the server as the postgres superuser).
-   Use a strong password matching the one in `DATABASE_URL`.
-
-   ```sh
-   ssh -i ~/.ssh/id_copt_dev_v1 deploy@172.239.45.200
-   sudo -u postgres psql <<'SQL'
-   CREATE USER sirius WITH PASSWORD '<password>';
-   CREATE DATABASE sirius OWNER sirius;
-   GRANT ALL PRIVILEGES ON DATABASE sirius TO sirius;
-   SQL
-   ```
-
-   Prisma migrations run as this user via `bun run db:migrate:deploy` during
-   deploy, so ownership of the `sirius` database is sufficient.
-
-   > **Heavy-migration note — `20260624130000_weighted_search_vector`.** This
-   > migration rebuilds `Post.searchVector` (field-weighted, trigger-maintained)
-   > and backfills **every** `Post` row inside the deploy transaction (a full
-   > `UPDATE` + a `CREATE INDEX`), briefly locking writes to `Post`. Fine at the
-   > current owner-scoped corpus size. If the corpus ever grows large, split the
-   > backfill into a batched, post-deploy step (e.g. update in id ranges outside
-   > the migration) to avoid a long write lock. Applies once per environment.
-
-5. **Clone the repo**
-
-   ```sh
-   ssh -i ~/.ssh/id_copt_dev_v1 deploy@172.239.45.200 "\
-     cd /home/deploy/apps && git clone <repo-url> sirius"
-   ```
-
-6. **Server `.env`** — copy your filled-in local `.env.production` to the
-   server as the app `.env`:
-
-   ```sh
-   scp -i ~/.ssh/id_copt_dev_v1 .env.production \
-     deploy@172.239.45.200:/home/deploy/apps/sirius/.env
-   ```
-
-   Confirm the server paths in it are correct:
-   `INGEST_STAGING_DIR=/home/deploy/data/sirius/ingest-staging`,
-   `SIGHT_IMAGE_DIR=/home/deploy/apps/sirius/apps/web/public/sight`,
-   `SOCIAL_IMAGE_DIR=/home/deploy/apps/sirius/apps/web/public/social`.
-
-7. **Caddy site block** — the canonical config is version-controlled at
-   [`infra/caddy/Caddyfile`](infra/caddy/Caddyfile) (apply instructions in
-   [`infra/caddy/README.md`](infra/caddy/README.md)). Copy it to
-   `/etc/caddy/Caddyfile`.
-
-   Besides reverse-proxying to Next on :3003, it has a dedicated block that
-   serves `/sight/*` and `/social/*` from disk via `file_server` (rooted at
-   `.../apps/web/public`). This is **required**: the worker writes post media
-   there at runtime, and `next start` only serves `public/` files that existed
-   at build time — without this block (or the in-app `app/{sight,social}` route
-   handlers) those images 404. Keep the `file_server` root in sync with
-   `SIGHT_IMAGE_DIR`/`SOCIAL_IMAGE_DIR` above.
-
-   Apply:
-
-   ```sh
-   scp -i ~/.ssh/id_copt_dev_v1 infra/caddy/Caddyfile deploy@172.239.45.200:/tmp/Caddyfile
-   ssh -i ~/.ssh/id_copt_dev_v1 deploy@172.239.45.200
-   sudo cp /tmp/Caddyfile /etc/caddy/Caddyfile
-   sudo caddy fmt --overwrite /etc/caddy/Caddyfile
-   sudo caddy validate --config /etc/caddy/Caddyfile
-   sudo systemctl reload caddy
-   ```
-
-8. **First deploy** (on the server, starts both PM2 processes):
-
-   ```sh
-   ssh -i ~/.ssh/id_copt_dev_v1 deploy@172.239.45.200 \
-     "cd /home/deploy/apps/sirius && ./deploy.sh"
-   ssh -i ~/.ssh/id_copt_dev_v1 deploy@172.239.45.200 "pm2 save"
-   ```
+The SSH key has a passphrase. Load it once per login session:
+`ssh-add --apple-use-keychain ~/.ssh/id_ed25519_hetzner`.
 
 ## Routine deploys
 
-From your local checkout, after committing to `main`:
+From your local checkout, with `main` committed:
 
 ```sh
 bun run deploy
 ```
 
-This pushes the branch, runs `./deploy.sh` on the server (ensure ffmpeg → pull →
-install → prisma generate → migrate → build into `.next-builds/<id>` → symlink
-`current` → PM2 reload → `pm2 save` → prune to 3 builds → `pm2 status`), then verifies
-`https://lesswhelmed.com` returns HTTP 200. The ffmpeg step is idempotent — it
-only touches apt when ffmpeg is missing (see "System packages" below).
+`scripts/deploy-remote.sh` reads `.env.production`, pushes `main`, runs `./deploy.sh` on
+the server, then checks that `https://lesswhelmed.com` and
+`https://mcp.lesswhelmed.com/health` both return 200.
 
-## Pre-deploy local checks
+`deploy.sh` (idempotent) loads nvm + bun → ensures ffmpeg → `git pull --ff-only` →
+creates the data dirs from `.env` (mode 700) → checks each app sees its env →
+`bun install --frozen-lockfile` → prisma generate + migrate deploy → builds into
+`apps/web/.next-builds/<id>` and points `current` at it → `pm2 startOrReload` →
+installs/validates/reloads the Caddy site file → scene backfills → `pm2 save` → keeps
+the last 3 builds.
+
+## Environment
+
+`.env.production` (gitignored, local) is the source of truth for the server's
+`/home/deploy/apps/sirius/.env`. `bun run env:production` creates a template if it is
+missing (never overwrites). After changing it, push it to the server and redeploy:
 
 ```sh
-bun install
-bun run db:generate
-bun run check-types
-bun run lint
-bun run build
+scp -i ~/.ssh/id_ed25519_hetzner .env.production deploy@5.161.206.166:/home/deploy/apps/sirius/.env.new
+ssh -i ~/.ssh/id_ed25519_hetzner deploy@5.161.206.166 \
+  'cd ~/apps/sirius && install -m 600 .env.new .env && rm .env.new'
+bun run deploy
 ```
+
+All runtime paths in it (`INGEST_STAGING_DIR`, `SIGHT_IMAGE_DIR`, `SOCIAL_IMAGE_DIR`,
+`ORIGINALS_DIR`, `ARCHIVES_DIR`, `QUARANTINE_DIR`) must point under
+`/home/deploy/data/sirius`; `deploy.sh` refuses to run if any is unset.
+
+## First-time setup (already done on 2026-12-08; kept for rebuilds)
+
+Run as `deploy` on the server, after `source ~/.nvm/nvm.sh; export PATH="$HOME/.bun/bin:$PATH"`.
+
+1. **Caddy import:** the main Caddyfile must end with `import /etc/caddy/sites/*.caddy`.
+   From the copt-dev repo: `bun run server:caddy`.
+2. **Database:**
+
+   ```sh
+   sudo -u postgres psql -c "CREATE ROLE sirius LOGIN PASSWORD '<password>';"
+   sudo -u postgres createdb -O sirius sirius
+   ```
+
+   Put the same password in `DATABASE_URL` in `.env.production`.
+3. **Code:** `git clone https://github.com/lesswhelmed/sirius.git ~/apps/sirius`
+4. **Env:** copy `.env.production` to `~/apps/sirius/.env`, mode 600 (see above).
+5. **Deploy:** `bun run deploy` from your laptop.
+6. **Check:** `pm2 status`, then `curl -sI https://lesswhelmed.com`.
 
 ## Verification (server)
 
 ```sh
-pm2 status                                   # sirius-web + sirius-worker online
-curl -sI http://127.0.0.1:3003               # local web response
-curl -sI https://lesswhelmed.com             # public TLS + 200
+pm2 status                                    # sirius-* online, restart count not climbing
 pm2 logs sirius-web --lines 100
 pm2 logs sirius-worker --lines 100
+curl -s -o /dev/null -w '%{http_code}\n' 127.0.0.1:3003
+curl -s 127.0.0.1:3005/health
 ```
 
-End-to-end: submit a URL/note (web composer or mobile), confirm the
-`IngestSubmission` row moves `pending → processing → completed` and a post
-appears in the catalog. With `REVALIDATE_TOKEN` + `WEB_REVALIDATE_URL` set, the
-worker invalidates the web cache immediately after writing.
+End to end: submit a URL or note (web composer or mobile), confirm the
+`IngestSubmission` row moves `pending → processing → completed` and a post appears.
 
 ## Rollback
 
-Fast (no rebuild):
-
 ```sh
 cd /home/deploy/apps/sirius/apps/web/.next-builds
-ls -1dt */                       # list builds newest-first
+ls -1dt */                       # builds, newest first
 ln -sfn <previous-build-id> current
-pm2 reload sirius-web            # re-serve the now-current symlink
+pm2 reload sirius-web
 ```
+
+To roll back code: check out the previous commit on `main`, push, `bun run deploy`.
+
+## Shared-server etiquette
+
+Don't touch copt.dev's PM2 processes, port 3000, the `coptdev` database or
+`/home/deploy/apps/copt-dev`. Never run `pm2 delete all` / `pm2 kill`, or `pm2 save` while
+someone else's app is stopped. Don't restart Postgres or Caddy, or reboot, without telling
+the other app owners (`systemctl reload caddy` is fine and is what `deploy.sh` does).
 
 ## Mobile release (Expo / EAS)
 
-The mobile app already targets production: `apps/mobile/eas.json` sets
-`EXPO_PUBLIC_AUTH_BASE_URL=https://lesswhelmed.com` for both `preview` and
-`production`. The web app must be live first, and the server `.env` **must**
-include `AUTH_TRUSTED_ORIGINS=siriusapp://` (Better Auth rejects the Expo
-deep-link callback otherwise).
+`apps/mobile/eas.json` already points `preview` and `production` at
+`https://lesswhelmed.com`. The server `.env` **must** include
+`AUTH_TRUSTED_ORIGINS=siriusapp://` or Better Auth rejects the Expo deep-link callback.
 
 ```sh
 bun --cwd apps/mobile build:preview   # internal build to verify prod connectivity
 bun --cwd apps/mobile build:prod      # store build (clean committed tree required)
 bun --cwd apps/mobile update:prod     # OTA JS push after a native release
 ```
-
-Remaining store prerequisites:
-
-- iOS: backfill `submit.production.ios.ascAppId` in `apps/mobile/eas.json` after
-  the first `eas submit` creates the App Store Connect record.
-- Android: add the untracked `apps/mobile/google-play-service-account.json`.
-
-Verify on the preview build: sign up / sign in, then submit a note, URL, and
-image batch — all should hit `https://lesswhelmed.com` and show up in the
-queue and library.

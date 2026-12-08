@@ -1,0 +1,46 @@
+# Caddy site file for sirius: lesswhelmed.com + mcp.lesswhelmed.com.
+#
+# Installed by deploy.sh as /etc/caddy/sites/sirius.caddy on the shared server.
+# The main /etc/caddy/Caddyfile belongs to copt-dev's provisioning and ends with
+# `import /etc/caddy/sites/*.caddy`. deploy.sh validates the whole config with
+# this file in place and reloads Caddy only if that passes; otherwise it puts
+# the previous file back and stops the deploy. Edit here, never on the server.
+#
+# Media (/sight, /social) is served by the Next.js route handlers
+# (apps/web/app/{sight,social}/[...path]) from ~/data/sirius. Caddy has no
+# file_server and no read access to /home/deploy. Private originals, archives
+# and quarantine live there too and are only reachable through owner- or
+# token-gated API routes.
+
+(sirius_headers) {
+	header {
+		X-Frame-Options "SAMEORIGIN"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		-Server
+	}
+}
+
+lesswhelmed.com {
+	import sirius_headers
+	encode zstd gzip
+
+	@static path /_next/static/*
+	header @static Cache-Control "public, immutable, max-age=31536000"
+
+	reverse_proxy 127.0.0.1:3003 {
+		header_up X-Real-IP {remote_host}
+	}
+}
+
+# MCP corpus server (apps/mcp, PM2 sirius-mcp). External MCP hosts connect
+# with a user-issued API key (Authorization: Bearer).
+mcp.lesswhelmed.com {
+	import sirius_headers
+	encode zstd gzip
+
+	reverse_proxy 127.0.0.1:3005 {
+		header_up X-Real-IP {remote_host}
+	}
+}

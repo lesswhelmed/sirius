@@ -274,9 +274,9 @@ The worker writes post images into `public/sight/` and `public/social/` **at run
 in production. Two custom catch-all route handlers bridge the gap:
 `apps/web/app/sight/[...path]/route.ts` and `apps/web/app/social/[...path]/route.ts`, both
 backed by `apps/web/lib/media/serve-media.ts` (path-traversal-guarded reads from the configured
-dirs). In production a Caddy `file_server` fronts these paths directly off disk for speed
-(`infra/caddy/` — Caddyfile + README); the Next handlers are the dev-mode + fallback path. Keep
-`SIGHT_IMAGE_DIR` / `SOCIAL_IMAGE_DIR` in `.env.production` in sync with the Caddy roots.
+dirs). They are the only serving path in production too: Caddy (`infra/caddy/sirius.caddy`)
+just reverse-proxies, with no `file_server` and no read access to `/home/deploy`. In production
+`SIGHT_IMAGE_DIR` / `SOCIAL_IMAGE_DIR` point under `/home/deploy/data/sirius/` (outside the checkout).
 
 ### Retained originals + data archives (PRIVATE — `/private-uploads`)
 

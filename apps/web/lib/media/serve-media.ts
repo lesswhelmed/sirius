@@ -5,10 +5,10 @@
 // BUILD time. The ingest worker writes images at RUNTIME (after the build), so
 // `public/sight/<batch>/N.jpg` and `public/social/ig-*.jpg` 404 through Next's
 // static handler in production. These route handlers read the bytes from disk
-// on every request, so runtime-written media is always served. In production
-// Caddy also file_servers these paths directly (see infra/caddy/Caddyfile) —
-// this is the in-app path that works in dev and as the resolution target for the
-// next/image optimizer's in-process internal fetch.
+// on every request, so runtime-written media is always served. This is the only
+// serving path in dev AND production (Caddy just reverse-proxies; see
+// infra/caddy/sirius.caddy) and the resolution target for the next/image
+// optimizer's in-process internal fetch.
 
 import { createReadStream } from "node:fs";
 import { stat } from "node:fs/promises";

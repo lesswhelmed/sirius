@@ -116,8 +116,8 @@ until backfilled.)
 
 - **PM2:** `sirius-mcp` in `ecosystem.config.cjs` (fork mode, `bun run start`,
   `MCP_PORT=3005`).
-- **Caddy:** `mcp.lesswhelmed.com` site block reverse-proxying `:3005`
-  (`infra/caddy/Caddyfile` + README merge steps). Needs its own DNS A record.
+- **Caddy:** `mcp.lesswhelmed.com` site block reverse-proxying `127.0.0.1:3005`
+  (`infra/caddy/sirius.caddy`, installed by `deploy.sh`). Needs its own DNS A/AAAA records.
 - **Migration:** the `apikey` table the `apiKey()` plugin needs ships as a
   hand-authored SQL migration under `packages/db/prisma/migrations/`. Apply it
   with `bun run db:migrate:deploy` on each environment (a documented **manual**

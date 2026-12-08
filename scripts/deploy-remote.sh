@@ -25,9 +25,10 @@ set +a
 DEPLOY_APP_NAME="${DEPLOY_APP_NAME:-sirius}"
 DEPLOY_BRANCH="${DEPLOY_BRANCH:-main}"
 DEPLOY_HOST="${DEPLOY_HOST:-${DEPLOY_SERVER:-}}"
-DEPLOY_SSH_KEY="${DEPLOY_SSH_KEY:-$HOME/.ssh/id_copt_dev_v1}"
+DEPLOY_SSH_KEY="${DEPLOY_SSH_KEY:-$HOME/.ssh/id_ed25519_hetzner}"
 DEPLOY_APP_DIR="${DEPLOY_APP_DIR:-/home/deploy/apps/sirius}"
 DEPLOY_VERIFY_URL="${DEPLOY_VERIFY_URL:-https://lesswhelmed.com}"
+DEPLOY_MCP_VERIFY_URL="${DEPLOY_MCP_VERIFY_URL:-https://mcp.lesswhelmed.com/health}"
 
 if [[ -z "$DEPLOY_HOST" ]]; then
   echo "✗ DEPLOY_HOST (or DEPLOY_SERVER) is not set in $ENV_FILE" >&2
@@ -37,21 +38,28 @@ fi
 # Expand a leading ~ in the key path so ssh -i resolves it.
 DEPLOY_SSH_KEY="${DEPLOY_SSH_KEY/#\~/$HOME}"
 SSH_TARGET="deploy@${DEPLOY_HOST}"
+# Use only the configured key (an agent full of keys can trip MaxAuthTries).
+SSH_OPTS=(-i "$DEPLOY_SSH_KEY" -o IdentitiesOnly=yes -o ConnectTimeout=15)
 
 echo "==> deploying $DEPLOY_APP_NAME"
 echo "==> push origin $DEPLOY_BRANCH"
 git push origin "$DEPLOY_BRANCH"
 
 echo "==> remote deploy ($SSH_TARGET:$DEPLOY_APP_DIR)"
-ssh -i "$DEPLOY_SSH_KEY" "$SSH_TARGET" "cd '$DEPLOY_APP_DIR' && ./deploy.sh"
+ssh "${SSH_OPTS[@]}" "$SSH_TARGET" "cd '$DEPLOY_APP_DIR' && ./deploy.sh"
 
-echo "==> verify $DEPLOY_VERIFY_URL"
-status="$(curl -s -o /dev/null -w '%{http_code}' "$DEPLOY_VERIFY_URL" || echo '000')"
-if [[ "$status" == "200" ]]; then
-  echo "✓ $DEPLOY_VERIFY_URL returned $status"
-else
-  echo "✗ $DEPLOY_VERIFY_URL returned $status (expected 200)" >&2
-  exit 1
-fi
+verify() {
+  local url="$1" status
+  echo "==> verify $url"
+  status="$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$url" || echo '000')"
+  if [[ "$status" == "200" ]]; then
+    echo "✓ $url returned $status"
+  else
+    echo "✗ $url returned $status (expected 200)" >&2
+    return 1
+  fi
+}
+verify "$DEPLOY_VERIFY_URL"
+verify "$DEPLOY_MCP_VERIFY_URL"
 
 echo "==> done"
