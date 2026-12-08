@@ -34,12 +34,14 @@ bun run deploy
 
 `scripts/deploy-remote.sh` reads `.env.production`, pushes `main`, runs `./deploy.sh` on
 the server, then checks that `https://lesswhelmed.com` and
-`https://mcp.lesswhelmed.com/health` both return 200.
+`https://mcp.lesswhelmed.com/health` both return 200. It retries for up to ~30s, because on a
+first deploy (or a new domain) Caddy needs a few seconds to obtain the TLS certificate.
 
 `deploy.sh` (idempotent) loads nvm + bun → ensures ffmpeg → `git pull --ff-only` →
 creates the data dirs from `.env` (mode 700) → checks each app sees its env →
 `bun install --frozen-lockfile` → prisma generate + migrate deploy → builds into
-`apps/web/.next-builds/<id>` and points `current` at it → `pm2 startOrReload` →
+`apps/web/.next-builds/<id>` (`--cache=local:r`: the build reads but never writes the turbo
+cache, so ~250 MB builds don't pile up in `.turbo`) and points `current` at it → `pm2 startOrReload` →
 installs/validates/reloads the Caddy site file → scene backfills → `pm2 save` → keeps
 the last 3 builds.
 
@@ -60,7 +62,10 @@ All runtime paths in it (`INGEST_STAGING_DIR`, `SIGHT_IMAGE_DIR`, `SOCIAL_IMAGE_
 `ORIGINALS_DIR`, `ARCHIVES_DIR`, `QUARANTINE_DIR`) must point under
 `/home/deploy/data/sirius`; `deploy.sh` refuses to run if any is unset.
 
-## First-time setup (already done on 2026-12-08; kept for rebuilds)
+## First-time setup (done 2026-12-08; kept for rebuilds)
+
+sirius moved here from the old Linode (`172.239.45.200`, now unreachable) on 2026-12-08
+with a **fresh, empty database**: no users, posts or media were carried over.
 
 Run as `deploy` on the server, after `source ~/.nvm/nvm.sh; export PATH="$HOME/.bun/bin:$PATH"`.
 

@@ -143,7 +143,10 @@ export NEXT_SERVER_ACTIONS_ENCRYPTION_KEY
 echo "==> turbo build (BUILD_DIR=$WEB_BUILDS_DIR/$DEPLOY_ID)"
 mkdir -p "$WEB_BUILDS_DIR"
 # distDir in apps/web/next.config.js reads BUILD_DIR; relative to apps/web cwd.
-BUILD_DIR=".next-builds/$DEPLOY_ID" bun run build
+# --cache=local:r: read the turbo cache but never write it. BUILD_DIR is a new
+# path every deploy (and in turbo.json globalEnv), so web can never cache-hit,
+# and writing would archive ~250 MB per deploy into .turbo with nothing pruning it.
+BUILD_DIR=".next-builds/$DEPLOY_ID" bun run build --cache=local:r
 
 echo "==> symlink current -> $DEPLOY_ID"
 ln -sfn "$DEPLOY_ID" "$WEB_BUILDS_DIR/current"

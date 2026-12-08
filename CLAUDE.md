@@ -387,17 +387,28 @@ signed-in user who has posts with embeddings + categorized/assigned content.
 
 ## Deployment
 
+Production is the **shared Hetzner server** (`5.161.206.166`, user `deploy`, key
+`~/.ssh/id_ed25519_hetzner` — passphrase-protected, `ssh-add` it first), next to copt.dev.
+Moved from the old Linode on 2026-12-08 with a fresh database (no data carried over).
+
 `bun run deploy` (`scripts/deploy-remote.sh`, reads `.env.production`) pushes `main`, runs
-`deploy.sh` on the server over SSH, and verifies the public URL returns 200. `deploy.sh`
-(idempotent) runs on the host: `git pull --ff-only` → `bun install --frozen-lockfile` →
-`db:generate` → `db:migrate:deploy` → build into `apps/web/.next-builds/<id>` with
-`.next-builds/current` symlinked (web `next.config.js` reads `distDir` from `BUILD_DIR`) →
-`pm2 startOrReload ecosystem.config.cjs` → `pm2 save` → prune to 3 builds → `pm2 status`.
+`deploy.sh` on the server over SSH, then verifies `https://lesswhelmed.com` and
+`https://mcp.lesswhelmed.com/health` return 200 (with a short retry while Caddy gets certs).
+`deploy.sh` (idempotent) runs on the host: load nvm + bun → ensure ffmpeg → `git pull
+--ff-only` → create the runtime data dirs from `.env` (mode 700) → per-app env preflight →
+`bun install --frozen-lockfile` → `db:generate` → `db:migrate:deploy` → `bun run build
+--cache=local:r` into `apps/web/.next-builds/<id>` with `.next-builds/current` symlinked (web
+`next.config.js` reads `distDir` from `BUILD_DIR`; the build never writes the turbo cache) →
+`pm2 startOrReload ecosystem.config.cjs` → install `infra/caddy/sirius.caddy` as
+`/etc/caddy/sites/sirius.caddy` (whole-config `caddy validate`, reload, restore on failure) →
+scene backfills → `pm2 save` → prune to 3 builds → `pm2 status`.
 PM2 (`ecosystem.config.cjs`) runs three fork-mode processes: **sirius-web** (`apps/web`, `bun run
-start`, port 3003), **sirius-worker** (`apps/worker`, `bun run start`), and **sirius-mcp**
-(`apps/mcp`, `bun run start`, `MCP_PORT=3005`). All load the
-repo-root `.env`. The worker has no HTTP surface — it's purely the queue consumer. Full
-server setup (Postgres, Caddy, env mirror) is in `DEPLOY.md`; `bun run env:production`
+start -H 127.0.0.1`, port 3003), **sirius-worker** (`apps/worker`, `bun run start`), and
+**sirius-mcp** (`apps/mcp`, `MCP_PORT=3005`, `MCP_HOSTNAME=127.0.0.1`). All load the
+repo-root `.env` (mode 600). The worker has no HTTP surface — it's purely the queue consumer.
+Runtime files (staging, sight, social, originals, archives, quarantine) live in
+`/home/deploy/data/sirius/`, never in the checkout. The main `/etc/caddy/Caddyfile` belongs to
+copt-dev's provisioning — never edit it. Full runbook in `DEPLOY.md`; `bun run env:production`
 generates the local `.env.production` mirror (never overwrites an existing one).
 
 ## Environment
