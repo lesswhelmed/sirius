@@ -1,4 +1,8 @@
-import { expoClient } from "@better-auth/expo/client";
+import {
+  expoClient,
+  getCookie,
+  storageAdapter,
+} from "@better-auth/expo/client";
 import { createAuthClient } from "better-auth/react";
 
 import { authSecureStorage } from "@/lib/secure-storage";
@@ -42,3 +46,20 @@ export const {
 } = authClient;
 
 export { baseURL as authBaseURL };
+
+// Synchronous session-cookie header value ("" when signed out).
+// @better-auth/expo >=1.7 made `authClient.getCookie()` async, but it is just
+// `getCookie(await storage.getItemAsync("<storagePrefix>_cookie"))`. Callers that
+// build headers synchronously (audio player sources in useMemo, upload/SSE/chat
+// header builders, the Siri capture keychain mirror) read the same key through
+// the same chunk-aware adapter, synchronously — identical to the pre-1.7 getter.
+// Never throws: authSecureStorage swallows keychain errors (→ "").
+const COOKIE_STORAGE_KEY = "siriusapp_cookie";
+const cookieStorage = storageAdapter(authSecureStorage);
+export function getSessionCookie(): string {
+  try {
+    return getCookie(cookieStorage.getItem(COOKIE_STORAGE_KEY));
+  } catch {
+    return "";
+  }
+}

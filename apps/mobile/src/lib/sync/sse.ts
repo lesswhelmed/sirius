@@ -10,7 +10,7 @@
 import EventSource from "react-native-sse";
 
 import { checkServerSession, recoverWedgedAuthCookie } from "@/lib/api";
-import { authBaseURL, authClient, signOut } from "@/lib/auth-client";
+import { authBaseURL, getSessionCookie, signOut } from "@/lib/auth-client";
 import { pullChanges } from "./changes-pull";
 import { pullCommentChanges } from "./comment-changes-pull";
 import { pullReflectionChanges } from "./reflection-changes-pull";
@@ -154,7 +154,7 @@ async function open(): Promise<void> {
       return;
     }
   }
-  const cookie = authClient.getCookie();
+  const cookie = getSessionCookie();
   if (!cookie) {
     // Not signed in yet — retry later (sign-in will have a cookie by then).
     scheduleReconnect();

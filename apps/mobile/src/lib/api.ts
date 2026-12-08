@@ -3,7 +3,13 @@ import {
   FileSystemUploadType,
 } from "expo-file-system/legacy";
 
-import { authBaseURL, authClient, getSession, signOut } from "./auth-client";
+import {
+  authBaseURL,
+  authClient,
+  getSession,
+  getSessionCookie,
+  signOut,
+} from "./auth-client";
 import { clearAuthStorage, inspectStoredCookie } from "./auth-recovery";
 import { syncCaptureCredentials } from "./capture-credentials";
 
@@ -115,7 +121,9 @@ function recheckSession(): Promise<boolean> {
 // the server is reachable (so we never wipe auth just because we're offline).
 // Returns true if it cleared (the caller should then sign out so the gate routes
 // to sign-in). Mirrors the transport-failure branch of runWithAuthRetry.
-export async function recoverWedgedAuthCookie(reason: string): Promise<boolean> {
+export async function recoverWedgedAuthCookie(
+  reason: string,
+): Promise<boolean> {
   const cookie = inspectStoredCookie();
   const suspicious = cookie.toxic || cookie.len > 4096;
   if (!suspicious) return false;
@@ -258,13 +266,13 @@ export function resolveMediaUrl(
 
 // The session cookie header for callers that can't route through
 // `authClient.$fetch` (expo/fetch, EventSource, uploadAsync — none of them run
-// the expo plugin's fetch hooks). `authClient.getCookie()` is the SAME getter
+// the expo plugin's fetch hooks). `getSessionCookie()` is the SAME getter
 // those paths already use (see uploadFile() below and sync/sse.ts's EventSource
 // connection) — it reads the stored cookie through the configured
 // storagePrefix/SecureStore adapter, so this can never diverge into a stale/
 // wrong-jar cookie.
 export function sessionCookieHeader(): Record<string, string> {
-  const cookie = authClient.getCookie();
+  const cookie = getSessionCookie();
   return cookie ? { Cookie: cookie } : {};
 }
 
@@ -372,7 +380,7 @@ export async function uploadFile<T>(
   return runWithAuthRetry(async () => {
     // Rebuild headers each attempt so a refreshed cookie is picked up on retry.
     const headers: Record<string, string> = {};
-    const cookie = authClient.getCookie();
+    const cookie = getSessionCookie();
     if (cookie) {
       headers.Cookie = cookie;
     }

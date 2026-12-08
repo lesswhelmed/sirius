@@ -42,7 +42,7 @@ import {
 import type { Theme } from "@/constants/theme";
 import { useTheme, useThemedStyles } from "@/constants/theme-context";
 import { apiDelete, apiPatch, apiPostJson, ApiError, uploadFile } from "@/lib/api";
-import { authBaseURL, authClient } from "@/lib/auth-client";
+import { authBaseURL, getSessionCookie } from "@/lib/auth-client";
 import { db } from "@/lib/db/client";
 import {
   type ReflectionPromptRow,
@@ -98,7 +98,7 @@ function ReflectionAudioPlayer({
   const styles = useThemedStyles(makeStyles);
   const t = useTheme();
   const source = useMemo(() => {
-    const cookie = authClient.getCookie();
+    const cookie = getSessionCookie();
     return {
       uri: `${authBaseURL}/api/app/posts/${postSlug}/reflections/audio/${promptServerId}`,
       headers: cookie ? { Cookie: cookie } : undefined,

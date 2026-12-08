@@ -17,15 +17,15 @@
 		"check-types": "tsc --noEmit"
 	},
 	"dependencies": {
-		"@better-auth/api-key": "1.6.20",
-		"@better-auth/expo": "^1.6.20",
+		"@better-auth/api-key": "1.7.30",
+		"@better-auth/expo": "^1.7.30",
 		"@repo/db": "*",
-		"better-auth": "^1.6.20",
-		"resend": "^4.5.1"
+		"better-auth": "^1.7.30",
+		"resend": "^4.8.0"
 	},
 	"devDependencies": {
 		"@repo/typescript-config": "*",
-		"@types/node": "^22.15.3",
+		"@types/node": "^22.20.7",
 		"typescript": "~6.0.3"
 	}
 }

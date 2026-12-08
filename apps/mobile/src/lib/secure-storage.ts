@@ -40,9 +40,25 @@ function warnOnce(op: string, key: string, error: unknown): void {
   console.warn(`[secure-storage] ${op} "${key}" failed`, error);
 }
 
-// Satisfies the plugin's storage interface (sync getItem/setItem only — it
-// calls no remove). Errors are swallowed by contract; see header.
+// Satisfies the plugin's storage interface (sync getItem/setItem plus the
+// async getItemAsync/setItemAsync @better-auth/expo >=1.7 requires — it calls
+// no remove). Errors are swallowed by contract; see header.
 export const authSecureStorage = {
+  async getItemAsync(key: string): Promise<string | null> {
+    try {
+      return await SecureStore.getItemAsync(key, KEYCHAIN_OPTIONS);
+    } catch (error) {
+      warnOnce("get", key, error);
+      return null;
+    }
+  },
+  async setItemAsync(key: string, value: string): Promise<void> {
+    try {
+      await SecureStore.setItemAsync(key, value, KEYCHAIN_OPTIONS);
+    } catch (error) {
+      warnOnce("set", key, error);
+    }
+  },
   getItem(key: string): string | null {
     try {
       return SecureStore.getItem(key, KEYCHAIN_OPTIONS);
