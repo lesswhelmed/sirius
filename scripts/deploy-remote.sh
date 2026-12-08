@@ -48,10 +48,17 @@ git push origin "$DEPLOY_BRANCH"
 echo "==> remote deploy ($SSH_TARGET:$DEPLOY_APP_DIR)"
 ssh "${SSH_OPTS[@]}" "$SSH_TARGET" "cd '$DEPLOY_APP_DIR' && ./deploy.sh"
 
+# Retries briefly: on a first deploy (or a new domain) Caddy needs a few seconds
+# to obtain the TLS certificate after the site file is installed.
 verify() {
-  local url="$1" status
+  local url="$1" status="000" attempt
   echo "==> verify $url"
-  status="$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$url" || echo '000')"
+  for attempt in 1 2 3 4 5 6; do
+    status="$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$url" || true)"
+    [[ "$status" == "200" ]] && break
+    echo "    attempt $attempt: $status, retrying in 5s"
+    sleep 5
+  done
   if [[ "$status" == "200" ]]; then
     echo "✓ $url returned $status"
   else
