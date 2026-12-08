@@ -37,7 +37,8 @@ the server, then checks that `https://lesswhelmed.com` and
 `https://mcp.lesswhelmed.com/health` both return 200. It retries for up to ~30s, because on a
 first deploy (or a new domain) Caddy needs a few seconds to obtain the TLS certificate.
 
-`deploy.sh` (idempotent) loads nvm + bun → ensures ffmpeg → `git pull --ff-only` →
+`deploy.sh` (idempotent) loads nvm + bun → ensures ffmpeg → `git pull --ff-only` (if the pull changed `deploy.sh`, it re-runs
+the new version once, so script changes apply on the same deploy) →
 creates the data dirs from `.env` (mode 700) → checks each app sees its env →
 `bun install --frozen-lockfile` → prisma generate + migrate deploy → builds into
 `apps/web/.next-builds/<id>` (`--cache=local:r`: the build reads but never writes the turbo

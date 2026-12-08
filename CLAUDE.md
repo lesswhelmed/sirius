@@ -395,7 +395,7 @@ Moved from the old Linode on 2026-12-08 with a fresh database (no data carried o
 `deploy.sh` on the server over SSH, then verifies `https://lesswhelmed.com` and
 `https://mcp.lesswhelmed.com/health` return 200 (with a short retry while Caddy gets certs).
 `deploy.sh` (idempotent) runs on the host: load nvm + bun → ensure ffmpeg → `git pull
---ff-only` → create the runtime data dirs from `.env` (mode 700) → per-app env preflight →
+--ff-only` (re-execs itself once if the pull changed `deploy.sh`) → create the runtime data dirs from `.env` (mode 700) → per-app env preflight →
 `bun install --frozen-lockfile` → `db:generate` → `db:migrate:deploy` → `bun run build
 --cache=local:r` into `apps/web/.next-builds/<id>` with `.next-builds/current` symlinked (web
 `next.config.js` reads `distDir` from `BUILD_DIR`; the build never writes the turbo cache) →

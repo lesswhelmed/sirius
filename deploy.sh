@@ -48,7 +48,16 @@ else
 fi
 
 echo "==> git pull"
+SELF_BEFORE="$(git hash-object deploy.sh)"
 git pull --ff-only origin main
+
+# Bash keeps executing the copy of this script it already opened, so without this
+# a change to deploy.sh would only take effect on the NEXT deploy. If the pull
+# changed it, re-run the new version once (the steps above are idempotent).
+if [ -z "${SIRIUS_DEPLOY_REEXEC:-}" ] && [ "$(git hash-object deploy.sh)" != "$SELF_BEFORE" ]; then
+  echo "==> deploy.sh changed in this pull; re-running the new version"
+  SIRIUS_DEPLOY_REEXEC=1 exec ./deploy.sh "$@"
+fi
 
 # Compute DEPLOY_ID AFTER the pull so the .next-builds/<id> dir is labeled with the
 # commit actually checked out + built (not the pre-pull HEAD). Mislabeling here was
