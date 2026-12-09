@@ -18,7 +18,7 @@ the test.
   Metro on :8081, **and the worker daemon** — submissions only move `pending → processing →
 completed` because the worker polls; check `ps aux | grep "src/index.ts"`).
 - `psql` on `PATH`; repo `.env` populated (`DATABASE_URL`, `DEV_LOGIN_PASSWORD`, `GEMINI_API_KEY`).
-- Dev user signed in (`saleebmina@icloud.com` / `$DEV_LOGIN_PASSWORD`), userId
+- Dev user signed in (`<dev account email>` / `$DEV_LOGIN_PASSWORD`), userId
   `OJGsrO3g3QY33Oaj6B59KhHbEQ6p4cGS`.
 
 ## One-time harness setup (CRITICAL)

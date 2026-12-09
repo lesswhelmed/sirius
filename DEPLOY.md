@@ -12,7 +12,7 @@ Request path: internet → Caddy (80/443, automatic HTTPS) → `127.0.0.1:3003` 
 | Property    | Value                                                                    |
 | ----------- | ------------------------------------------------------------------------ |
 | Domains     | `lesswhelmed.com`, `mcp.lesswhelmed.com`                                 |
-| Server      | `5.161.206.166` / `2a01:4ff:f0:d647::1` (user `deploy`, key `~/.ssh/id_ed25519_hetzner`) |
+| Server      | `<SERVER_IP>` (user `deploy`, key `<SSH_KEY>`); real values in `.env.production` as `DEPLOY_HOST` / `DEPLOY_SSH_KEY` |
 | App dir     | `/home/deploy/apps/sirius` (git checkout, HTTPS clone of the public repo) |
 | Data dir    | `/home/deploy/data/sirius` (staging, sight, social, originals, archives, quarantine) |
 | Logs        | `/home/deploy/logs/sirius-{web,worker,mcp}-{out,error}.log`              |
@@ -21,8 +21,13 @@ Request path: internet → Caddy (80/443, automatic HTTPS) → `127.0.0.1:3003` 
 | Database    | Postgres role + database `sirius`                                        |
 | Caddy       | `infra/caddy/sirius.caddy` → `/etc/caddy/sites/sirius.caddy` (installed by `deploy.sh`) |
 
+The server address and SSH key path are not stored in the repo. They live in the gitignored
+`.env.production` as `DEPLOY_HOST` and `DEPLOY_SSH_KEY` (plus optional `DEPLOY_USER`, default
+`deploy`); `scripts/deploy-remote.sh` exits with an error if `DEPLOY_HOST` or `DEPLOY_SSH_KEY`
+is missing. In the commands below, `<SERVER_IP>` and `<SSH_KEY>` stand for those values.
+
 The SSH key has a passphrase. Load it once per login session:
-`ssh-add --apple-use-keychain ~/.ssh/id_ed25519_hetzner`.
+`ssh-add --apple-use-keychain <SSH_KEY>`.
 
 ## Routine deploys
 
@@ -53,8 +58,8 @@ the last 3 builds.
 missing (never overwrites). After changing it, push it to the server and redeploy:
 
 ```sh
-scp -i ~/.ssh/id_ed25519_hetzner .env.production deploy@5.161.206.166:/home/deploy/apps/sirius/.env.new
-ssh -i ~/.ssh/id_ed25519_hetzner deploy@5.161.206.166 \
+scp -i <SSH_KEY> .env.production deploy@<SERVER_IP>:/home/deploy/apps/sirius/.env.new
+ssh -i <SSH_KEY> deploy@<SERVER_IP> \
   'cd ~/apps/sirius && install -m 600 .env.new .env && rm .env.new'
 bun run deploy
 ```
@@ -65,7 +70,7 @@ All runtime paths in it (`INGEST_STAGING_DIR`, `SIGHT_IMAGE_DIR`, `SOCIAL_IMAGE_
 
 ## First-time setup (done 2026-12-08; kept for rebuilds)
 
-sirius moved here from the old Linode (`172.239.45.200`, now unreachable) on 2026-12-08
+sirius moved here from the old Linode server (now unreachable) on 2026-12-08
 with a **fresh, empty database**: no users, posts or media were carried over.
 
 Run as `deploy` on the server, after `source ~/.nvm/nvm.sh; export PATH="$HOME/.bun/bin:$PATH"`.

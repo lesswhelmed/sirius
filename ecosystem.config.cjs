@@ -5,8 +5,10 @@
 //   sirius-worker — long-running ingest worker daemon (apps/worker)
 //   sirius-mcp    — MCP corpus server (apps/mcp), Bun HTTP on port 3005
 //
-// Both inherit the repo-root .env via dotenv loading inside each app.
-// Override DEPLOY_ROOT for non-standard install paths.
+// All three inherit the repo-root .env: Bun auto-loads `.env` from each app's
+// cwd, and apps/{web,worker,mcp}/.env are git-tracked symlinks to ../../.env
+// (deploy.sh's preflight re-creates a missing one).
+// Override SIRIUS_DEPLOY_ROOT for non-standard install paths.
 
 const path = require("node:path");
 

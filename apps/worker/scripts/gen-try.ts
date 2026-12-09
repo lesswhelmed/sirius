@@ -1,18 +1,22 @@
 // Blackbox generation harness: make a REAL Gemini call through the worker's
-// runGemini() and print the drafted post + proof that the author voice and the
-// user's notes actually reached the model. No database is touched — we pass
-// submittedById:null and inject the voice via input.voiceProfile (the override
-// seam in runGemini), so only GEMINI_API_KEY is required (no DATABASE_URL).
+// runGemini() and print the drafted post + proof that the user's notes actually
+// reached the model. No database is touched — we pass submittedById:null, so
+// only GEMINI_API_KEY is required (no DATABASE_URL).
+//
+// NOTE: author voice is no longer injected. Since the raw-analysis pivot
+// (2026-07) bodies are neutral analyst voice and runGemini ignores
+// input.voiceProfile (gemini-runner.ts). `--voice` is still accepted and passed
+// through but has no effect, and the PROOF block's `voiceApplied` line prints
+// `undefined` because prompt:built no longer reports it.
 //
 // This is the verification tool for the model upgrade: run it to confirm a
 // model id resolves and returns valid structured output before changing the
 // AI_MODEL default.
 //
 // Usage (from repo root so root .env loads):
-//   bun run gen:try --kind note --note "weekend trip to the coast" \
-//     --voice "wry, terse, lowercase; dry humor"
+//   bun run gen:try --kind note --note "weekend trip to the coast"
 //   bun run gen:try --kind url  --url https://example.com --notes "focus on pricing"
-//   bun run gen:try --kind image --image apps/web/public/IMG_4297.JPG --voice "..."
+//   bun run gen:try --kind image --image apps/web/public/IMG_4297.JPG
 //   bun run gen:try --kind document --file ./paper.pdf --mime application/pdf
 //
 // Flags:
@@ -20,7 +24,7 @@
 //   --url    a URL (for --kind url; repeat or comma-separate for multiple)
 //   --note   the note text         (for --kind note)
 //   --notes  author's side notes   (any kind; the "Author's notes" block)
-//   --voice  author voice profile  (any kind; injected style-only block)
+//   --voice  ignored (legacy; voice no longer shapes any body)
 //   --image  path to an image file (for --kind image; repeat or comma-separate)
 //   --file   path to a media/doc   (for --kind video|audio|document)
 //   --mime   mime type override    (for --kind video|audio|document)

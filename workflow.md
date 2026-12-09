@@ -80,7 +80,7 @@ help workflow` first):
   `sirius-worker`;
   logs `/home/deploy/logs/sirius-worker-{out,error}.log`. Worker is
   healthy (CLASSIFY_ENABLED=true).
-- Creds: dev = `saleebmina@icloud.com` + `DEV_LOGIN_PASSWORD` (root
+- Creds: dev = `<dev account email>` + `DEV_LOGIN_PASSWORD` (root
   `.env`). PROD is a SEPARATE
   auth realm — same email, different password — ASK the owner for it
   before prod-login steps.

@@ -138,7 +138,8 @@ bun run db:migrate:deploy
 # at build time and at runtime, and stable across deploys — otherwise browser tabs
 # loaded from a prior build hit "Failed to find Server Action" after every redeploy.
 # We pull it from .env here so the build (this shell, passed through via turbo.json
-# globalEnv) and the pm2 runtime (apps load root .env via dotenv) use the same value.
+# globalEnv) and the pm2 runtime (Bun auto-loads root .env via the apps/<app>/.env
+# symlinks) use the same value.
 # Generate once with: openssl rand -base64 32
 echo "==> resolve Server Action encryption key"
 NEXT_SERVER_ACTIONS_ENCRYPTION_KEY="$(grep -E '^NEXT_SERVER_ACTIONS_ENCRYPTION_KEY=' .env | cut -d= -f2- || true)"

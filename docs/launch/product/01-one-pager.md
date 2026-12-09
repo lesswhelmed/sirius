@@ -13,8 +13,7 @@ _Single-page brief for press, investors, and partners. Last updated 2026-06-29._
 Sirius is the **life-context engine**: a native iOS + web app that turns everything
 you capture — links, photos, notes, code, videos, documents, even voice memos — into
 private, structured context about your life, then organizes, maps, and searches it.
-On iPhone, the AI drafting can run **entirely on-device**. You always review before
-anything is kept.
+You always review before anything is kept.
 
 ## Who it's for
 
@@ -37,16 +36,16 @@ ever closes the loop from scattered input to useful action.
 Everyone is building a **memory layer**. Memory is table stakes. Sirius owns the
 **context layer** that turns a second brain into a system that *acts* — a private,
 compounding graph of your aspirations, projects, and inputs, with ownership and
-on-device privacy as defaults, not upsells.
+privacy as defaults, not upsells.
 
 ## Key capabilities (ships today)
 
 | | |
 |---|---|
 | **Capture anything** | Capture tab + iOS Share Sheet — no app-switching |
-| **AI drafting** | Schema-validated Gemini pipeline; on-device option on iPhone |
-| **Auto-classified posts** | FINDING (URLs), SIGHT (images), BLOG (notes) + Instagram/YouTube |
-| **Catalog + Queue** | Private-by-default library; live pending → done state machine |
+| **AI drafting** | Schema-validated Gemini pipeline (on-device drafting is built but parked, not user-facing) |
+| **Auto-classified posts** | FINDING (URLs, GitHub, YouTube, documents), SIGHT (images, video), BLOG (notes, audio), SOCIAL (Instagram, X) |
+| **Catalog** | Private-by-default library, with an "In flight" board for captures still processing |
 | **The Tree / Observatory** | Your corpus mapped by meaning: taxonomy + 3D embedding space |
 | **Friends + shared feed** | Per-post PRIVATE / FRIENDS / GROUP / PUBLIC; named groups |
 | **Curated search** | Full-text + embedding similarity, RRF-fused, visibility-gated |
@@ -57,7 +56,6 @@ on-device privacy as defaults, not upsells.
 
 - Native iOS app + web app live at **lesswhelmed.com**; Android build exists in EAS.
 - AI drafting produces **schema-validated** posts — no brittle hand-parsed JSON.
-- **On-device drafting** on iPhone (local llama.rn model): private, no round-trip.
 - **Full export** of every retained original, emailed as a download link.
 - **No third-party ads, no cross-app tracking.**
 
@@ -73,7 +71,7 @@ Life Context **compounds** — competitors store; Sirius understands and acts.
 | Tier | Price | Includes |
 |---|---|---|
 | **Free** | $0 | Capture, catalog, search, Tree; AI-draft cap (~10/week, _ASSUMPTION_) |
-| **Pro** | TBD _(ASSUMPTION)_ | Unlimited AI drafts, on-device drafting, MCP key, full export |
+| **Pro** | TBD _(ASSUMPTION)_ | Unlimited AI drafts (no weekly cap) + one-tap AI regenerate of bookmarks saved past the cap. MCP keys and full export are available on every tier. |
 
 RevenueCat-backed subscriptions. _(Exact Pro price: TBD.)_
 

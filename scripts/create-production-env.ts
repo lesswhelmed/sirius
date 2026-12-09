@@ -37,8 +37,11 @@ function template(): string {
 # ─── Deploy orchestration (read by scripts/deploy-remote.sh) ────────────────
 DEPLOY_APP_NAME=sirius
 DEPLOY_BRANCH=main
-DEPLOY_HOST=5.161.206.166
-DEPLOY_SSH_KEY=~/.ssh/id_ed25519_hetzner
+# Required by deploy-remote.sh (it exits with an error if HOST or SSH_KEY is unset).
+# Real values live only here, never in the repo.
+DEPLOY_HOST=<server_ip_or_hostname>
+DEPLOY_USER=deploy
+DEPLOY_SSH_KEY=<path_to_ssh_private_key>
 DEPLOY_APP_DIR=/home/deploy/apps/sirius
 DEPLOY_VERIFY_URL=https://lesswhelmed.com
 

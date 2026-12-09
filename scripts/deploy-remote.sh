@@ -25,19 +25,30 @@ set +a
 DEPLOY_APP_NAME="${DEPLOY_APP_NAME:-sirius}"
 DEPLOY_BRANCH="${DEPLOY_BRANCH:-main}"
 DEPLOY_HOST="${DEPLOY_HOST:-${DEPLOY_SERVER:-}}"
-DEPLOY_SSH_KEY="${DEPLOY_SSH_KEY:-$HOME/.ssh/id_ed25519_hetzner}"
+# SSH login user. `deploy` is the conventional account on the shared server
+# (it also appears in every /home/deploy path), so it stays the default.
+DEPLOY_USER="${DEPLOY_USER:-deploy}"
+# No default: the server address and key path live only in the gitignored
+# .env.production, never in the (public) repo.
+DEPLOY_SSH_KEY="${DEPLOY_SSH_KEY:-}"
 DEPLOY_APP_DIR="${DEPLOY_APP_DIR:-/home/deploy/apps/sirius}"
 DEPLOY_VERIFY_URL="${DEPLOY_VERIFY_URL:-https://lesswhelmed.com}"
 DEPLOY_MCP_VERIFY_URL="${DEPLOY_MCP_VERIFY_URL:-https://mcp.lesswhelmed.com/health}"
 
 if [[ -z "$DEPLOY_HOST" ]]; then
   echo "✗ DEPLOY_HOST (or DEPLOY_SERVER) is not set in $ENV_FILE" >&2
+  echo "  Add DEPLOY_HOST=<server IP or hostname> to $ENV_FILE." >&2
+  exit 1
+fi
+if [[ -z "$DEPLOY_SSH_KEY" ]]; then
+  echo "✗ DEPLOY_SSH_KEY is not set in $ENV_FILE" >&2
+  echo "  Add DEPLOY_SSH_KEY=<path to the server's SSH private key> to $ENV_FILE." >&2
   exit 1
 fi
 
 # Expand a leading ~ in the key path so ssh -i resolves it.
 DEPLOY_SSH_KEY="${DEPLOY_SSH_KEY/#\~/$HOME}"
-SSH_TARGET="deploy@${DEPLOY_HOST}"
+SSH_TARGET="${DEPLOY_USER}@${DEPLOY_HOST}"
 # Use only the configured key (an agent full of keys can trip MaxAuthTries).
 SSH_OPTS=(-i "$DEPLOY_SSH_KEY" -o IdentitiesOnly=yes -o ConnectTimeout=15)
 

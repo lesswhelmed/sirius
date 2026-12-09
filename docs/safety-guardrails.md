@@ -85,7 +85,7 @@ The reconciliation key matches `posts.submissionId`: an image batch is
 
 ## Admin protocol (v1)
 
-On a flag the admin (`SAFETY_ALERT_EMAIL`, default `saleebmina@copt.dev`) gets a
+On a flag the admin (`SAFETY_ALERT_EMAIL`, default = the `DEFAULT_ALERT_EMAIL` constant in `packages/safety/src/config.ts`) gets a
 severity-tiered email. The original is moved to `QUARANTINE_DIR` (outside any
 served directory, **kept** as evidence) and a `ModerationEvent` row records the
 verdict. There is no review dashboard and no auto-suspend in v1; review is manual

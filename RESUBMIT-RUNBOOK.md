@@ -93,8 +93,8 @@ resubmission — rejection 2c02b4c2)"**. Submit for review.
 
 Moderation duty (the 24h SLA you committed to in the reply): usage and flow are in the
 `--help` of `bun run scripts/moderation/resolve-report.ts` (list → takedown/delete →
-ban → resolve). Report/block alerts email `SAFETY_ALERT_EMAIL` (defaults to
-saleebmina@copt.dev).
+ban → resolve). Report/block alerts email `SAFETY_ALERT_EMAIL` (defaults to the
+`DEFAULT_ALERT_EMAIL` constant in code — the owner's inbox).
 
 ---
 

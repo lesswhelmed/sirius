@@ -50,7 +50,7 @@ the missing safety mechanics (and fix the rating answer), not to hide the feed.
   Gemini content gate (`docs/safety-guardrails.md`, `apps/worker/src/pipeline/safety/`)
   scans every capture **before** a post exists; flagged material never becomes a post —
   quarantine + `ModerationEvent` row + admin email via `@repo/auth/email` (Resend,
-  `SAFETY_ALERT_EMAIL` → `saleebmina@copt.dev`). Apple still requires the four *reactive*
+  `SAFETY_ALERT_EMAIL` → the owner's admin inbox). Apple still requires the four *reactive*
   mechanisms above — pre-moderation alone doesn't satisfy 1.2.
 - **better-auth `admin()` plugin is registered** (`packages/auth/src/index.ts`) and its
   columns (`role`, `banned`, `banReason`, `banExpires`) already exist on `user` — but
@@ -429,7 +429,7 @@ deletion flow on **both iOS and web**, via better-auth's `deleteUser`:
 - [x] Reviewer account exists on prod (`reviewer@lesswhelmed.com`). **Password rotated
   2026-07-10** — the value in ASC App Review is stale until updated from `.env`
   `PROD_LOGIN_PASSWORD`. Re-seed (terms gate armed) as the last pre-submit step.
-- [x] Contact email: `saleebmina@copt.dev` (kept).
+- [x] Contact email: `<owner email>` (kept).
 - [x] Category: Primary **Productivity**, secondary **Lifestyle**.
 - [x] Age rating: answered with **UGC = Yes** (see the questionnaire section — this was
   the 2.3.6 fix; accept the computed rating).
@@ -458,7 +458,7 @@ deletion flow on **both iOS and web**, via better-auth's `deleteUser`:
 - [x] Apple Developer Program membership — Team **L7U86T3YRV** (Mina Saleeb, Individual)
 - [x] Distribution cert + provisioning profiles on EAS (valid to **2027-06-01**), for both
   `dev.copt.sirius` and `dev.copt.sirius.share-extension`
-- [x] Logged into EAS — `minasaleeb` / `saleebmina@copt.dev`
+- [x] Logged into EAS — `<owner Expo account>` / `<owner email>`
   (verify any time: `cd apps/mobile && bunx eas-cli whoami`)
 - [x] App Store Connect access (same Apple ID on the team)
 - [x] A Mac is **optional** — EAS builds in the cloud. You only need a Mac for the

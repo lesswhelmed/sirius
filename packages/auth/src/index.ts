@@ -19,8 +19,10 @@ const extraTrustedOrigins = (process.env.AUTH_TRUSTED_ORIGINS ?? "")
   .map((origin) => origin.trim())
   .filter(Boolean);
 
-// In dev, trust the local web app, the portless dev URL (https://sirius.localhost,
-// which the web app + iOS Simulator hit), the Expo web dev server (localhost:8081),
+// In dev, trust the local web app, the portless dev URLs (https://sirius.local —
+// what LAN mode serves to the web app, iOS Simulator, and devices — plus the
+// non-LAN-mode https://sirius.localhost, kept so switching modes is an env
+// change), the Expo web dev server (localhost:8081),
 // and the native mobile deep-link scheme so logins aren't blocked as cross-origin.
 // The Expo auth client (apps/mobile) calls back via `siriusapp://`, which better-auth's
 // expo() plugin requires to be a trusted origin. `http://localhost:3000` is kept so a

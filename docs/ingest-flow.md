@@ -48,13 +48,13 @@ flowchart TD
         D0{"client on-device<br/>draft supplied?"}
         D0 -->|"yes — FREE, skips Gemini"| WP
         D0 -->|no| BR{"attributed?<br/>(userId != null)"}
-        BR -->|"no — bearer, unmetered"| G
+        BR -->|"no — bearer, process-local meter"| G
         BR -->|yes| Q{"reserveAiGeneration<br/>weekly quota"}
         Q -->|"Pro / under cap"| G["runGemini()<br/>Vercel AI SDK · Output.object + Zod"]
         Q -->|"free user over cap"| STUB["buildManualStub()<br/>DRAFT stub, no AI body"]
 
         G --> R{"route by input.kind"}
-        R -->|"url"| RU["GitHub / Instagram / Twitter / YouTube<br/>dedicated paths → fall back to url_context<br/>⇒ forced FINDING"]
+        R -->|"url"| RU["GitHub / Instagram / Twitter / YouTube<br/>dedicated paths → fall back to url_context<br/>⇒ FINDING · Instagram⇒SOCIAL<br/>Twitter⇒SOCIAL (article⇒FINDING)"]
         R -->|"image batch"| RIMG["inline image parts + OCR pre-pass<br/>⇒ forced SIGHT"]
         R -->|"note"| RN["⇒ forced BLOG"]
         R -->|"video / audio / document"| RF["reference-only summary<br/>video⇒SIGHT · audio⇒BLOG · document⇒FINDING"]
@@ -67,8 +67,8 @@ flowchart TD
     subgraph PERSIST["4 · PERSIST  (post-writer.ts)"]
         direction TB
         WP["writePost()"]
-        WP --> M1["copy images → public/sight/&lt;batchId&gt;/<br/>(social → public/social/)<br/>rewrite IMAGE_N placeholders → URLs"]
-        M1 --> M2["connectOrCreate Tag / Category<br/>UPSERT Post by slug"]
+        WP --> M1["copy images → public/sight/&lt;batchId&gt;/<br/>(social → public/social/)<br/>image URLs → Post.images"]
+        M1 --> M2["connectOrCreate Tag / Category<br/>UPSERT Post by source identity"]
         M2 --> M3["assignOrg → enqueue owner-scene recompute<br/>move staged original → ORIGINALS_DIR (private)"]
         M3 --> M4["markCompleted(ids)<br/>delete staged file"]
     end
@@ -121,15 +121,22 @@ optimistic lock). Stuck `processing` rows are reclaimed after the lease
 
 ## 3 · Draft (pipeline/pipeline.ts)
 
-`processIngest` runs three drafting paths in priority order
+Before any drafting, `processIngest` runs the **safety gate** (`runSafetyGate`,
+`pipeline.ts:72`): it scans user-produced material (notes, images, files, a client draft,
+direct PDF links — not third-party social/YouTube/GitHub pages, `safety/targets.ts:165`)
+and either passes, throws `SafetyFlagError` (harmful → quarantine + flag, no post) or
+`SafetyScanError` (scan couldn't run → retryable; fail-closed).
+
+`processIngest` then runs three drafting paths in priority order
 (`apps/worker/src/pipeline/pipeline.ts`):
 
 1. **Client draft** — a valid on-device draft from the mobile app (`tryClientDraft`)
    skips Gemini entirely and is **FREE / never metered**.
 2. **Server Gemini, metered** — for an *attributed* ingest (`userId != null`), gate on the
    user's weekly quota (`reserveAiGeneration`); Pro users always pass. **Unattributed bearer
-   ingests (`userId == null`) skip the quota gate entirely** (`pipeline.ts:84`) and run
-   Gemini unmetered — there's no one to attribute.
+   ingests (`userId == null`) have no per-user quota** but are capped by a process-local
+   meter (`consumeBearerAiGeneration`, `pipeline.ts:103-107`); over the cap they fall back to a
+   `DRAFT` stub, so a leaked `INGEST_TOKEN` can't run up unbounded Gemini spend.
 3. **Manual stub** — a free user over the limit gets a `DRAFT` stub (no AI body) via
    `buildManualStub` instead of a failure, so the ingest still lands.
 
@@ -138,13 +145,13 @@ optimistic lock). Stuck `processing` rows are reclaimed after the lease
 
 | `input.kind` | Path | Forced type |
 |---|---|---|
-| `url` | Dedicated **GitHub**, **Instagram** (Apify), **Twitter**, **YouTube** (transcript) paths, each **falling back to `url_context`**; multi-URL / plain URLs go straight to `url_context`. `url_context` tool fetches/summarizes, then a second call structures it (tools + JSON mode can't coexist in one Gemini call). | `FINDING` |
+| `url` | A single URL tries a dedicated **GitHub** → **Instagram** (Apify) → **Twitter** → **YouTube** (transcript) path in that order (`gemini-runner.ts:372-445`), each **falling back to `url_context`**; multi-URL / plain URLs go straight to `url_context`. `url_context` tool fetches/summarizes, then a second call structures it (tools + JSON mode can't coexist in one Gemini call). | `FINDING` (`url_context` `gemini-runner.ts:499`, GitHub `github/runner.ts:111`, YouTube `youtube/runner.ts:529`); **Instagram → `SOCIAL`** (`instagram/runner.ts:300`); **Twitter → `SOCIAL`, or `FINDING` for an X article** (`twitter/runner.ts:180`) |
 | `image` | Inline image parts + a concurrent OCR pre-pass. | `SIGHT` |
 | `note` | Compose a BLOG entry from the author's notes. | `BLOG` |
-| `video` / `audio` / `document` | Reference-only summary of the attached file (submitted via the `ingest-file` routes); no media embedded in the post. | `video` → `SIGHT`, `audio` → `BLOG`, `document` → `FINDING` |
+| `video` / `audio` / `document` | Reference-only summary of the attached file (submitted via the `ingest-file` routes); no media embedded in the post. Documents try the dedicated `document/runner.ts` first, then a direct Gemini file part. | `video` → `SIGHT`, `audio` → `BLOG`, `document` → `FINDING` (`gemini-runner.ts:581-585`) |
 
 The post **type is forced by the worker after the model returns** (`toGeminiOutput`'s
-`forcedType` arg, `gemini-runner.ts:161`) so a model regression can't drift the type.
+`forcedType` arg, `gemini-runner.ts:213`) so a model regression can't drift the type.
 
 ## 4 · Persist (post-writer.ts)
 
@@ -155,10 +162,9 @@ The post **type is forced by the worker after the model returns** (`toGeminiOutp
 2. Stores images as **structured metadata** on `Post.images` (a JSON array of
    `{url, alt}`, `post-writer.ts:458`) — the post **body contains no image references**.
    Gemini is explicitly instructed not to write image markdown/URLs in the body
-   (`gemini-runner.ts:88`). (The file-header comment still mentions "rewrite `IMAGE_N`
-   placeholders" — that's stale; `IMAGE_N` appears nowhere in the actual logic.)
+   (`gemini-runner.ts:88`).
 3. `connectOrCreate`s Tag/Category rows and **upserts** the `Post` keyed by **source
-   identity** (`providerId_sourceRecordId`, `post-writer.ts:448`), not by slug; the slug is
+   identity** (`providerId_sourceRecordId`, `post-writer.ts:482`), not by slug; the slug is
    resolved separately (`resolveSlug`, `post-writer.ts:389`) and only used on create.
 4. Moves the staged original into the private `ORIGINALS_DIR`
    (`{userId}/{submissionId}/{file}`), recording `IngestSubmission.retainedFilePath`.

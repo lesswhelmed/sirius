@@ -10,9 +10,11 @@ const nextConfig = {
 	// Prefetch one reusable static App Shell per route; URL-specific data
 	// (params/searchParams) streams in after navigation. Requires cacheComponents.
 	partialPrefetching: true,
-	// Local dev is served behind portless (https://sirius.localhost on this Mac,
-	// https://sirius.local over LAN/mDNS for physical devices; proxy forwards to
-	// next dev on :3000). Next 16 rejects cross-origin dev requests from
+	// Local dev is served behind portless in LAN mode at https://sirius.local
+	// (this Mac, the iOS Simulator, and physical devices over mDNS; proxy
+	// forwards to next dev on :3000). LAN mode serves ONLY the .local name;
+	// sirius.localhost is the non-LAN-mode name, kept whitelisted so switching
+	// modes is an env change. Next 16 rejects cross-origin dev requests from
 	// unlisted hostnames. The names come from the ONE source of truth shared
 	// with better-auth's trusted origins: packages/auth/dev-hosts.js.
 	// 10.0.2.2 is the Android emulator's alias for the Mac host loopback — it

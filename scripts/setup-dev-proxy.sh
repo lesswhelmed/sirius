@@ -2,13 +2,15 @@
 #
 # One-time (per boot) local dev proxy setup for portless.
 #
-# Puts the web dev server behind stable HTTPS URLs — https://sirius.localhost
-# (this Mac + simulator) and https://sirius.local (any device on the same
-# Wi-Fi, via mDNS LAN mode) — so the mobile app's EXPO_PUBLIC_AUTH_BASE_URL
-# never goes stale and a physical iPhone can reach the dev stack. Run this
-# BEFORE `bun run dev`: turbo runs the dev task non-interactively and portless
-# can't sudo-elevate to bind :443 from inside the turbo TUI, so the proxy
-# daemon must already be up.
+# Puts the web dev server behind a stable HTTPS URL — https://sirius.local,
+# served in portless LAN mode (`--lan`, mDNS) to this Mac, the iOS Simulator,
+# AND any device on the same Wi-Fi. LAN mode serves ONLY the .local name;
+# https://sirius.localhost is the non-LAN-mode name and 404s while LAN mode is
+# active (both stay whitelisted in packages/auth/dev-hosts.js). This keeps the
+# mobile app's EXPO_PUBLIC_AUTH_BASE_URL from going stale and lets a physical
+# iPhone reach the dev stack. Run this BEFORE `bun run dev`: turbo runs the
+# dev task non-interactively and portless can't sudo-elevate to bind :443 from
+# inside the turbo TUI, so the proxy daemon must already be up.
 #
 # The proxy is a persistent background daemon — you only need this after a reboot
 # (or after `portless proxy stop`); portless persists LAN mode across restarts.
@@ -38,7 +40,7 @@ echo "==> Ensuring the portless CA is trusted in the macOS system store…"
 portless trust || true
 
 # The iOS Simulator does NOT inherit the macOS system trust store on modern iOS
-# versions, so HTTPS calls to https://sirius.localhost fail with a cert error
+# versions, so HTTPS calls to https://sirius.local fail with a cert error
 # until the portless root CA is added to the *booted* simulator's keychain.
 if command -v xcrun >/dev/null 2>&1; then
   if xcrun simctl list devices booted 2>/dev/null | grep -q "(Booted)"; then

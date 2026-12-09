@@ -1,5 +1,12 @@
 # Open-source release plan: Sirius → "Lesswhelmed" public repo
 
+> **2026-12-09:** `lesswhelmed/sirius` was found to be **PUBLIC** on GitHub (not private as
+> this plan assumes in Phase 3). Production infra details (Hetzner server IPv4/IPv6, old
+> Linode IP, SSH key path) were scrubbed from HEAD in `DEPLOY.md`,
+> `scripts/deploy-remote.sh` and `scripts/create-production-env.ts` (host/key now come
+> only from the gitignored `.env.production`). They **remain in git history** — a history
+> rewrite or the fresh-history export below is still required to remove them.
+
 > Status: **Phases 0–1 and 2.5 DONE (2026-07-10)** — Spritecook key revoked, reviewer +
 > 7 friend.demo passwords rotated on prod, plaintext scrubbed from the review guide, and
 > the Lesswhelmed brand rename landed (commit `1bd7874`: 62 files, 136 strings; contracts
@@ -95,7 +102,7 @@ Verify: `bun run db:generate && bun run check-types --force && bun run lint --fo
 
 ## Phase 2.5 — Brand rename: Sirius → Lesswhelmed (branch in the private repo)
 
-Brand-level only. **Unchanged legacy internals** (documented in the README): bundle id
+Brand-level only. **Unchanged legacy internals** (documented in `docs/architecture.md`): bundle id
 `dev.copt.sirius`, deep-link scheme `siriusapp://`, EAS projectId, portless host
 `sirius.local`, PM2 process names `sirius-web`/`sirius-worker`/`sirius-mcp`,
 package/workspace names.
@@ -129,6 +136,8 @@ package/workspace names.
    - Rewrite the stale root `README.md` (still describes the Turborepo starter): what
      **Lesswhelmed** is, the "Sirius AI" chat feature, architecture, setup
      (`.env.example`, `worker:setup`, `db:generate`), the legacy-internals note, license.
+     **Done 2026-12-09:** `README.md` rewritten, with `docs/architecture.md` and
+     `docs/development.md` alongside it.
    - `gh repo create lesswhelmed/lesswhelmed --public` + push the single commit —
      **only after Mina confirms**; that's the publish moment.
 3. Existing `lesswhelmed/sirius` stays **private** with full history (it retains the
@@ -139,7 +148,9 @@ package/workspace names.
 1. `brew install gitleaks` → `gitleaks detect --source <export-dir>` over the export's
    full (single-commit) history — must be clean.
 2. Targeted greps in the export for known-bad strings: the old reviewer password,
-   `sc_live_`, `172.239.45.200`, `saleebmina@`, `id_copt_dev_v1` — zero hits required.
+   `sc_live_`, `172.239.45.200`, `saleebmina@`, `id_copt_dev_v1`, the current server's
+   IPv4/IPv6 and SSH key file name (read them from `DEPLOY_HOST` / `DEPLOY_SSH_KEY` in the
+   gitignored `.env.production` at check time; never write them into a tracked file) — zero hits required.
 3. Build check in the export clone: `bun install && bun run db:generate && bun run build`
    — proves excluded files weren't imported and the rename broke nothing.
 4. Rename sweep: grep the export for remaining user-facing "Sirius" — each hit must be an

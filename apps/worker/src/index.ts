@@ -1,6 +1,6 @@
 // Long-running daemon: poll the IngestSubmission table, claim a row (or a full
 // image batch once totalCount rows are present), run the pipeline, mark the
-// row(s) completed or failed. Run with `bun run start` (see README).
+// row(s) completed or failed. Run with `bun run start` (see docs/development.md).
 import { setTimeout as sleep } from "node:timers/promises";
 import {
   claimNextArchiveRequest,

@@ -1,7 +1,8 @@
 // Persists a Gemini-drafted post directly into the database. Replaces the
 // copt-dev mdx-writer.ts: instead of writing an MDX file to a git workspace +
 // opening a PR, we (a) copy any image batch into apps/web/public/sight/<batch>
-// so Next.js can serve them, (b) rewrite IMAGE_N placeholders to served URLs,
+// so Next.js can serve them, (b) record them as structured Post.images
+// ({url, alt}) — the body carries no image references,
 // (c) upsert Tag / Category rows for the draft, and (d) upsert the Post row
 // itself in a single transaction.
 
@@ -443,7 +444,7 @@ export async function writePost(
       ? (sightImages[0]?.url ?? null)
       : await localizeCoverImage(getImageUrl(parsed.frontmatter), slug);
 
-  // Video ingest → BLOG with no source cover. Pull a poster frame from the
+  // Video ingest → SIGHT with no source cover. Pull a poster frame from the
   // staged video with ffmpeg and use it as the cover. The staged file still
   // exists here (retention moves it only AFTER writePost). Non-fatal: returns
   // null if ffmpeg is missing or extraction fails, falling through to image-gen.

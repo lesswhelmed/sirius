@@ -4,9 +4,11 @@ This file provides guidance to Codex (claude.ai/code) when working with code in 
 
 ## What this is
 
-`sirius-2-simple` is a content-ingest + AI publishing app, not the Turborepo starter the
-root `README.md` still describes (that README is stale — ignore it). Users submit URLs,
-images, or notes; a background worker drafts a blog/finding/sight post with Gemini and
+`sirius-2-simple` is a content-ingest + AI publishing app (product name **Lesswhelmed**).
+The root `README.md` is the people-first product overview; the technical docs are
+`docs/architecture.md` (system design) and `docs/development.md` (local setup + workflow).
+Code is the source of truth — where any doc disagrees with it, the code wins. Users submit
+URLs, images, notes, or files; a background worker drafts a post with Gemini and
 writes it straight to Postgres, where the web app serves it. It is a simplified migration
 of `copt-dev` (see the additional working directory) that **deliberately dropped the
 git-branch + commit + PR publishing flow in favor of direct DB writes** — comments
@@ -101,9 +103,11 @@ no root alias yet, ask if you want one). A `production-device` profile also exis
   (server-URL env, the masked-view fingerprint pitfall, service-account key). iOS is the
   `ios-app-store-deploy` skill.
 - Three profiles/channels: `development` (dev client, localhost), `preview` (internal,
-  `lesswhelmed.com`), `production` (store, `lesswhelmed.com`). Per-profile env:
-  `EXPO_PUBLIC_AUTH_BASE_URL` differs across all three; `preview`/`production` also set the
-  RevenueCat keys, and `production` sets `EXPO_PUBLIC_ON_DEVICE_AI=true`. Because
+  `lesswhelmed.com`), `production` (store, `lesswhelmed.com`). Per-profile env: only
+  `preview` and `production` have an `env` block (both set `EXPO_PUBLIC_AUTH_BASE_URL` to
+  `https://lesswhelmed.com` plus the RevenueCat keys; `production` also sets
+  `EXPO_PUBLIC_ON_DEVICE_AI=true`). `development` has **no** `env` block — a dev client's
+  JS comes from local Metro, which reads `apps/mobile/.env`. Because
   `apps/mobile/.env` is gitignored + `requireCommit` builds the committed tree, cloud builds
   get env **only** from the `eas.json` profile `env` (never the dev `sirius.local`).
 - Reproducibility: `cli.appVersionSource: "remote"` (EAS owns build numbers),
@@ -112,15 +116,23 @@ no root alias yet, ask if you want one). A `production-device` profile also exis
   builds with a matching native fingerprint.
 - Prod auth: `AUTH_TRUSTED_ORIGINS` **must include `siriusapp://`** (dev trusts it
   automatically — see `packages/auth/src/index.ts`).
-- On-device AI feature flag: **`EXPO_PUBLIC_ON_DEVICE_AI`** (mobile `.env` / per-EAS-profile
-  in `eas.json`) is the master JS switch for ALL on-device LLM work (drafting, the `/llm`
-  download+chat screen, the dev `/llm-test` bench). It **defaults off** (unset/anything but
-  `"true"`); when off the whole feature is hidden — the composer "Draft on device" toggle and
-  its `/llm` entry points don't render, `/llm` shows a neutral "not available" state,
-  `canDraftOnDevice()`/`canDraftSightOnDevice()` short-circuit to `false`, and captures route
-  to the server worker. Inlined by Expo at build time (`apps/mobile/src/lib/llm/flag.ts` →
-  `ON_DEVICE_AI_ENABLED`). The native `llama.rn` bridge is still bundled (the gate below is
-  unaffected), so flipping the env back on needs no native change.
+- On-device AI is **parked**. `/llm` is now an **ungated, online server chat** ("Ask"
+  entry on the Catalog tab): it streams from `POST /api/app/chat` (`apps/web/lib/chat/agent.ts`,
+  Gemini Flash driving the `@repo/research-agent` tool loop) via `useChat`; history is
+  mirrored into local SQLite. It does not read `EXPO_PUBLIC_ON_DEVICE_AI`. On-device
+  drafting is unreachable from the UI: the composer hardcodes `onDeviceCuration: false`
+  (`(tabs)/composer.tsx`), the share/capture screens pass none, and nothing in the UI sets
+  the stored `onDeviceCuration` setting (default `false`).
+- On-device AI feature flag: **`EXPO_PUBLIC_ON_DEVICE_AI`** (inlined at build time,
+  `apps/mobile/src/lib/llm/flag.ts` → `ON_DEVICE_AI_ENABLED`; **defaults off** — anything but
+  `"true"`) now only gates the dormant on-device drafting code: the `draftLocally` /
+  SIGHT-draft checks in `src/lib/materials.ts` and `canDraftOnDevice()` /
+  `canDraftSightOnDevice()` in `src/lib/llm/curate.ts`, which return `false` when it is off.
+  Both also require `onDeviceCuration === true`, so with the flag on (as in `production`)
+  captures still go to the server worker. The dev-only `/llm-test` bench is NOT gated by it
+  (its server-chat card always works; it just labels the on-device cards inert). The native
+  `llama.rn` bridge is still bundled (the gate below is unaffected), so re-enabling needs no
+  native change.
 - On-device AI gate: every `build:*` script and EAS's `eas-build-post-install` hook
   run `bun run verify:native-ai` (`scripts/verify-native-ai.mjs`) BEFORE the cloud
   prebuild/compile — it asserts `llama.rn` is installed at the pinned `0.12.4`, ships
@@ -156,8 +168,9 @@ Lint note: **ESLint** does the real linting per app (flat config from `@repo/esl
   (the bundle id `dev.copt.sirius` is for `simctl launch`, NOT a deep-link scheme); there is
   **no `/explore` route** — the Explore tab is `siriusapp://tree`. The full route + deep-link
   map is `apps/mobile/docs/ROUTES.md` (consult it before deep-linking). Talks to `apps/web`
-  APIs with the better-auth Expo client; also drafts posts on-device (`src/lib/llm/`,
-  llama.rn — see repo-root `docs/HANDOFF-on-device-ai.md`). Binding contracts for new mobile
+  APIs with the better-auth Expo client. On-device drafting code (`src/lib/llm/`, llama.rn —
+  see repo-root `docs/HANDOFF-on-device-ai.md`) is still bundled but parked (see the
+  on-device AI bullets under "Mobile builds"). Binding contracts for new mobile
   surfaces: theming/WCAG-AA in `apps/mobile/docs/THEMING.md`; accessibility (VoiceOver +
   Reduced Motion evidence, App Store Connect answers, and the "Accessibility contract"
   section) in `docs/accessibility.md`.
@@ -187,9 +200,12 @@ Lint note: **ESLint** does the real linting per app (flat config from `@repo/esl
 - `packages/ingest-classify` — `@repo/ingest-classify`: pure, host-agnostic capture-tray
   classification (display + pre-submit validation ONLY — the worker still forces the final
   post type); shared by the web composer and mobile Capture.
-- `packages/research-agent` — `@repo/research-agent`: host-agnostic core of the on-device
-  "ask my posts" assistant (embed query → cosine-rank local vectors → stream a cited
-  answer; runtimes injected via ports).
+- `packages/research-agent` — `@repo/research-agent`: host-agnostic "ask my posts" core
+  (search → open posts → stream a cited answer; runtimes injected via ports). Its live
+  consumer is the server chat agent (`apps/web/lib/chat/agent.ts`, behind `/api/app/chat`,
+  which mobile `/llm` calls). The mobile on-device ask path (`askMyPosts` in
+  `src/lib/research/ask.ts`) is parked — only the dev `/llm-test` bench calls it, though
+  sync still fills the local vector store (`src/lib/sync/reconcile.ts`).
 - `packages/{eslint-config,typescript-config}` — shared configs.
 - `plugins/sirius-research` — Codex plugin: connects to the `apps/mcp` corpus server
   via `.mcp.json` and adds corpus-research skills; blackbox smoke in `scripts/smoke.sh`.
@@ -203,10 +219,12 @@ worker never call each other directly, they only share the DB and the `@repo/db`
    which computes a dedup `contentHash`, stages image bytes to disk, and calls
    `createSubmission` (`packages/db/src/ingest.ts`). A row is inserted as `pending`.
    - **Two auth paths, same submit logic:**
-     - `/api/ingest` + `/api/ingest-images` — **bearer token** (`INGEST_TOKEN`, constant-time
-       compared in `lib/ingest/auth.ts`). Used by iOS Shortcuts / scripts. No user attribution.
-     - `/api/app/ingest` + `/api/app/ingest-images` — **session auth** (better-auth). Used by
-       the web composer and mobile; attaches `submittedById`.
+     - `/api/ingest` + `/api/ingest-images` + `/api/ingest-file` — **bearer token**
+       (`INGEST_TOKEN`, constant-time compared in `lib/ingest/auth.ts`). Used by iOS
+       Shortcuts / scripts. No user attribution.
+     - `/api/app/ingest` + `/api/app/ingest-images` + `/api/app/ingest-file` — **session
+       auth** (better-auth). Used by the web composer and mobile; attaches `submittedById`.
+     - The `ingest-file` routes take video/audio/document uploads.
 2. **Claim (worker).** `apps/worker/src/index.ts` polls every `INGEST_POLL_INTERVAL_MS`
  and fills up to `INGEST_WORKER_CONCURRENCY` in-flight jobs (capped at 8).
  `claimNextNonImage` grabs one url/note row; `claimReadyImageBatch` waits until all
@@ -214,8 +232,13 @@ worker never call each other directly, they only share the DB and the `@repo/db`
    SIGHT post. Claiming flips `pending → processing` via a guarded `updateMany` (count-check
  = optimistic lock). Shutdown drains active jobs for `INGEST_SHUTDOWN_DRAIN_MS`, then exits
  and lets lease reclaim recover anything still processing. State machine: `pending → processing → completed | failed`.
-3. **Analyze (worker).** `pipeline/pipeline.ts` stages: `runGemini` → `writePost` →
-   `assignOrg` → `reflection` (last two non-fatal). Since 2026-07 the model produces a
+3. **Analyze (worker).** `pipeline/pipeline.ts` stages: `safety` → `runGemini` →
+   `writePost` → `assignOrg` → `reflection` (last two non-fatal). The `safety` gate runs
+   FIRST (`runSafetyGate`): it scans user-produced material and either passes, throws
+   `SafetyFlagError` (harmful → quarantine + flag, no post) or `SafetyScanError` (scan
+   couldn't run → retryable failure; fail-closed). For URL ingests only the notes and
+   direct PDF links are scanned — third-party (social/YouTube/GitHub) pages are not
+   (`pipeline/safety/targets.ts`). Since 2026-07 the model produces a
    **maximal-detail RAW ANALYSIS in neutral analyst voice** (NOT a stylized post in the
    user's voice) — every prompt builder embeds the shared contract in
    `pipeline/analysis-contract.ts` (`##` sections: Overview, Full breakdown, Key claims &
@@ -223,13 +246,19 @@ worker never call each other directly, they only share the DB and the `@repo/db`
    300-1200 words, SIGHT 150-500). The analysis lands in the same `Post.content` field, so
    search/embeddings get richer with no schema change. `gemini-runner.ts` uses the Vercel
    AI SDK (`generateText` + `Output.object(zodSchema)`). Routing:
-   - URL ingest → two-step: `url_context` tool does maximal extraction (tools + JSON mode
-     can't coexist in one Gemini call), then a second call structures it. Forced `FINDING`.
-   - Single Instagram URL → dedicated Apify path (`pipeline/instagram/`).
-   - Single YouTube URL → dedicated transcript/chunk path (`pipeline/youtube/`) — the
-     analysis IS the body (the old `<details>` appendix + separate analysis call are gone).
-     Both dedicated paths **fall back to `url_context`** on failure.
+   - URL ingest (generic / multi-URL) → two-step: `url_context` tool does maximal
+     extraction (tools + JSON mode can't coexist in one Gemini call), then a second call
+     structures it. Forced `FINDING`.
+   - A single URL is first tried on a dedicated path, in this order: GitHub repo
+     (`pipeline/github/`, `@repo/github-ingest` evidence) → `FINDING`; Instagram (Apify,
+     `pipeline/instagram/`) → `SOCIAL`; X/Twitter (`pipeline/twitter/`) → `SOCIAL`, or
+     `FINDING` when the post is an article; YouTube (transcript/chunk, `pipeline/youtube/`)
+     → `FINDING` — the analysis IS the body (the old `<details>` appendix + separate
+     analysis call are gone). Every dedicated path **falls back to `url_context`** on failure.
    - Image batch → inline image parts, forced type `SIGHT`.
+   - File ingest → `video` → `SIGHT` (ffmpeg poster frame as cover), `audio` → `BLOG`,
+     `document` → `FINDING` (dedicated `pipeline/document/` runner first, then a direct
+     Gemini file part).
    - Note → forced type `BLOG`, **author's note preserved verbatim** with the analysis
      appended after a `---` divider (never paraphrase the human's words).
      The post **type is forced by the worker after the model returns** so a model regression
@@ -244,8 +273,9 @@ worker never call each other directly, they only share the DB and the `@repo/db`
    hosts with audience inherited from the post (`canReadPost` — zero visibility columns).
 4. **Persist (worker).** `post-writer.ts` (replaces copt-dev's mdx-writer): copies image
    batches into `apps/web/public/sight/<batchId>/` (override with `SIGHT_IMAGE_DIR`; the
-   Instagram/social path uses `SOCIAL_IMAGE_DIR` → `public/social/`), rewrites `IMAGE_N`
-   placeholders in the body to served URLs, `connectOrCreate`s Tag/Category rows, and
+   Instagram/social path uses `SOCIAL_IMAGE_DIR` → `public/social/`), stores them as
+   structured `Post.images` (`{url, alt}`; the body never contains image markdown — the
+   analysis contract forbids it), `connectOrCreate`s Tag/Category rows, and
    **upserts** the `Post` by slug. Then the worker marks the submission(s) completed and
    deletes the staged file. `Post.aiTreatment` (`"full" | "stub"`) records whether the body
    got the AI pass — see the freemium note below.
@@ -335,7 +365,7 @@ the email link works; expires after `ARCHIVE_TTL_HOURS`, default 7d). Keep `ORIG
   surface `/api/app/posts/[slug]/reflections` + `/api/app/reflection-responses/[id]` +
   `/api/app/reflections/changes` (mobile delta feed), and
   `/api/app/posts/[slug]/regenerate` → Pro re-run of a degraded bookmark); `/api/*`
-  (ingest/ingest-images) = bearer; `/api/catalog/*` = public read; `/api/auth/*` =
+  (ingest/ingest-images/ingest-file) = bearer; `/api/catalog/*` = public read; `/api/auth/*` =
   better-auth. Plus the media catch-alls `/sight/*` + `/social/*`
   (see "Serving worker-written media").
 
@@ -387,8 +417,8 @@ signed-in user who has posts with embeddings + categorized/assigned content.
 
 ## Deployment
 
-Production is the **shared Hetzner server** (`5.161.206.166`, user `deploy`, key
-`~/.ssh/id_ed25519_hetzner` — passphrase-protected, `ssh-add` it first), next to copt.dev.
+Production is a **shared Hetzner server**, next to copt.dev. Host, user and SSH key come
+from `.env.production` (`DEPLOY_HOST` / `DEPLOY_USER` / `DEPLOY_SSH_KEY`); see `DEPLOY.md`.
 Moved from the old Linode on 2026-12-08 with a fresh database (no data carried over).
 
 `bun run deploy` (`scripts/deploy-remote.sh`, reads `.env.production`) pushes `main`, runs
@@ -405,7 +435,9 @@ scene backfills → `pm2 save` → prune to 3 builds → `pm2 status`.
 PM2 (`ecosystem.config.cjs`) runs three fork-mode processes: **sirius-web** (`apps/web`, `bun run
 start -H 127.0.0.1`, port 3003), **sirius-worker** (`apps/worker`, `bun run start`), and
 **sirius-mcp** (`apps/mcp`, `MCP_PORT=3005`, `MCP_HOSTNAME=127.0.0.1`). All load the
-repo-root `.env` (mode 600). The worker has no HTTP surface — it's purely the queue consumer.
+repo-root `.env` (mode 600): Bun auto-loads `.env` from each app's CWD, and
+`apps/{web,worker,mcp}/.env` are git-tracked symlinks to `../../.env` (deploy.sh preflight
+re-creates a missing one). The worker has no HTTP surface — it's purely the queue consumer.
 Runtime files (staging, sight, social, originals, archives, quarantine) live in
 `/home/deploy/data/sirius/`, never in the checkout. The main `/etc/caddy/Caddyfile` belongs to
 copt-dev's provisioning — never edit it. Full runbook in `DEPLOY.md`; `bun run env:production`

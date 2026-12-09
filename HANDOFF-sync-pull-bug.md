@@ -56,7 +56,7 @@ The reconcile mappers bind nullable wire fields straight through drizzle. If the
 
 1. Reproduce: with the stack up (`bun run dev` running; web 200 at https://sirius.local, Metro
    on 8081, iPhone 17 Pro sim booted, app `dev.copt.sirius`, logged in as
-   `saleebmina@icloud.com` — password is `DEV_LOGIN_PASSWORD` in root `.env`), foreground the
+   the dev login (`<dev account email>`) — password is `DEV_LOGIN_PASSWORD` in root `.env`), foreground the
    app and watch the Metro log — the pull fails on cold-start/foreground/nudge.
 2. Pinpoint WHICH field is `undefined`: compare each mobile wire type in `events.ts` against the
    actual server payload shape in `packages/db/src/posts.ts` (`listPostsChangedSince`) and

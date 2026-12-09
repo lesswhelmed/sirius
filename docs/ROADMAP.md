@@ -232,5 +232,5 @@ Each step unblocks the next; later phases reuse earlier primitives.
   `(marketing)/layout.tsx` streams in a signed-in variant via `getSessionOrNull` +
   `getUserHandle` (static fallback for logged-out, no layout shift).
 - **Vision doc ingested as real content.** `initial-vision.md` was submitted through the live
-  ingest pipeline under the dev account (`saleebmina@icloud.com`) so it exists as an actual
+  ingest pipeline under the dev account (`<dev account email>`) so it exists as an actual
   Post / Finding in the owner's pool — dogfooding the very flow this roadmap plans against.
