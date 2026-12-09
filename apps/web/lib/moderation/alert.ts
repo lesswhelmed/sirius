@@ -68,7 +68,7 @@ function postLines(post: ModerationPostContext): string[] {
 export async function sendModerationAlert(
   input: ModerationAlertInput,
 ): Promise<void> {
-  const to = process.env.SAFETY_ALERT_EMAIL ?? DEFAULT_ALERT_EMAIL;
+  const to = process.env.SAFETY_ALERT_EMAIL || DEFAULT_ALERT_EMAIL;
   const timestamp = new Date().toISOString();
 
   let subject: string;

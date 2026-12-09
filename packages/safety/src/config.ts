@@ -41,7 +41,7 @@ export function getSafetyConfig(): SafetyConfig {
     enabled: process.env.SAFETY_SCAN_ENABLED !== "false",
     model: process.env.SAFETY_MODEL ?? DEFAULT_SAFETY_MODEL,
     blockSeverity: isSeverity(sev) ? sev : DEFAULT_BLOCK_SEVERITY,
-    alertEmail: process.env.SAFETY_ALERT_EMAIL ?? DEFAULT_ALERT_EMAIL,
+    alertEmail: process.env.SAFETY_ALERT_EMAIL || DEFAULT_ALERT_EMAIL,
     maxPdfBytes:
       Number.isFinite(maxPdf) && maxPdf > 0 ? maxPdf : DEFAULT_MAX_PDF_BYTES,
     scanRetries:
