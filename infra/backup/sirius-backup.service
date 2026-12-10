@@ -1,0 +1,15 @@
+[Unit]
+Description=Lesswhelmed (sirius) nightly backup: pg_dump + user media
+After=postgresql.service
+Requires=postgresql.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/sirius-backup
+Nice=10
+IOSchedulingClass=idle
+PrivateTmp=yes
+ProtectSystem=strict
+ReadWritePaths=/var/backups/sirius
+ProtectHome=read-only
+NoNewPrivileges=yes

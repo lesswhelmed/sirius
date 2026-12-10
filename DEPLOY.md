@@ -121,6 +121,53 @@ Don't touch copt.dev's PM2 processes, port 3000, the `coptdev` database or
 someone else's app is stopped. Don't restart Postgres or Caddy, or reboot, without telling
 the other app owners (`systemctl reload caddy` is fine and is what `deploy.sh` does).
 
+## Backups
+
+Every night at 03:30 UTC a systemd timer runs `pg_dump` on the `sirius` database and tars
+`originals`, `sight` and `social`. The results go to `/var/backups/sirius/`, with 7 daily
+and 4 weekly copies kept. On the 1st of each month a second timer restores the newest
+dump into a throwaway database and checks it. To pull copies to your computer, run
+`bash scripts/ops/pull-prod-backups.sh`. Install, check and disaster-restore steps are in
+`infra/backup/README.md`. The backups stay on the server and on your computer only;
+nothing is stored off-site yet. They also don't include the root `.env`, so keep its
+secrets in a password manager.
+
+## Server hardening (applied 2026-12-09/10)
+
+The repo is public and its git history contains the server address, so the server must be
+safe even when an attacker knows where it is. These rules are now in force:
+
+- **SSH:** only key logins as `deploy` are allowed. Our settings live in
+  `/etc/ssh/sshd_config.d/10-sirius-hardening.conf`: `AllowUsers deploy`,
+  `MaxAuthTries 3`, `LoginGraceTime 30`, X11/agent forwarding off, `authorized_keys` only.
+  Copt-dev owns `00-copt-hardening.conf`, which turns off root and password login. If your
+  ssh-agent holds several keys, connect with `-o IdentitiesOnly=yes -i <key>`, or the 3-try
+  limit can reject you. ssh is socket-activated: after editing a drop-in, run
+  `sudo sshd -t && sudo systemctl reload ssh.service`. Never restart `ssh.socket`. Before
+  any SSH, sudo or firewall change, keep a second session open and test a fresh login.
+- **fail2ban:** `/etc/fail2ban/jail.local` sets the sshd jail to 4 retries and a 1h ban
+  that doubles on repeat offences, up to 1 week. The `recidive` jail bans repeat offenders
+  on all ports for 1 week. If you lock yourself out, run `sudo fail2ban-client unban --all`
+  from the Hetzner console.
+- **Caddy admin API:** it listens only on the unix socket `/run/caddy/admin.sock` (mode
+  0600, owned by `caddy`). Copt-dev's Caddyfile sets this. `systemctl reload caddy` still
+  works; `127.0.0.1:2019` is gone.
+- **Postgres:** each app's role can connect only to its own database
+  (`REVOKE CONNECT, TEMP … FROM PUBLIC`).
+- **Files:** deploy's shells use `umask 027` (set in `~/.bashrc` and `~/.profile`).
+  `~/.pm2/dump.pm2` is 600 and `/home/deploy/data/sirius` is 700. The server `.env` holds
+  runtime keys only; the `DEPLOY_*` keys stay in your local `.env.production`.
+- **Host:** 2 GB swapfile with `vm.swappiness=10`, plus sysctls in
+  `/etc/sysctl.d/60-net-hardening.conf` (no ICMP redirects, log martians).
+- **Patching:** unattended-upgrades installs security updates nightly, and `needrestart`
+  may restart services on its own (PM2, Postgres, ssh), causing a short blip for both apps.
+  Kernel updates need a reboot. Agree a time with the copt.dev owner, then check
+  `/var/run/reboot-required`.
+- **Still open:** `deploy` has passwordless sudo for everything, and every app runs as
+  `deploy`. Scoping that is a staged change shared with copt.dev, and copt-dev's
+  `provision.sh` rewrites the sudoers rule. Don't remove `NOPASSWD` until `deploy` has a
+  password and both deploy flows are updated.
+
 ## Mobile release (Expo / EAS)
 
 `apps/mobile/eas.json` already points `preview` and `production` at

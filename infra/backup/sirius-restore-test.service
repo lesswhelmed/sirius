@@ -1,0 +1,14 @@
+[Unit]
+Description=Lesswhelmed (sirius) backup restore test (throwaway DB)
+After=postgresql.service
+Requires=postgresql.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/sirius-restore-test
+Nice=10
+IOSchedulingClass=idle
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+NoNewPrivileges=yes

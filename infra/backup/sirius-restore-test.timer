@@ -1,0 +1,10 @@
+[Unit]
+Description=Run the sirius backup restore test monthly
+
+[Timer]
+OnCalendar=*-*-01 04:30:00 UTC
+RandomizedDelaySec=15m
+Persistent=true
+
+[Install]
+WantedBy=timers.target
