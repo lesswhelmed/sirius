@@ -77,8 +77,8 @@ if [[ -f "$pidf" ]] && kill -0 "$(cat "$pidf")" 2>/dev/null; then
   exit 1
 fi
 # Keep the last 20 run logs.
-ls -1t "$logs"/sirius-deploy-*.log 2>/dev/null | tail -n +21 | xargs -r rm -f
-ls -1t "$logs"/sirius-deploy-*.exit 2>/dev/null | tail -n +21 | xargs -r rm -f
+ls -1t "$logs"/sirius-deploy-*.log 2>/dev/null | tail -n +21 | xargs -r rm -f || true
+ls -1t "$logs"/sirius-deploy-*.exit 2>/dev/null | tail -n +21 | xargs -r rm -f || true
 cd "$app_dir"
 setsid nohup bash -c 'echo $$ > "$0/sirius-deploy.pid"; ./deploy.sh; s=$?; echo "$s" > "$0/sirius-deploy-$1.exit"; rm -f "$0/sirius-deploy.pid"' \
   "$logs" "$run_id" > "$logs/sirius-deploy-$run_id.log" 2>&1 < /dev/null &
