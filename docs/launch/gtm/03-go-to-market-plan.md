@@ -17,7 +17,7 @@ We are launching a real product with a real wedge, not chasing a vanity spike. T
 objectives are ordered; if we have to trade, protect the one above.
 
 1. **Prove the core loop converts.** A new user captures something, gets a draft
-   worth keeping, and keeps it. This is the "aha" — everything downstream depends on it.
+   worth keeping, and leaves it in their Catalog (doesn't delete it). This is the "aha" — everything downstream depends on it.
 2. **Seed the context moat.** Drive enough repeat capture that early users accumulate
    real Life Context. Retention, not raw signups, is the win condition.
 3. **Plant the category flag.** Be the clearest articulation of "life-context engine /
@@ -60,11 +60,13 @@ All targets above the platform-data line are ASSUMPTION — we have no launch ba
 yet. Lock real baselines after week 1 and re-cut these.
 
 ### Guardrail metrics (don't let the funnel lie)
-- **Draft-keep rate** (kept ÷ drafted). If acquisition rises while this falls, the AI
-  quality is degrading under load — pause spend, fix the pipeline.
+- **Draft-retention rate** (drafts not deleted or edited away within 7 days ÷ drafted).
+  There is no keep/approve step — AI posts save straight to the private Catalog — so
+  this is a proxy for draft quality, and an ASSUMPTION to validate (it needs delete +
+  heavy-edit instrumentation). If acquisition rises while this falls, the AI quality is
+  degrading under load — pause spend, fix the pipeline.
 - **Queue failure rate** (`failed` ÷ submissions). The Queue state machine is the
   promise that "nothing is lost." Watch it like an SRE metric.
-- **On-device draft share** (iPhone). A privacy proof point and a server-cost lever.
 
 ---
 
@@ -104,10 +106,10 @@ the creator.
   before (PH frowns on mass "go upvote" asks — invite people to _try it_, not vote).
 
 ### B. Show HN / Hacker News
-- **Why:** the on-device-AI + MCP + own-your-data story is genuinely interesting to HN,
+- **Why:** the queue/worker pipeline + MCP + own-your-data story is genuinely interesting to HN,
   and HN's BS detector rewards the honest "ships today vs north star" framing.
 - **Asset:** [Show HN post](./04-launch-announcement.md#show-hn). Technical, specific,
-  no marketing gloss. Lead with on-device llama.rn drafting and the per-user MCP server.
+  no marketing gloss. Lead with the per-user MCP server and the private-by-default corpus.
 - **Play:** post Tue–Thu morning ET. Founder answers every top comment with engineering
   detail. Never argue; concede roadmap gaps openly (automation is north star, not live).
 
@@ -116,7 +118,7 @@ the creator.
 - **Levers:** title + subtitle carry "life-context engine" and "capture anything";
   keyword field targets _second brain, note capture, AI notes, save links, read later,
   knowledge base, personal AI_. Screenshots tell the loop story (capture → draft →
-  keep → Tree). Promo text + "What's New" from the [announcement doc](./04-launch-announcement.md#app-store).
+  private Catalog → Tree). Promo text + "What's New" from the [announcement doc](./04-launch-announcement.md#app-store).
 - **Note:** the Apple "Download on the App Store" badge keeps its rounded corners — the
   one intentional exception to our zero-radius rule. Use the official badge.
 
@@ -125,24 +127,24 @@ the creator.
   capability of 2026" — own the explainer. Cite the real category sources (Anthropic on
   effective context engineering; mem0 State of AI Agent Memory 2026; The New Stack on
   memory for AI agents).
-- **Cornerstone posts:** _What is a life-context engine?_ · _On-device AI drafting,
-  explained_ · _Second brains store; Sirius understands_ · _Own your data: export,
+- **Cornerstone posts:** _What is a life-context engine?_ · _Private by default:
+  how sharing works in Sirius_ · _Second brains store; Sirius understands_ · _Own your data: export,
   retention, MCP_.
 - **Programmatic surface:** public `/catalog/[handle]` pages are indexable, real-content
   SEO that grows with the user base — every public post is a landing page.
 - **Comparison pages:** honest "Sirius vs Notion AI / Mem / NotebookLM / Readwise"
-  pages that win on the context-layer + ownership + on-device angle.
+  pages that win on the context-layer + ownership + private-by-default angle.
 
 ### E. X / LinkedIn (founder-led)
 - **X:** the [launch thread](./04-launch-announcement.md#x-thread) on launch day, then a
   steady "build in public" cadence — capture demos, Tree/Observatory screenshots, the
-  on-device privacy angle. Voice: calm, concrete, editorial. Never hypey.
+  private-by-default angle. Voice: calm, concrete, editorial. Never hypey.
 - **LinkedIn:** the [LinkedIn post](./04-launch-announcement.md#linkedin) aimed at the
   overwhelmed-professional segment — overwhelm → clarity, "Feel lesswhelmed."
 
 ### F. Niche communities (earn, don't spam)
 - r/Notion, r/ObsidianMD, r/PKMS, r/productivity; PKM Discords; second-brain newsletters
-  (cross-promo, not ads). Show up as a participant first. Lead with the on-device +
+  (cross-promo, not ads). Show up as a participant first. Lead with the private-by-default +
   ownership story, which these communities actually care about.
 - Indie/maker communities (Indie Hackers, WIP) for the build-in-public arc.
 
@@ -165,8 +167,8 @@ its own attribution so we know which loop actually compounds.
 | Week | Focus |
 |---|---|
 | −6 | Lock positioning + this GTM plan. Finalize App Store metadata + screenshots. Stand up lesswhelmed.com landing + `/product` page. |
-| −5 | Record the 45–60s demo video (Share Sheet → draft → keep → Tree). Draft all [announcement copy](./04-launch-announcement.md). |
-| −4 | Open a waitlist. Seed 25–50 real users (dogfood). Confirm Queue + on-device drafting are solid under load. |
+| −5 | Record the 45–60s demo video (Share Sheet → draft → private Catalog + audience → Tree). Draft all [announcement copy](./04-launch-announcement.md). |
+| −4 | Open a waitlist. Seed 25–50 real users (dogfood). Confirm Queue + server drafting are solid under load. |
 | −3 | Line up PH hunter. Soft-publish 2 cornerstone SEO posts. Brief any friendly press/newsletters under embargo. |
 | −2 | TestFlight → App Store submission (use the `ios-app-store-deploy` runbook). Build the invite/QR assets. Rehearse launch-day ops. |
 | −1 | Warm the list. Pre-write X thread + Show HN. Final QA: sign-up, capture, draft, keep, export, MCP key mint. Freeze the build. |
@@ -212,11 +214,11 @@ paywall the aha; we paywall scale.
 
 | Risk | Likelihood | Impact | Mitigation |
 |---|---|---|---|
-| AI draft quality disappoints at the aha | Med | High | Guardrail on draft-keep rate; "you always review before keeping" framing sets honest expectations; schema-validated Gemini output |
-| Launch spike overruns the worker queue | Med | High | Watch queue failure rate as an SRE metric; on-device drafting offloads iPhone load; concurrency capped + lease-reclaim already in worker |
+| AI draft quality disappoints at the aha | Med | High | Guardrail on draft-retention rate; edit/delete on every post lets users fix a weak draft; schema-validated Gemini output |
+| Launch spike overruns the worker queue | Med | High | Watch queue failure rate as an SRE metric; free-tier draft cap bounds load; concurrency capped + lease-reclaim already in worker |
 | "Just another note app" perception | High | High | Lead every channel with the context-layer + close-the-loop wedge, never feature lists; comparison pages; the Tree/Observatory as visual proof |
 | Roadmap-as-shipped credibility hit (esp. on HN) | Med | High | Honesty rule, hard: automation/insight engine is **north star**, labeled as such everywhere. Never claim closing-the-loop is live |
-| Privacy skepticism | Med | Med | On-device drafting, retained originals, one-tap export, no ads / no cross-app tracking — make ownership a headline, not fine print |
+| Privacy skepticism | Med | Med | Private by default (sharing opt-in per post), retained originals, one-tap export, no ads / no cross-app tracking — make ownership a headline, not fine print |
 | Spike with no retention | Med | High | Optimize for WKC/AU and the loops, not signup count; instrument week-1 habit early and react |
 | App Store review delay/rejection | Low | High | Submit by week −2; follow the `ios-app-store-deploy` runbook; verify prod points at lesswhelmed.com before shipping |
 | Single-founder bandwidth on launch day | High | Med | Pre-write all copy; stagger PH (Tue) and HN (Wed) so attention isn't simultaneous; queue triage to Friday |
@@ -226,6 +228,6 @@ paywall the aha; we paywall scale.
 ## VIII. Definition of a successful launch
 
 Not the Product Hunt rank. Success is: a cohort that **keeps coming back to capture**,
-a draft-keep rate that holds under load, at least one growth loop visibly compounding,
+a draft-retention rate that holds under load, at least one growth loop visibly compounding,
 and a clear "life-context engine" narrative that the market starts repeating back to us.
 Everything else is a vanity metric.

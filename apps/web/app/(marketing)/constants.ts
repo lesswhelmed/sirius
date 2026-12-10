@@ -26,10 +26,9 @@ export const SCREENS = {
   friends: "/product/screens/03-friends.png",
   tree: "/product/screens/04-tree.png",
   post: "/product/screens/05-post-detail.png",
-  explore: "/product/screens/06-explore.png",
 } as const;
 
-// The hero carousel sequence — a genuine capture→keep arc, so the roman folios
+// The hero carousel sequence — a genuine capture→share arc, so the roman folios
 // encode real order. Each slide is one real in-app screenshot with a terse mono
 // caption. Order mirrors the "How it works" flow plus the shared Friends feed.
 export const SCREEN_SLIDES = [
@@ -49,22 +48,16 @@ export const SCREEN_SLIDES = [
     folio: "III",
     label: "Organize",
     src: SCREENS.tree,
-    alt: "The Tree — everything sorted by theme",
+    alt: "Explore — everything sorted by topic, with the connections between them",
   },
   {
     folio: "IV",
-    label: "Explore",
-    src: SCREENS.explore,
-    alt: "The Observatory — your space mapped by meaning",
+    label: "Keep",
+    src: SCREENS.catalog,
+    alt: "Your private catalog — every capture, searchable",
   },
   {
     folio: "V",
-    label: "Publish",
-    src: SCREENS.catalog,
-    alt: "Your catalog of kept entries",
-  },
-  {
-    folio: "VI",
     label: "Share",
     src: SCREENS.friends,
     alt: "The Friends feed — posts your friends shared with you",

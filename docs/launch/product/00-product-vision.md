@@ -54,7 +54,7 @@ market near **USD 26.4B (2026)**.
 
 Everyone is racing to build the **memory layer**. Sirius's wedge is that memory
 alone is table stakes — the value is the **context layer that turns a second brain
-into a system that closes the loop**, with ownership and on-device privacy baked in.
+into a system that closes the loop**, with ownership and private-by-default baked in.
 
 ---
 
@@ -86,7 +86,7 @@ to act. Phases 1–2 feed the graph; phases 3–4 spend it.
 |---|---|---|
 | Capture anything (links, photos, notes, code, YouTube, docs, voice) | **Ships today** | Capture tab + iOS Share Sheet |
 | AI drafting into structured posts (title, summary, tags, body) | **Ships today** | Schema-validated Gemini pipeline |
-| On-device drafting on iPhone | **Ships today** | Local llama.rn model, no server round-trip |
+| On-device drafting on iPhone | **Parked** | llama.rn bridge built but not user-facing; all drafting runs on the server today |
 | Auto post types: FINDING / SIGHT / BLOG (+ Instagram, YouTube) | **Ships today** | Type forced by the worker |
 | Catalog (draft → published, private by default) | **Ships today** | Optional public `/catalog/[handle]` |
 | Queue state machine (pending → processing → done/failed) | **Ships today** | Nothing is lost |
@@ -104,13 +104,13 @@ to act. Phases 1–2 feed the graph; phases 3–4 spend it.
 
 ## 5. Product principles
 
-1. **Review before keep.** AI drafts; *you* decide what's worth keeping. Nothing is
-   published silently. The model is a fast intern, not the editor-in-chief.
+1. **Private by default, yours to share.** AI drafts; *you* decide who sees it. Every
+   capture lands in your private Catalog — edit or delete anything, and nothing is
+   shared until you choose. The model is a fast intern, not the editor-in-chief.
 2. **Your data, your terms.** Every uploaded original is retained privately. One tap
    exports everything. No third-party ads. No cross-app tracking.
-3. **Privacy is a feature, not a setting.** On iPhone, drafting can run **entirely
-   on-device** — your capture never leaves the phone. Private by default, public by
-   choice.
+3. **Privacy is a feature, not a setting.** Every post starts visible only to you;
+   sharing is opt-in, per post, to friends or a named group.
 4. **Ownership over lock-in.** Your corpus is yours to take. The MCP server lets the
    AI tools *you* choose read *your* context — the moat is trust, not a cage.
 5. **Calm by design.** Flat, ruled, editorial. Capture now, sorted later. The

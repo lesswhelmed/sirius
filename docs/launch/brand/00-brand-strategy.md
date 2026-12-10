@@ -70,16 +70,16 @@ The **star is the guide**; the **cat is the knowing, nocturnal companion** that 
 Four pillars hold up everything Sirius says and ships.
 
 ### 1. Capture anything, keep something worth it
-The universal hook. Links, photos, screenshots, notes, code repos, YouTube videos, documents, voice memos — in via the Capture tab or the iOS Share Sheet, with no app-switching. Every capture is drafted into a clean, structured post you review before keeping. **"Capture now. Sorted later."**
+The universal hook. Links, photos, screenshots, notes, code repos, YouTube videos, documents, voice memos — in via the Capture tab or the iOS Share Sheet, with no app-switching. Every capture is drafted into a clean, structured post that lands in your private Catalog. **"Capture now. Sorted later."**
 
 ### 2. Context that compounds
 Every capture is private context about your life. The more you put in, the more Sirius understands your aspirations, projects, and focus areas — and the better it maps, connects, and surfaces what matters. This is the **moat**: context accumulates, and a competitor starting from zero can't replicate yours.
 
 ### 3. Your data, your terms
-Private by default. Every original is retained for you, not mined. On-device drafting on iPhone means some AI work never leaves your hands. One-tap full export. No ads, no cross-app tracking. You expose your corpus to outside AI tools only if **you** choose to (the MCP corpus server).
+Private by default. Every original is retained for you, not mined. Nothing is shared until you choose. One-tap full export. No ads, no cross-app tracking. You expose your corpus to outside AI tools only if **you** choose to (the MCP corpus server).
 
-### 4. You decide what's kept
-Sirius drafts; you approve. AI does the tedious shaping — title, summary, tags, categories, body — and then steps back. **"AI drafts it. You decide what's worth keeping."** Nothing is published or kept behind your back.
+### 4. Private by default, yours to share
+Sirius drafts; you stay in control. AI does the tedious shaping — title, summary, tags, categories, body — and then steps back. Every capture lands in your private Catalog. Edit or delete anything, and nothing is shared until you choose. **"AI drafts it. You decide who sees it."**
 
 ---
 

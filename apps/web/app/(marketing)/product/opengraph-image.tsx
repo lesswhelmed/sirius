@@ -87,7 +87,7 @@ export default function OgImage() {
         }}
       >
         <span style={{ color: ACCENT, fontSize: 28 }}>⁂</span>
-        <span>Capture · Draft · Curate · Publish</span>
+        <span>Capture · Draft · Organize · Share</span>
       </div>
     </div>,
     size,

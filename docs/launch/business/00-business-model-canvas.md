@@ -20,7 +20,7 @@ lives in [`01-pricing-and-packaging.md`](./01-pricing-and-packaging.md).
 
 | For whom | The job | What Sirius does **today** | The north-star payoff |
 | --- | --- | --- | --- |
-| Everyone (universal hook) | "I capture things and lose them." | Capture anything — link, photo, screenshot, note, repo, YouTube, document, voice memo — and get back a clean, structured, reviewable post. | "Capture now. Sorted later." becomes "Capture now. Sirius acts later." |
+| Everyone (universal hook) | "I capture things and lose them." | Capture anything — link, photo, screenshot, note, repo, YouTube, document, voice memo — and get back a clean, structured post in your private Catalog. | "Capture now. Sorted later." becomes "Capture now. Sirius acts later." |
 | The overwhelmed professional | Too many inputs, no time to organize. | AI drafting + auto-classification + a live queue, so nothing is lost and nothing demands manual filing. | An Opportunity Dashboard that tells you what to act on. |
 | The second-brain power user | Wants a corpus that is theirs and queryable. | The Tree/Observatory (meaning map), curated search (full-text + embeddings), MCP corpus server, full export. | Connect-the-dots surfacing across the entire private corpus. |
 | The creator | Drafts and publishes from scattered sources. | Public catalog at `/catalog/[handle]`, Friends hub + shared feed, per-post visibility. | Automations that turn a finding into a published artifact. |
@@ -31,9 +31,9 @@ the loop._
 
 **Differentiators that are real today**
 
-- **On-device drafting** (llama.rn on iPhone): drafting can run entirely on the
-  phone — private, no server round-trip. This is also a **variable-cost lever**
-  (see cost structure).
+- **Private by default**: every capture lands in the user's private Catalog.
+  They can edit or delete anything, and nothing is shared until they choose
+  (per post: friends or a named group).
 - **Ownership**: every uploaded original is retained privately; one-tap full
   export/archive, emailed as a download. No third-party ads, no cross-app tracking.
 - **Open context**: the MCP corpus server lets the user point _their chosen_ AI
@@ -53,8 +53,8 @@ Broad **prosumer**. Lead with the universal hook and let segments self-select.
 - **Primary (paying early):** second-brain power users and overwhelmed
   professionals who already feel the pain of scattered capture and will pay to
   stop losing things.
-- **Secondary:** creators who publish, and privacy-conscious users drawn to
-  on-device drafting + data ownership.
+- **Secondary:** creators who share, and privacy-conscious users drawn to
+  private-by-default storage + data ownership.
 - **Adjacent / developer wedge:** people who live in AI tools and want their own
   corpus available over MCP.
 - **Free, non-converting (still valuable):** casual capturers — they seed
@@ -85,9 +85,10 @@ post-Team-tier motion.
 - **Self-serve, low-touch.** Onboarding teaches the Share-Sheet move (the
   `/help` hub doubles as first-run onboarding). The product should feel calm;
   support volume should stay low by design.
-- **Review-before-keep trust contract.** The user always reviews AI drafts
-  before anything is kept. This is the relationship anchor — Sirius proposes,
-  the user decides ("AI drafts it. You decide what's worth keeping.").
+- **Private-by-default trust contract.** Every capture lands in the user's
+  private Catalog. They can edit or delete anything, and nothing is shared until
+  they choose. This is the relationship anchor — Sirius drafts, the user decides
+  who sees it ("AI drafts it. You decide who sees it.").
 - **Ownership as retention.** Retained originals + one-tap export means users
   trust Sirius with the long haul; the corpus (and its compounding context) is
   the switching cost.
@@ -116,7 +117,7 @@ MRR modeling: see [`02-financial-assumptions.md`](./02-financial-assumptions.md)
 
 - **The corpus + Life Context** (the compounding asset and the moat).
 - **The ingest pipeline** (web submit → DB queue → worker → Gemini → Postgres),
-  the Tree/Observatory, curated search, and the on-device llama.rn bridge.
+  the Tree/Observatory, curated search, and the (parked, not user-facing) on-device llama.rn bridge.
 - **Brand + identity**: the Sirius wordmark, the cat-in-the-bag icon, the
   editorial design system (`lesswhelmed.com`).
 - **Infra**: Postgres (Prisma 7 + pgvector-style embedding search), Caddy media
@@ -162,9 +163,10 @@ MRR modeling: see [`02-financial-assumptions.md`](./02-financial-assumptions.md)
 
 - **AI inference (Gemini)** — drafting + embeddings on the server path. **The
   dominant variable cost.** Mitigated by:
-  - **On-device drafting** (iPhone): pushes drafting cost to the user's hardware
-    → ~$0 marginal inference for those drafts. This is the single biggest
-    margin lever and a strategic moat.
+  - **Potential lever — on-device drafting (parked, NOT shipped):** the llama.rn
+    bridge is built but not user-facing; today all drafting runs on the server.
+    If revived, it would push drafting cost to the user's hardware (~$0 marginal
+    inference for those drafts). Do not count it in current margins.
   - The free-tier AI-draft cap, which bounds inference spend on non-payers.
 - **App-store cut** — 15–30% of in-app subscription revenue (the largest
   revenue-side leakage; web checkout reduces it where permitted).
@@ -180,11 +182,11 @@ MRR modeling: see [`02-financial-assumptions.md`](./02-financial-assumptions.md)
 - Domain, monitoring, baseline SaaS tooling.
 - Team time (the real fixed cost early on).
 
-**Cost-structure principle:** Sirius is **margin-advantaged by on-device AI** —
-the more drafting happens on the iPhone, the lower the marginal cost of an
-active user, and the better gross margin scales. The two structural pressures
-are the **app-store cut** (steer to annual + web checkout) and **server-side
-Gemini spend** (bound by caps + on-device offload). Concrete per-user numbers
+**Cost-structure principle:** today every draft runs on the server, so
+**server-side Gemini spend** is bounded by the free-tier cap. The two structural
+pressures are the **app-store cut** (steer to annual + web checkout) and Gemini
+spend (bound by caps; on-device offload is a parked, unshipped option that could
+lower marginal cost if revived). Concrete per-user numbers
 and margin scenarios are in
 [`02-financial-assumptions.md`](./02-financial-assumptions.md).
 
@@ -194,9 +196,9 @@ and margin scenarios are in
 
 | Block | Today | North star |
 | --- | --- | --- |
-| Value prop | Capture anything → reviewable draft + private corpus | Closes the loop: context → action |
+| Value prop | Capture anything → AI draft in a private corpus, shared only by choice | Closes the loop: context → action |
 | Segments | Broad prosumer, self-select | + Teams |
 | Channels | App Store, web, Share Sheet, catalogs, MCP | + Play, category narrative |
 | Revenue | Free + Pro (RevenueCat) | + Team, usage-based automation |
-| Moat | Ownership, on-device privacy, the corpus | Compounding Life Context |
-| Cost driver | Gemini inference, store cut | Offset by on-device AI |
+| Moat | Ownership, private-by-default, the corpus | Compounding Life Context |
+| Cost driver | Gemini inference, store cut | Possibly offset by on-device AI (parked) |

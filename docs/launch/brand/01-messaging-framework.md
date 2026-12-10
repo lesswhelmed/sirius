@@ -28,7 +28,7 @@ Read bottom-up: features ladder to feelings.
 | **Highest — the feeling** | **Feel lesswhelmed.** A fixed point amid the noise. |
 | **Emotional** | Peace of mind. Nothing is lost. You're on top of your inputs instead of buried by them. Your data is yours. |
 | **Experiential** | Capture anything in two taps. Get back something clean and structured. Find it later by meaning, not just words. |
-| **Functional** | Capture from everywhere → AI drafts → you review → it's kept, organized, searchable, mapped by meaning. |
+| **Functional** | Capture from everywhere → AI drafts → it lands in your private Catalog → it's organized, searchable, mapped by meaning. |
 
 ---
 
@@ -41,7 +41,7 @@ Read bottom-up: features ladder to feelings.
 
 - Capture now. Sorted later.
 - Everything you capture, drafted into something worth keeping.
-- AI drafts it. You decide what's worth keeping.
+- AI drafts it. You decide who sees it.
 - The brightest point in your night sky of inputs.
 - Your scattered inputs, finally in context.
 
@@ -55,10 +55,10 @@ Read bottom-up: features ladder to feelings.
 > Sirius turns anything you capture into private context worth keeping.
 
 **40 words**
-> Sirius is a life-context engine. Capture anything — links, photos, notes, videos, voice memos — and AI drafts each one into a clean, structured post you review and keep. Over time, your context compounds, so Sirius can organize and surface what matters. Feel lesswhelmed.
+> Sirius is a life-context engine. Capture anything — links, photos, notes, videos, voice memos — and AI drafts each one into a clean, structured post in your private Catalog. Over time, your context compounds, so Sirius can organize and surface what matters. Feel lesswhelmed.
 
 **100 words**
-> Most of us capture far more than we ever turn into anything: links we meant to read, screenshots we forgot, notes that died in a thread. Sirius is a life-context engine that fixes this. Capture anything — from the app or the iOS Share Sheet — and AI drafts it into a clean, structured post with a title, summary, and tags, which you review before keeping. On iPhone, that drafting can run entirely on-device. Everything stays private by default and fully exportable. As your captures accumulate, Sirius maps them by meaning and surfaces connections. Your life, in context. Feel lesswhelmed.
+> Most of us capture far more than we ever turn into anything: links we meant to read, screenshots we forgot, notes that died in a thread. Sirius is a life-context engine that fixes this. Capture anything — from the app or the iOS Share Sheet — and AI drafts it into a clean, structured post with a title, summary, and tags. Every capture lands in your private Catalog — edit or delete anything, and nothing is shared until you choose. Everything is fully exportable. As your captures accumulate, Sirius maps them by meaning and surfaces connections. Your life, in context. Feel lesswhelmed.
 
 ---
 
@@ -89,7 +89,7 @@ Three pillars. Every proof point below **ships today.**
 > Private by default. Yours to keep, export, or expose only when you choose.
 
 **Proof points (shipping):**
-- On iPhone, AI **drafting can run entirely on-device** — private, no server round-trip. You always review before anything is kept.
+- **Private by default.** Every capture lands in your private Catalog. Edit or delete anything, and nothing is shared until you choose.
 - Every uploaded original is **retained privately** for you; one-tap **full export/archive** delivered as an emailed download.
 - **No third-party ads, no cross-app tracking.**
 - **MCP corpus server:** expose your own corpus to external AI agents via a per-user API key — your context, usable by the AI tools you choose.
@@ -111,7 +111,7 @@ Three pillars. Every proof point below **ships today.**
 | --- | --- |
 | "Capture anything. Sirius drafts it." | "Leverage AI to supercharge your workflow." |
 | "Private by default. Yours to export." | "Bank-grade, military-grade security." |
-| "You review before anything is kept." | "Fully automated — set it and forget it." (roadmap) |
+| "Private by default. Nothing is shared until you choose." | "Fully automated — set it and forget it." (roadmap) |
 | "Maps your corpus by meaning." | "Revolutionary, game-changing knowledge graph." |
 | "Feel lesswhelmed." | "Get 10x more productive instantly!" |
 | Name a real feature | Invent a feature to sound bigger |
@@ -119,7 +119,7 @@ Three pillars. Every proof point below **ships today.**
 ### Before / after rewrites
 
 **Before:** "Sirius leverages cutting-edge AI to seamlessly transform your content into a powerful, intelligent second brain that supercharges your productivity."
-**After:** "Capture anything. Sirius drafts it into a clean post you review and keep. Over time, it maps everything by meaning, so you can actually find it."
+**After:** "Capture anything. Sirius drafts it into a clean post in your private Catalog. Over time, it maps everything by meaning, so you can actually find it."
 
 **Before:** "Our revolutionary automation engine closes the loop and takes action for you, hands-free."
 **After:** "Today, Sirius captures, drafts, and organizes. Closing the loop — suggested actions that act for you — is where we're headed." _(roadmap, honestly labeled)_
@@ -154,10 +154,10 @@ Use these terms exactly. Capitalize feature surfaces as proper nouns.
 | Objection | Response |
 | --- | --- |
 | **"Another note-taking app?"** | No. Notes apps store; Sirius understands. Every capture is drafted into a structured post and mapped by meaning, and your context compounds so the system gets more useful the more you use it. |
-| **"Is my data private / are you training on it?"** | Private by default. No ads, no cross-app tracking. On iPhone, AI drafting can run entirely on-device. Every original is retained for _you_, and you can export everything in one tap. |
-| **"Why trust AI to write my stuff?"** | You don't have to. AI only drafts. You review before anything is kept or published. "AI drafts it. You decide what's worth keeping." |
+| **"Is my data private / are you training on it?"** | Private by default. No ads, no cross-app tracking. Every post starts visible only to you, and nothing is shared until you choose. Every original is retained for _you_, and you can export everything in one tap. |
+| **"Why trust AI to write my stuff?"** | AI drafts; you stay in control. Every capture lands in your private Catalog — edit or delete anything, and nothing is shared until you choose. "AI drafts it. You decide who sees it." |
 | **"I already use Notion / Obsidian / NotebookLM."** | Those are great at storing and recalling. Sirius adds the context layer they don't have — it maps everything by meaning and is built to close the loop, turning a second brain into a system that acts. |
-| **"What does it actually do today vs. someday?"** | Today: capture anything, AI drafts it, you keep it, it's organized, searchable, and mapped by meaning, fully private and exportable. The north star — suggested actions and automations that act for you — is roadmap, and we say so. |
+| **"What does it actually do today vs. someday?"** | Today: capture anything, AI drafts it into your private Catalog, it's organized, searchable, and mapped by meaning, fully private and exportable. The north star — suggested actions and automations that act for you — is roadmap, and we say so. |
 | **"Is it locked to Apple?"** | Native iOS plus a full web app at lesswhelmed.com. An Android build exists. Your corpus is exportable and you can expose it to outside AI tools via the MCP corpus server. |
 | **"What does the cat have to do with anything?"** | A cat sees in the dark — it finds the signal in your clutter. The star Sirius is the fixed point you navigate by. Together: clarity amid overwhelm. |
 

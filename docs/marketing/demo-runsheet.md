@@ -11,7 +11,7 @@ _Total ≈ 5 min. A 30-sec version is at the bottom._
 - [ ] Pre-pick **one article** (in Safari) + **one photo** (in Photos) to share.
 - [ ] Have **one capture already "done"** in the Queue (in case live drafting is slow).
 - [ ] Web open in a tab at **lesswhelmed.com** → the **Observatory** (`/space`), for the big-screen moment.
-- [ ] Wi-Fi check. If using **on-device drafting**, confirm the model is downloaded.
+- [ ] Wi-Fi check — AI drafting runs on the server, so live drafting needs a connection.
 
 ---
 
@@ -41,16 +41,13 @@ _Total ≈ 5 min. A 30-sec version is at the bottom._
 **Tap the finished post.** Show the **title, summary, tags, body**.
 > "That messy link came back as a clean post — title, summary, tags — written for me."
 
-**(If on-device) point to the on-device badge.**
-> "On iPhone this can run entirely on-device. The capture never leaves my phone."
-
 ✅ *If live drafting lags: open the pre-made "done" post instead. Keep talking.*
 
 ---
 
 ## 3️⃣ You stay in control — 15 sec
-**Show the review/keep action on the draft.**
-> "AI only drafts. I decide what's worth keeping. Nothing is ever published behind my back."
+**Show the post sitting in the private Catalog, then open the audience picker (Friends / a named group).**
+> "It's saved privately — only I can see it. I can edit or delete anything, and nothing is shared until I choose. AI drafts it. I decide who sees it."
 
 ---
 
@@ -107,7 +104,7 @@ _Use a **YouTube capture** for this — it's the "wow." Have one pre-drafted and
 
 ## 🛟 If something breaks (stay calm, keep moving)
 - **Live draft is slow / fails** → open the **pre-made finished post**. "Here's one I captured earlier."
-- **No Wi-Fi** → demo **on-device drafting** (no network needed) + the **Catalog/Tree** (already loaded).
+- **No Wi-Fi** → skip live drafting; open the **pre-made finished post** + the **Catalog/Tree** (already loaded).
 - **Share Sheet doesn't show Sirius** → fall back to typing/pasting into the **Capture tab**.
 - **App misbehaves** → switch to the **web app** on the big screen; same flow, bigger visual.
 - **Anything empty-looking** → you're on the wrong account; switch to the **seeded demo account**.
@@ -116,7 +113,7 @@ _Use a **YouTube capture** for this — it's the "wow." Have one pre-drafted and
 
 ## ⚡ 30-second version (elevator / hallway)
 1. **Share an article into Sirius** → "Capture anything, anywhere."
-2. **Open the post** → "AI drafts it into a clean, structured post — I just review."
+2. **Open the post** → "AI drafts it into a clean, structured post — saved privately, mine to edit or share."
 3. **Open the Tree/Observatory** → "Everything mapped by meaning, fully private, fully mine."
 > "Your life, in context. Feel lesswhelmed."
 
@@ -124,6 +121,7 @@ _Use a **YouTube capture** for this — it's the "wow." Have one pre-drafted and
 
 ## 🚫 Don't say (honesty rule)
 - Don't claim it **automates** or **"closes the loop today"** — that's roadmap.
+- Don't claim drafting runs **on-device** (it's parked — drafting runs on the server) or that you **review/approve** drafts before they're saved (there's no approval step — posts save privately; you can edit or delete them).
 - Avoid *supercharge / seamless / revolutionary*. Use plain verbs: capture, draft, keep, map, find.
 - Don't show an empty corpus — always demo on the seeded account.
 - The six-block **Full analysis is for videos (YouTube)** — don't say "every capture gets a full analysis." (Instagram gets a different digest; links/notes/images get a clean summary.)

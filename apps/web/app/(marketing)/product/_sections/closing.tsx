@@ -11,8 +11,8 @@ export function Closing() {
         </p>
         <p className="mx-auto mt-4 max-w-lg text-[15px] leading-relaxed text-pretty text-[var(--fg-muted)]">
           Your originals stay private, and you can export everything you&apos;ve
-          put in, whenever you want. Nothing is published unless you choose to
-          publish it.
+          put in, whenever you want. Nothing is shared unless you choose to
+          share it.
         </p>
       </div>
 

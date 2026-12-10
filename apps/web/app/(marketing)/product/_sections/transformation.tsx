@@ -14,7 +14,7 @@ export function Transformation() {
         <p className="mx-auto mt-5 max-w-xl text-[16px] leading-relaxed text-pretty text-[var(--fg-muted)]">
           Paste a link or jot a note. Lesswhelmed reads what you gave it, writes the
           title, summary, tags, and details, and files it as context you can use
-          later. On iPhone it can even draft on-device.
+          later. It stays private until you choose to share it.
         </p>
       </div>
 

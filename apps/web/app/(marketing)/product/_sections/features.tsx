@@ -7,18 +7,18 @@ const FEATURES = [
   },
   {
     title: "AI drafting",
-    body: "Raw input becomes a structured post — not a dead bookmark. You always review before it's kept. On iPhone it can draft on-device.",
+    body: "Raw input becomes a structured post — not a dead bookmark. Every capture lands in your private catalog; edit or delete anything, and nothing is shared until you choose.",
   },
   {
     title: "Your catalog",
-    body: "Your whole library in one place, from first draft to published entry — a growing map of your context, searchable and yours.",
+    body: "Your whole library in one place, from first capture to finished entry — a growing map of your context, searchable and yours.",
   },
   {
-    title: "A live queue",
-    body: "Watch each capture move from pending to processing to done. Nothing gets lost on the way in.",
+    title: "Nothing gets lost",
+    body: "Your catalog shows each capture in flight — pending, processing, done — so nothing gets lost on the way in.",
   },
   {
-    title: "The Tree",
+    title: "Explore",
     body: "Explore everything by theme, category, and the focus areas it belongs to — related entries group themselves so the collection stays legible as it grows.",
   },
   {

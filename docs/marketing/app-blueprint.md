@@ -6,7 +6,8 @@ from a screen recording — those get the look right but guess the internals. La
 > **What it is:** Sirius is a content-ingest + AI publishing app — a private "life-context
 > engine." You capture anything (links, photos, notes, code, videos, docs, voice); a background
 > worker drafts each into a structured post with Gemini and writes it straight to Postgres, where
-> the web + mobile apps serve it. Private by default; you review before anything is kept.
+> the web + mobile apps serve it. Private by default: every capture lands in your private Catalog;
+> edit or delete anything, and nothing is shared until you choose.
 
 ---
 
@@ -159,7 +160,7 @@ embedding-scene, not a filesystem router.)_
 | Tailwind (unversioned) | **Tailwind v4**, **React 19**, **TypeScript ~6**, **Zod 4** |
 | PostgreSQL + pgvector | **PostgreSQL + Prisma 7 driver adapter**; **FTS + brute-force embedding cosine (RRF)**; **pgvector deferred** |
 | Instructor (Python) for structured JSON | **Vercel AI SDK `generateText` + `Output.object(zod)` + Gemini**, in a **Bun/TypeScript worker** |
-| — (missed) | **Expo mobile app with on-device `llama.rn` drafting**; **better-auth** (email+verify, admin+expo plugins); **bun+turbo monorepo**; **ingest queue/worker**; **MCP corpus server** (`apps/mcp`); **retained originals + one-tap export**; media served via `/sight` + `/social` |
+| — (missed) | **Expo mobile app** (on-device `llama.rn` drafting bridge built but parked — not user-facing); **better-auth** (email+verify, admin+expo plugins); **bun+turbo monorepo**; **ingest queue/worker**; **MCP corpus server** (`apps/mcp`); **retained originals + one-tap export**; media served via `/sight` + `/social` |
 
 ---
 

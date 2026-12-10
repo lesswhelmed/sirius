@@ -55,7 +55,7 @@ spine wins. Start with `brand/00-brand-strategy.md`, then read by need:
 | --- | --- |
 | [`00-product-vision.md`](product/00-product-vision.md) | The Life Context thesis, the close-the-loop arc, ships-today vs north star, principles, the moat |
 | [`01-one-pager.md`](product/01-one-pager.md) | Single-page press/investor/partner brief |
-| [`02-faq.md`](product/02-faq.md) | User + press FAQ (differentiation, privacy, on-device, pricing, export, roadmap) |
+| [`02-faq.md`](product/02-faq.md) | User + press FAQ (differentiation, privacy, on-device status, pricing, export, roadmap) |
 | [`03-launch-copy.md`](product/03-launch-copy.md) | Refreshed web homepage + App Store listing copy |
 
 ---
@@ -75,8 +75,8 @@ spine wins. Start with `brand/00-brand-strategy.md`, then read by need:
   builds your **life context** and uses it to take **action** — the layer between PKM
   and ambient agents.
 - **Honesty rule:** automation / closing-the-loop is the **north star**, not a shipped
-  claim. Marketing claims = what ships today (capture → AI draft → review → catalog,
-  on iOS + web, with on-device drafting on iPhone).
+  claim. Marketing claims = what ships today (capture → server AI draft → private
+  Catalog → optional sharing, on iOS + web). On-device drafting is parked — not a claim.
 
 ## Scope note
 

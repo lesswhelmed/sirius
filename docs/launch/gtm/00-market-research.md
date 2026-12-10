@@ -103,16 +103,16 @@ toward the larger KM and (eventually) ambient-agent budgets.
 | **Context engineering** | Industry reframes AI quality as a function of what the model knows about you (Anthropic; mem0; The New Stack, *Memory for AI Agents*). | Sirius *is* the personal context layer. The category's thesis is our product thesis. |
 | **Ambient agents** | Shift from systems that respond → remember → act on signals (DigitalOcean ambient-agents tutorial; Moveworks, *What is an ambient agent*). | "Close the loop" is our north star. The market is being taught to want exactly the arc we're building. |
 | **Memory as baseline** | ChatGPT/Apple/Google ship memory; users now expect software to remember them. | Raises the floor for everyone and validates demand — while leaving "private + owned + portable" open. |
-| **On-device AI** | Phones can draft/structure locally. | Sirius already drafts entirely on-device on iPhone — privacy without a capability tax. |
+| **On-device AI** | Phones can draft/structure locally. | An opportunity, not a shipped feature: Sirius has a llama.rn on-device drafting bridge built but parked; today all drafting runs on the server. Privacy today comes from private-by-default storage and opt-in sharing. |
 | **Privacy / ownership backlash** | Distrust of ad-funded, cross-app-tracking data models is rising. | "Your data, your terms" — retained originals, one-tap export, no ads, no cross-app tracking — is a structural differentiator, not a marketing line. |
 
 ### Headwinds (the honest risks)
 
 | Risk | Why it's real | How Sirius answers |
 | --- | --- | --- |
-| **Incumbents add memory** | ChatGPT/Apple/Google can bolt memory onto huge installed bases. | Their memory is locked in *their* product. Sirius's context is yours, portable, on-device, and exposable to the AI tools *you* choose (MCP). |
+| **Incumbents add memory** | ChatGPT/Apple/Google can bolt memory onto huge installed bases. | Their memory is locked in *their* product. Sirius's context is yours, private by default, portable, and exposable to the AI tools *you* choose (MCP). |
 | **Platform players (Apple/Google)** | Could ship an OS-level personal context layer. | Sirius is cross-platform, owned, and exportable; not betting on one OS being your whole life. |
-| **Cost of AI** | Per-capture model calls have real unit cost. | On-device drafting removes server cost for the most common path; a free-tier draft cap and a Pro tier align cost to value. |
+| **Cost of AI** | Per-capture model calls have real unit cost. | A free-tier draft cap and a Pro tier align cost to value. (On-device drafting could remove server cost if the parked bridge ships — not counted today.) |
 | **"Yet another capture app" fatigue** | The space is crowded; users are tired of tools that only store. | Sirius's wedge is precisely *not* storage — it's context → action. The honesty rule: we only claim what ships. |
 | **Roadmap dependence** | The full moat (Insight + Automation engines) is north star, not shipped. | Capture + AI drafting + the Tree + Friends + search + ownership ship today and are independently valuable. The loop closes incrementally. |
 
@@ -123,10 +123,10 @@ toward the larger KM and (eventually) ambient-agent budgets.
 Sirius is the **context layer between the second brain and the ambient agent**. It
 is the one product whose entire reason to exist is to understand your life well
 enough to close the loop — and to do it on your terms (owned, exportable,
-on-device-capable, exposable via MCP to the agents you choose).
+private by default, exposable via MCP to the agents you choose).
 
-- **Today it ships** the front of the loop: capture anything → AI drafts it →
-  you keep what's worth keeping → it's organized by meaning (the Tree), searchable,
+- **Today it ships** the front of the loop: capture anything → AI drafts it into
+  your private Catalog → it's organized by meaning (the Tree), searchable,
   shareable, and yours to export. See [competitive landscape](01-competitive-landscape.md).
 - **The north star** is the back of the loop: an Insight Engine that scans your
   whole private corpus, and an Automation Engine that turns context into suggested

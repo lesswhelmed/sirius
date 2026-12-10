@@ -29,7 +29,7 @@ the `U1` polish rule is waived for this set.
 |     6 | `06-post-detail-dispatch.png` | Post detail — "Metapog's User Control" (DISPATCH)    | IMG_0568     |
 |     7 | `07-explore-categories.png`   | Explore → Categories — taxonomy/topic tree          | IMG_0565     |
 |     8 | `08-explore-focus.png`        | Explore → Focus areas                                | IMG_0566     |
-|     9 | `09-explore-map.png`          | Explore → Map ("analysis" node)                     | IMG_0563     |
-|    10 | `10-explore-map-alt.png`      | Explore → Map ("privacy" node) — alt                | IMG_0564     |
+|     9 | `09-explore-map.png`          | **Removed 2026-12-09** (real library content)       | IMG_0563     |
+|    10 | `10-explore-map-alt.png`      | **Removed 2026-12-09** (real library content)       | IMG_0564     |
 
 App Store Connect lets you reorder on upload and allows up to 10 per slot.

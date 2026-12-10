@@ -14,7 +14,7 @@ _How we package the life-context engine, and what each tier unlocks. Last update
 ## The packaging principle
 
 Sirius monetizes the **volume and reach of AI work over your corpus**, never the
-ability to keep or export your own data. You can always capture, review, keep,
+ability to keep or export your own data. You can always capture, edit, delete,
 and **export everything** — even on Free. What scales with price is **how much
 AI drafting you get**, **how far your corpus reaches** (API/MCP, automation),
 and **collaboration surface** (groups/teams).
@@ -32,7 +32,7 @@ and **collaboration surface** (groups/teams).
 | Who it's for | Trying Sirius; light capture | The committed individual | Small teams + power users |
 | Price (ASSUMPTION) | $0 | **$8/mo** or **$72/yr** (~25% off → ~$6/mo) | **~$16/user/mo** (annual-led) |
 | AI drafts (server) | ~10 / week _(cap)_ | Unlimited (fair-use) | Unlimited + shared pool |
-| On-device drafting (iPhone) | ✅ Unlimited (it's free to us) | ✅ Unlimited | ✅ |
+| On-device drafting (iPhone) _(parked — not shipped)_ | — | — | — |
 | Everything-export / archive | ✅ | ✅ | ✅ |
 
 Annual is the headline lever (cash up front, lower churn, smaller relative
@@ -47,8 +47,8 @@ store-cut drag). Pricing is an **ASSUMPTION to validate** — anchored below.
 | Capture anything (links, photos, notes, repos, YouTube, docs, voice) | ✅ | ✅ | ✅ |
 | iOS Share Sheet capture | ✅ | ✅ | ✅ |
 | **AI drafting — server (Gemini)** | ~10/week | Unlimited¹ | Unlimited¹ |
-| **AI drafting — on-device (iPhone)** | ✅ | ✅ | ✅ |
-| Review-before-keep | ✅ | ✅ | ✅ |
+| AI drafting — on-device (iPhone) _(parked — not shipped)_ | — | — | — |
+| Private by default (edit/delete anything; share only by choice) | ✅ | ✅ | ✅ |
 | Catalog (private library, draft → published) | ✅ | ✅ | ✅ |
 | Public catalog `/catalog/[handle]` | ✅ | ✅ | ✅ |
 | Queue (live state machine) | ✅ | ✅ | ✅ |
@@ -66,8 +66,8 @@ store-cut drag). Pricing is an **ASSUMPTION to validate** — anchored below.
 
 ¹ "Unlimited" = fair-use; abuse/automation throttled. ² Free search may cap
 result depth or scope. ³ Free Tree may limit drill-depth. Free/Pro split lines
-are **ASSUMPTIONS to validate** — the only hard rules are: on-device drafting is
-always free, and export is never paywalled.
+are **ASSUMPTIONS to validate** — the only hard rules are: export is never paywalled,
+and if on-device drafting ships (currently parked) it should be free.
 
 **Why those gates:** the costs are gated, not the freedoms. Server AI drafting,
 MCP/API reach, priority pipeline, and (future) automation all consume real
@@ -112,8 +112,8 @@ with explicit headroom above for Pro+/Team and usage-metered automation.
   receipt validation across iOS/Android, web checkout alongside). RevenueCat is
   the source of truth for entitlement state the app gates on.
 - The current ship-state gate is the **free AI-draft cap** (ASSUMPTION ~10/week)
-  enforced server-side; on-device drafts bypass the cap because they cost us
-  nothing.
+  enforced server-side. All drafting runs on the server today (on-device
+  drafting is parked), so every AI draft counts against the cap.
 
 ---
 
@@ -131,7 +131,7 @@ do not sell as live.**
 
 ## Open questions to validate
 
-1. Is **$8** the right Pro point, or does the on-device/ownership story support
+1. Is **$8** the right Pro point, or does the private-by-default/ownership story support
    $10–12?
 2. Is **~10 drafts/week** the right free ceiling — generous enough to convert,
    tight enough to bound Gemini cost?

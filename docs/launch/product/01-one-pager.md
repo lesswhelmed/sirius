@@ -13,7 +13,8 @@ _Single-page brief for press, investors, and partners. Last updated 2026-06-29._
 Sirius is the **life-context engine**: a native iOS + web app that turns everything
 you capture — links, photos, notes, code, videos, documents, even voice memos — into
 private, structured context about your life, then organizes, maps, and searches it.
-You always review before anything is kept.
+Every capture lands in your private Catalog. Edit or delete anything, and nothing
+is shared until you choose.
 
 ## Who it's for
 

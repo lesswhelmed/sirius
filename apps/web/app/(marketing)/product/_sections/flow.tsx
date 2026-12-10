@@ -15,21 +15,21 @@ const STEPS = [
   {
     folio: "II",
     title: "Draft",
-    body: "Lesswhelmed reads what you submitted and writes a structured post — title, summary, tags, and details — that you review before keeping.",
+    body: "Lesswhelmed reads what you submitted and writes a structured post — title, summary, tags, and details — that lands in your private catalog, ready to edit.",
     screen: SCREENS.post,
     alt: "A finished post detail screen",
   },
   {
     folio: "III",
     title: "Organize",
-    body: "Everything lands in your catalog and sorts itself by theme — building a map of your context. The Tree groups related entries so your collection stays navigable.",
+    body: "Everything lands in your catalog and sorts itself by theme — building a map of your context. Explore groups related entries so your collection stays navigable.",
     screen: SCREENS.tree,
-    alt: "The Tree taxonomy screen",
+    alt: "The Explore topics screen",
   },
   {
     folio: "IV",
-    title: "Publish",
-    body: "Keep an entry private, or publish it to your own catalog. Visitors can reach you through an inquiry form on your public page.",
+    title: "Share",
+    body: "Everything stays private until you choose. Share an entry with your friends or a named group — no one else sees it.",
     screen: SCREENS.catalog,
     alt: "The catalog library screen",
   },
@@ -42,7 +42,7 @@ export function Flow() {
         <h2 className="font-display text-[clamp(1.75rem,3.5vw,2.75rem)] leading-none tracking-[-0.01em] text-[var(--color-ink)]">
           How it works
         </h2>
-        <Eyebrow>Capture · Draft · Organize · Publish</Eyebrow>
+        <Eyebrow>Capture · Draft · Organize · Share</Eyebrow>
       </div>
 
       {/* Two columns on a phone (a 2×2 grid) so the four tall portrait

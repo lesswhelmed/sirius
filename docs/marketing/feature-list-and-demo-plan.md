@@ -45,10 +45,9 @@ The single sentence: **"Capture anything. Get something worth keeping. On your t
   - **Sight** — from a photo or a batch of images.
   - **Blog** — from a typed or spoken note.
   - Plus dedicated handling for **Instagram posts** and **YouTube videos**.
-- **On-device drafting on iPhone** — the AI can run **entirely on your phone**, so the
-  capture never leaves the device. Privacy as a default, not an upsell.
-- **You review before anything is kept** — AI drafts; *you* decide. Nothing is ever
-  published silently. "AI drafts it. You decide what's worth keeping."
+- **Private by default, yours to share** — every capture lands in your private Catalog.
+  Edit or delete anything, and nothing is shared until you choose — per post, with
+  friends or a named group. "AI drafts it. You decide who sees it."
 
 ### B★. Deep video analysis — the "Full analysis" (the standout)
 > Share a **YouTube video** and Sirius doesn't just summarize it — it produces a full,
@@ -110,7 +109,7 @@ The single sentence: **"Capture anything. Get something worth keeping. On your t
 ### F. Cross-platform + plans
 - **Native iOS app + full web app** at `lesswhelmed.com` (Android build exists).
 - **Free tier** — capture, catalog, search, the Tree; AI drafting up to a weekly cap.
-- **Pro** — unlimited AI drafts, on-device drafting, MCP key, full export. (RevenueCat-backed.)
+- **Pro** — unlimited AI drafts, MCP key, full export. (RevenueCat-backed.)
 
 ---
 
@@ -177,8 +176,8 @@ a feature tour. Lead with the universal hook; let segments self-select.
 |---|---|---|---|
 | **1. The problem** | 0–8s | Fast montage: a chaotic Photos grid, 30 open tabs, a notes app full of fragments | "We capture more than ever — and understand less of it." |
 | **2. The capture (the hook)** | 8–20s | iPhone: an article in Safari → **Share Sheet → Sirius**. Then a photo shared. Then a quick voice memo. | "Capture anything — a link, a photo, a thought — right where you are." |
-| **3. The magic moment** | 20–38s | The Queue ticks pending → done; a capture **blooms into a clean post** (title, summary, tags appear). Show the on-device draft badge. | "Sirius drafts it into something worth keeping. On iPhone, entirely on-device." |
-| **4. Review & keep** | 38–46s | A quick tap to review/approve the draft. | "AI drafts it. You decide what's worth keeping." |
+| **3. The magic moment** | 20–38s | The Queue ticks pending → done; a capture **blooms into a clean post** (title, summary, tags appear). | "Sirius drafts it into something worth keeping." |
+| **4. Private, then shared by choice** | 38–46s | The new post sits in the private Catalog (visible only to you); open the audience picker and choose Friends or a named group. | "Private by default. AI drafts it. You decide who sees it." |
 | **5. It compounds** | 46–60s | The Catalog fills; cut to **the Tree / Observatory** rotating, related posts grouped; a search types a vague phrase and surfaces the right post by meaning. | "Everything, mapped by meaning — so you can actually find it later." |
 | **6. Your terms + close** | 60–72s | One-tap export screen flashes; "No ads. No tracking." Then the wordmark + cat. | "Private by default. Yours to keep. **Your life, in context. Feel lesswhelmed.**" |
 
@@ -210,14 +209,14 @@ context that compounds → your terms.*
 
 ### 5.5 Do / Don't (from the voice guide)
 - **Do** show real transformation, concrete verbs (capture, draft, keep, map, find), and the
-  on-device/privacy beat.
+  private-by-default / choose-your-audience beat.
 - **Don't** imply automation/"closes the loop today," use words like *supercharge/seamless/
   revolutionary*, or show an empty-looking corpus. Never show a North-star feature as if live.
 
 ### 5.6 Suggested production checklist
 1. Pick length(s) + platform(s); lock the script from the table above.
 2. Seed a demo account so every surface looks lived-in.
-3. Capture clean stills of each beat (Share Sheet, Queue, post bloom, review, Tree, search,
+3. Capture clean stills of each beat (Share Sheet, Queue, post bloom, audience picker, Tree, search,
    export) on iOS sim + web.
 4. Render brand-font caption PNGs (headless browser, transparent bg).
 5. Assemble with ffmpeg (`zoompan`/`xfade`, `-loop 1 -t` on overlays); add voiceover for the

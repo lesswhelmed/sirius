@@ -44,10 +44,10 @@ _The founder-led social drip for the weeks BEFORE launch (GTM weeks −6→−1)
 
 ## Phase 2 — Show the magic (demos convert best) · ~weeks −4 to −2
 
-**④ The core wow — capture → draft → keep**
+**④ The core wow — capture → draft → private Catalog**
 > Share a link into Sirius. Type nothing.
-> Seconds later it's a clean post — title, summary, tags — waiting for you to keep it.
-> No blank page. No filing. (You always review first.)
+> Seconds later it's a clean post — title, summary, tags — in your private Catalog.
+> No blank page. No filing. Only you see it until you choose to share.
 
 *Asset: `marketing-gifs/capture-share-to-catalog.gif` (Safari → Share Sheet → Sirius → Queued → Catalog). Attracts: the "wait, what?" moment; motion stops the scroll. Converts: the demo IS the pitch → waitlist.*
 
@@ -75,11 +75,11 @@ _The founder-led social drip for the weeks BEFORE launch (GTM weeks −6→−1)
 
 **⑧ Privacy is the default**
 > Your data should be yours.
-> On iPhone, Sirius can draft your captures **entirely on-device** — no server round-trip.
-> Private by default. No ads. No cross-app tracking. One-tap export of everything.
+> Every capture lands in your **private Catalog**. Edit or delete anything, and nothing is shared until you choose.
+> No ads. No cross-app tracking. One-tap export of everything.
 > Not an upsell. The default.
 
-*Asset: (record fresh) airplane-mode drafting. Attracts: privacy is a values-magnet for the second-brain crowd. Converts: dissolves the "training on my data?" objection preemptively.*
+*Asset: `marketing-gifs/post-to-audience.gif` (post lands privately → audience picker). Attracts: privacy is a values-magnet for the second-brain crowd. Converts: dissolves the "training on my data?" objection preemptively.*
 
 **⑨ Radical honesty (this itself converts)**
 > What Sirius does **today**: capture anything, draft it, organize it, map it by meaning, make it searchable — all private.

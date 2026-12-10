@@ -6,8 +6,9 @@ _Ready-to-ship launch copy across every channel, in brand voice. Last updated 20
 > **Thesis:** Sirius is the life-context engine — capture anything, get something worth
 > keeping, and the longer you use it, the better it understands your life.
 
-Honesty rule for everything below: **capture, AI drafting, the Tree, Friends, search,
-export, and on-device drafting ship today. Closing the loop (automations, insight
+Honesty rule for everything below: **capture, (server-side) AI drafting, the Tree,
+Friends, search, and export ship today. On-device drafting is parked — never claim it.
+AI posts save straight to the private Catalog (no approval step) — never claim a review step. Closing the loop (automations, insight
 engine) is the north star — never written as live.** See [the GTM plan](./03-go-to-market-plan.md).
 
 ---
@@ -23,8 +24,8 @@ engine) is the north star — never written as live.** See [the GTM plan](./03-g
 **Description:**
 > Sirius is a life-context engine. Capture anything — a link, a screenshot, a voice
 > memo, a half-formed note, a repo, a video — and Sirius drafts it into a clean,
-> structured post you can actually keep. On iPhone, the drafting can run entirely
-> on-device, so it never leaves your phone.
+> structured post you can actually keep. Every capture lands in your private Catalog —
+> edit or delete anything, and nothing is shared until you choose.
 >
 > Your captures don't just pile up. They become private context about your life, mapped
 > by meaning in a 3D "Tree" of your corpus, searchable across full-text and embeddings,
@@ -43,8 +44,8 @@ engine) is the north star — never written as live.** See [the GTM plan](./03-g
 >
 > So Sirius does the second half. You capture anything — in the app or straight from the
 > iOS Share Sheet, no app-switching — and it drafts a clean, titled, tagged post out of
-> it. You review, you decide what's worth keeping. On iPhone the drafting can run fully
-> on-device, so private things stay private. Every original you upload is retained, and
+> it. It lands in your private Catalog — edit or delete anything, and nothing is shared
+> until you choose. Every original you upload is retained, and
 > you can export the whole archive whenever you want.
 >
 > What I'm most proud of is the **Tree** — your whole library mapped by meaning, so you
@@ -63,7 +64,7 @@ engine) is the north star — never written as live.** See [the GTM plan](./03-g
 ## Show HN
 
 **Title:**
-> Show HN: Sirius – a life-context engine that drafts your captures (on-device on iPhone)
+> Show HN: Sirius – a life-context engine that drafts your captures into a private corpus
 
 **Body:**
 > Sirius turns anything you capture — URLs, screenshots, notes, repos, YouTube videos,
@@ -72,10 +73,10 @@ engine) is the north star — never written as live.** See [the GTM plan](./03-g
 >
 > The parts I think HN will find interesting:
 >
-> - **On-device drafting.** On iPhone, the drafting can run entirely on a local
->   llama.rn model — no server round-trip, no data leaving the device. Server drafting
->   (Gemini, schema-validated output) is the fallback/heavier path. You always review
->   before anything is kept.
+> - **Server-side drafting, private by default.** Drafting runs on the server (Gemini,
+>   schema-validated structured output). Every post is saved straight to the owner's
+>   private Catalog — editable and deletable, and shared only when they choose, per post,
+>   with friends or a named group.
 > - **A producer/consumer pipeline, not a chat box.** Web/app submit to a Postgres-backed
 >   queue; a separate worker daemon claims jobs (optimistic-locked), runs the model, and
 >   writes posts directly. A live state machine (pending → processing → completed/failed)
@@ -88,12 +89,12 @@ engine) is the north star — never written as live.** See [the GTM plan](./03-g
 > - **A per-user MCP server.** You can expose your own corpus to external AI agents via a
 >   personal API key — your context, usable by whatever AI tools you choose.
 >
-> What ships today: capture, AI drafting (server + on-device), the Tree, Friends/visibility,
+> What ships today: capture, server-side AI drafting, the Tree, Friends/visibility,
 > search, export, MCP. What's explicitly _not_ shipped: the "close the loop" stuff —
 > an insight engine and one-click automations that act on your behalf. That's the north
 > star, and I'd rather say so than oversell it.
 >
-> Happy to go deep on the on-device model integration, the queue design, or the embedding
+> Happy to go deep on the drafting pipeline, the queue design, or the embedding
 > pipeline in the comments.
 
 ---
@@ -120,13 +121,13 @@ engine) is the north star — never written as live.** See [the GTM plan](./03-g
 >
 > Every capture becomes a clean, structured post — title, summary, tags, the works.
 >
-> AI drafts it. You decide what's worth keeping.
+> AI drafts it. You decide who sees it.
 
 **4/**
-> On iPhone, that drafting can run **entirely on-device.**
+> Every capture lands in your **private Catalog.** Only you see it.
 >
-> No server round-trip. Private things stay on your phone. That's not a setting we bolted
-> on — it's how it works.
+> Edit or delete anything, and nothing is shared until you choose — per post, with
+> friends or a named group.
 
 **5/**
 > Your captures don't just pile up. They get mapped by meaning.
@@ -165,9 +166,8 @@ engine) is the north star — never written as live.** See [the GTM plan](./03-g
 > So we built Sirius to do the part that doesn't happen on its own.
 >
 > You capture anything — in the app or straight from your phone's Share Sheet — and
-> Sirius drafts it into a clean, structured, titled, tagged post. You review and keep
-> what's worth keeping. On iPhone, the drafting can run entirely on-device, so private
-> things stay private.
+> Sirius drafts it into a clean, structured, titled, tagged post. It lands in your
+> private Catalog — edit or delete anything, and nothing is shared until you choose.
 >
 > Then it organizes everything by meaning — a "Tree" of your whole library so you can
 > finally see the shape of what you've collected. You own every original. One tap exports
@@ -200,12 +200,13 @@ engine) is the north star — never written as live.** See [the GTM plan](./03-g
 >
 > Here's the simple version. You capture anything — a link, a screenshot, a voice memo,
 > a note, a video — in the app or straight from your phone's Share Sheet. Sirius drafts
-> it into a clean, structured post. You review and keep what's worth keeping. That's the
-> whole loop, and it takes seconds.
+> it into a clean, structured post in your private Catalog. You decide who sees it.
+> That's the whole loop, and it takes seconds.
 >
 > A few things we're proud of:
 >
-> - **On-device drafting on iPhone** — private things never leave your phone.
+> - **Private by default** — every capture lands in your private Catalog; nothing is
+>   shared until you choose.
 > - **The Tree** — your whole library mapped by meaning, so you can finally see what
 >   you've been collecting.
 > - **Yours, fully** — every original retained privately, one-tap export, no ads, no
@@ -229,8 +230,8 @@ engine) is the north star — never written as live.** See [the GTM plan](./03-g
 
 > **Sirius** is a life-context engine for iPhone and web (lesswhelmed.com). It lets people
 > capture anything — links, photos, notes, code, videos, even voice memos — and uses AI
-> to draft each capture into a clean, structured post the user reviews and keeps, with
-> drafting able to run entirely on-device on iPhone. Captures are organized by meaning
+> to draft each capture into a clean, structured post saved privately to the user's
+> Catalog, shared only when they choose. Captures are organized by meaning
 > into a navigable map of the user's corpus, searchable and privately owned, with one-tap
 > full export. Where other tools store what you save, Sirius is built to understand it —
 > and, on its roadmap, to help you act on it. Sirius's promise is simple: your life, in
@@ -242,12 +243,12 @@ engine) is the north star — never written as live.** See [the GTM plan](./03-g
 
 **Promotional text (≤170 chars):**
 > Capture anything — links, photos, notes, voice memos — and Sirius drafts it into
-> something worth keeping. On-device on iPhone. Your life, in context.
+> something worth keeping. Private by default. Your life, in context.
 
 **What's New (release note):**
 > Sirius is here. Capture anything from the app or the Share Sheet, and we'll draft it
-> into a clean, structured post you review and keep — with drafting that can run entirely
-> on your iPhone. See your whole library mapped by meaning in the Tree, search across it,
+> into a clean, structured post, saved privately until you choose to share it. See your
+> whole library mapped by meaning in the Tree, search across it,
 > share with friends or keep it private, and export everything anytime.
 >
 > This is the foundation of a life-context engine: the more you capture, the more Sirius

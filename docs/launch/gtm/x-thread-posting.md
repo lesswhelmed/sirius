@@ -4,8 +4,8 @@ _Posting-ready adaptation of the "X thread" section in [04-launch-announcement.m
 Markdown stripped (X renders none of it), each tweet trimmed under 280 chars, one media cue per tweet.
 Copy each fenced block as one tweet. Last updated 2026-07-02._
 
-> **Honesty rule (unchanged):** capture, AI drafting, the Tree, Friends, search, export, and
-> on-device drafting ship today. Closing the loop (automations, insight engine) is the north
+> **Honesty rule (unchanged):** capture, (server-side) AI drafting, the Tree, Friends, search,
+> and export ship today. On-device drafting is parked — never claim it. Closing the loop (automations, insight engine) is the north
 > star — never written as live.
 
 **Before posting, decide two things:**
@@ -37,22 +37,22 @@ Capture anything: a link, a screenshot, a voice memo, a note, a repo, a YouTube 
 In the app, or straight from the iOS Share Sheet — no app-switching. Share it into Sirius and keep moving.
 ```
 
-## 3/ · 147 chars · 📎 before/after: raw capture → drafted post
+## 3/ · 144 chars · 📎 before/after: raw capture → drafted post
 
 ```
 Then Sirius drafts it.
 
 Every capture becomes a clean, structured post — title, summary, tags, the works.
 
-AI drafts it. You decide what's worth keeping.
+AI drafts it. You decide who sees it.
 ```
 
-## 4/ · 152 chars · 📎 on-device drafting clip (airplane mode is a great visual)
+## 4/ · 169 chars · 📎 a post landing in the private Catalog → audience picker (Friends / a group)
 
 ```
-On iPhone, that drafting can run entirely on-device.
+Every capture lands in your private Catalog. Only you see it.
 
-No server round-trip. Private things stay on your phone. Not a setting we bolted on — it's how it works.
+Edit or delete anything, and nothing is shared until you choose — per post, with friends or a named group.
 ```
 
 ## 5/ · 205 chars · 📎 the Tree / Observatory 3D scene
@@ -101,5 +101,5 @@ plus native clips downthread outperforms text-only:
 | 1/ | Full flow highlight reel (hook) |
 | 2/ | Share Sheet → Sirius capture |
 | 3/ | Capture → drafted post (before/after) |
-| 4/ | On-device drafting |
+| 4/ | Post lands privately → choose an audience |
 | 5/ | Tree / Explore 3D scene |

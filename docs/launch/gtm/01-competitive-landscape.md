@@ -19,7 +19,7 @@ Legend: ●●● strong · ●● partial · ● weak/none · — not applicabl
 Ratings are an editorial read of each product's *current shipped* capability as of
 2026-06-29, not a benchmark.
 
-| Product | Capture breadth | AI structuring | Recall / search | Life-context / goals | Closes the loop (action) | Privacy & on-device | Ownership / export | Public catalog |
+| Product | Capture breadth | AI structuring | Recall / search | Life-context / goals | Closes the loop (action) | Privacy | Ownership / export | Public catalog |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Notion AI** | ●● | ●● | ●● | ● | ● | ● | ●● | ●● |
 | **Mem** | ●● | ●● | ●● | ● | ● | ● | ●● | ● |
@@ -28,12 +28,14 @@ Ratings are an editorial read of each product's *current shipped* capability as 
 | **Rewind / Limitless** | ●●● | ●● | ●●● | ● | ● | ●● | ●● | ● |
 | **Readwise Reader** | ●● | ●● | ●● | ● | ● | ● | ●● | ● |
 | **Native ChatGPT / Apple / Google memory** | ●● | ●● | ●● | ●● | ● | ●● | ● | — |
-| **Sirius** | ●●● | ●●● | ●●● | ●● → ●●● (roadmap) | ● → ●●● (roadmap) | ●●● | ●●● | ●●● |
+| **Sirius** | ●●● | ●●● | ●●● | ●● → ●●● (roadmap) | ● → ●●● (roadmap) | ●● | ●●● | ●●● |
 
 **How to read the two arrows on Sirius.** Life-context and close-the-loop show
 both *today* and *roadmap* because honesty is the rule. Today Sirius captures the
 seed of life-context (your posts, organized by meaning in the Tree) and does not
 yet take autonomous action. The arrows are the north star — clearly *not shipped*.
+Sirius's Privacy score is ●● (private by default, opt-in sharing) rather than ●●●
+because AI drafting runs on the server today; on-device drafting is parked.
 
 ---
 
@@ -48,7 +50,7 @@ loop — it's a place you organize, not a system that understands and acts.
 ### Mem
 An AI-native notes app built around self-organizing notes and recall. **Strength:**
 early, opinionated take on AI memory for notes. **Gap for us:** still fundamentally
-store-and-recall; no life-context spine, no on-device privacy story, no action layer.
+store-and-recall; no life-context spine, no private-by-default sharing model, no action layer.
 
 ### Google NotebookLM
 Best-in-class at *grounded synthesis* over a set of sources you hand it.
@@ -90,10 +92,10 @@ brain and an ambient agent. Concretely, what ships today and stacks into that:
 - **Capture anything, frictionless.** Links, photos & screenshots, notes, code
   repos, YouTube videos, documents, voice memos — via the Capture tab **and** the
   iOS Share Sheet (share anything in, no app-switching).
-- **AI drafting you review.** Each capture becomes a clean, structured post
-  (title, summary, tags, categories, body), schema-validated. On iPhone it can run
-  **entirely on-device** (local llama.rn model) — private, no server round-trip.
-  You always decide what's worth keeping.
+- **AI drafting, private by default.** Each capture becomes a clean, structured post
+  (title, summary, tags, categories, body), schema-validated, drafted on the server.
+  Every capture lands in your private Catalog. Edit or delete anything, and nothing
+  is shared until you choose.
 - **Organized by meaning.** The Tree / Observatory maps your corpus by embedding
   similarity — a taxonomy outline plus a 3D space, related posts grouped.
 - **Yours, on your terms.** Every original is retained privately; one-tap full
@@ -104,8 +106,8 @@ brain and an ambient agent. Concretely, what ships today and stacks into that:
   / PUBLIC), named friend-groups, a merged shared feed, and an optional public
   catalog at `/catalog/[handle]`.
 
-No competitor combines **broad capture + AI structuring + ownership + on-device
-privacy + an MCP-exposable context layer.** That combination is the differentiation.
+No competitor combines **broad capture + AI structuring + ownership + private-by-default
+sharing + an MCP-exposable context layer.** That combination is the differentiation.
 
 ---
 
@@ -114,7 +116,7 @@ privacy + an MCP-exposable context layer.** That combination is the differentiat
 | Moat | Why it's durable |
 | --- | --- |
 | **Compounding Life Context** | The longer you use Sirius, the more it knows your goals — and the better it closes the loop. Switching cost grows with use; a fresh competitor starts at zero context. |
-| **Ownership + on-device** | Hard for ad-funded incumbents to copy without breaking their business model. "Private by architecture" is a posture, not a toggle. |
+| **Ownership + private by default** | Hard for ad-funded incumbents to copy without breaking their business model. "Private by architecture" is a posture, not a toggle. |
 | **MCP / open context** | Being the context layer *for the agents you already use* turns potential competitors (assistants) into distribution. |
 | **The loop, shipped incrementally** | Each rung (capture → draft → organize → insight → action) is independently useful, so the moat deepens without a big-bang dependency. |
 
@@ -123,13 +125,13 @@ privacy + an MCP-exposable context layer.** That combination is the differentiat
 ## V. Honest risks
 
 - **Incumbents add memory.** ChatGPT/Apple/Google can ship memory to enormous
-  installed bases. Our answer is *portable, owned, on-device, MCP-exposable* — not
+  installed bases. Our answer is *portable, owned, private by default, MCP-exposable* — not
   a better memory inside someone else's silo.
 - **Platform players.** Apple or Google could ship an OS-level context layer.
   Sirius stays cross-platform and exportable so you're never locked to one OS.
-- **Cost of AI.** Per-capture model calls cost money. On-device drafting removes
-  server cost on the common path; the free-tier draft cap and Pro tier align price
-  to value.
+- **Cost of AI.** Per-capture model calls cost money, and every draft runs on the
+  server today. The free-tier draft cap and Pro tier align price to value (on-device
+  drafting, if the parked bridge ships, could cut server cost).
 - **Roadmap dependence.** The full moat (Insight + Automation engines) is north
   star, not shipped. We win the present on capture + drafting + ownership, and
   earn the future one rung at a time.

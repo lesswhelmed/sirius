@@ -20,7 +20,7 @@ understands. Feel lesswhelmed.
 **Primary CTA:** Download on the App Store
 **Secondary CTA:** Start on the web →
 
-_Microcopy under CTAs:_ Private by default. On-device drafting on iPhone. Export everything, anytime.
+_Microcopy under CTAs:_ Private by default. Nothing shared until you choose. Export everything, anytime.
 
 ---
 
@@ -48,8 +48,8 @@ becomes private context about your life instead of a backlog.
 | | |
 |---|---|
 | **Capture anything** | Links, photos, notes, code, YouTube, documents, voice — from the app or the iOS Share Sheet. |
-| **AI drafts it** | A clean post: title, summary, tags, categories, body. On iPhone, drafting can run entirely on-device. |
-| **You decide** | Review every draft before it's kept. Nothing is published silently. |
+| **AI drafts it** | A clean post: title, summary, tags, categories, body. |
+| **You decide who sees it** | Every capture lands in your private Catalog. Edit or delete anything, and nothing is shared until you choose. |
 | **It's organized** | Auto-classified and filed — your catalog, private by default. |
 
 ---
@@ -59,11 +59,11 @@ becomes private context about your life instead of a backlog.
 **Eyebrow (folio):** III — How it works
 
 1. **Capture.** Share or drop anything into Sirius. No app-switching.
-2. **Draft.** AI turns it into a structured post in seconds — schema-validated, on-device on iPhone.
-3. **Keep.** Review, edit, decide. It lands in your catalog.
+2. **Draft.** AI turns it into a structured post in seconds — schema-validated.
+3. **Keep.** It lands in your private catalog. Edit it, delete it, or share it with friends or a group.
 4. **Map & find.** See your corpus by meaning in the Tree, and search it instantly — full-text plus similarity.
 
-**Pull line:** AI drafts it. You decide what's worth keeping.
+**Pull line:** AI drafts it. You decide who sees it.
 
 ---
 
@@ -72,7 +72,6 @@ becomes private context about your life instead of a backlog.
 **Eyebrow (folio):** IV — Why Sirius
 
 - **Private by default.** Your catalog is yours. Per-post control: keep it private, share with friends or a group, or go public.
-- **On-device on iPhone.** Drafting can run without a server round-trip. Your capture stays on your phone.
 - **Your data, your terms.** Every original is retained privately. One tap exports everything — emailed to you.
 - **Mapped by meaning.** The Tree shows your whole corpus as a living taxonomy and a 3D space.
 - **Search that gets it.** Full-text and embedding similarity, fused — find the thing even when you forget the words.
@@ -105,7 +104,7 @@ Sirius
 
 ### Promo text (≤170 chars)
 Capture anything — links, photos, notes, voice — and Sirius drafts it into something
-worth keeping. Private by default. On-device on iPhone. Feel lesswhelmed.
+worth keeping. Private by default. You decide who sees it. Feel lesswhelmed.
 
 ### Description
 
@@ -114,16 +113,16 @@ worth keeping. Private by default. On-device on iPhone. Feel lesswhelmed.
 Sirius turns the scattered stuff of your life into context you can use. Capture a
 link, a photo, a screenshot, a note, a code repo, a YouTube video, a document, or a
 voice memo — and Sirius drafts it into a clean, structured post you can keep, find,
-and build on. You always review before anything is saved.
+and build on. Every capture lands in your private Catalog. Edit or delete anything,
+and nothing is shared until you choose.
 
 **Capture anything, no app-switching**
 Use the Capture tab or share straight from any app into Sirius with the iOS Share
 Sheet.
 
-**AI drafts it — you decide**
-Each capture becomes a post with a title, summary, tags, categories, and body. On
-iPhone, drafting can run entirely on-device — private, no server round-trip. Review
-every draft before it's kept.
+**AI drafts it — you decide who sees it**
+Each capture becomes a post with a title, summary, tags, categories, and body. It's
+saved privately, visible only to you, until you choose to share it.
 
 **Organized automatically**
 Captures are auto-classified and filed into your catalog, private by default. A live

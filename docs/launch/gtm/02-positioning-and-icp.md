@@ -16,8 +16,8 @@ See also: [Market Research](00-market-research.md) · [Competitive Landscape](01
 > **Sirius** is the life-context engine that turns everything you capture into
 > private, structured context about your life and uses it to close the loop.
 > **Unlike** second brains that only store and recall, Sirius understands *why*
-> something matters and increasingly acts on it — on your terms, with on-device
-> privacy and full ownership.
+> something matters and increasingly acts on it — on your terms, private by
+> default and fully owned.
 
 **One line:** _Your life, in context._
 **The promise:** _Feel lesswhelmed._
@@ -25,7 +25,7 @@ See also: [Market Research](00-market-research.md) · [Competitive Landscape](01
 ### Supporting taglines (reuse / remix)
 - "Capture now. Sorted later."
 - "Everything you capture, drafted into something worth keeping."
-- "AI drafts it. You decide what's worth keeping."
+- "AI drafts it. You decide who sees it."
 
 ---
 
@@ -76,7 +76,7 @@ get something worth keeping* — and the funnel lets each segment recognize itse
 | **Jobs-to-be-done** | "Keep my own data and still get real AI structure." "Map my corpus by meaning, not folders." "Plug my context into the AI tools I already use." |
 | **Pains** | AI features are bolt-on or cloud-locked; ownership and AI feel mutually exclusive; manual filing tax; no portable context layer. |
 | **Trigger moments** | A privacy/lock-in scare with an incumbent; hitting the limits of folders/tags; discovering MCP and wanting to feed an agent *their* corpus. |
-| **Message that lands** | _"Your context, owned — and usable by the AI you choose."_ Lead with on-device drafting, one-tap export, the Tree, and the MCP corpus server. |
+| **Message that lands** | _"Your context, owned — and usable by the AI you choose."_ Lead with private-by-default storage, one-tap export, the Tree, and the MCP corpus server. |
 | **Where to reach them** | Obsidian/PKM communities; Hacker News; MCP / AI-agent circles; r/ObsidianMD, r/PKMS; technical newsletters. |
 
 ### Persona C — The Creator ("Sol")
@@ -87,7 +87,7 @@ get something worth keeping* — and the funnel lets each segment recognize itse
 | **Jobs-to-be-done** | "Capture inspiration the second I see it." "Turn raw input into a draft worth publishing." "Share some of it; keep the rest private." |
 | **Pains** | The gap between collecting and publishing; reformatting by hand; no clean private→public path; tools that are either notes *or* a CMS, never both. |
 | **Trigger moments** | Share-sheeting a link/image mid-scroll; a backlog of "content ideas"; wanting a public page without standing up a site. |
-| **Message that lands** | _"Everything you capture, drafted into something worth keeping."_ Lead with the iOS Share Sheet, AI drafting you review, and the public catalog at `/catalog/[handle]`. |
+| **Message that lands** | _"Everything you capture, drafted into something worth keeping."_ Lead with the iOS Share Sheet, AI drafting you can edit, and the public catalog at `/catalog/[handle]`. |
 | **Where to reach them** | Creator Twitter/X; TikTok/Reels on workflow; the Share Sheet as a viral demo ("share anything into Sirius"); creator newsletters. |
 
 ---

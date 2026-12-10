@@ -15,7 +15,7 @@ For the App Store Connect **6.5-inch iPhone** slot, which accepts `1242 × 2688`
 |     4 | `04-friends.png`            | Friends — the shared feed (posts friends shared with you)               |
 |     5 | `05-post-detail.png`        | A drafted post — hero image, title, tags, body                          |
 |     6 | `06-explore-categories.png` | Explore — the Categories/Connections taxonomy outline                   |
-|     7 | `07-explore-map.png`        | Explore — the Observatory idea-map (supplied via `MAP_IMAGE`, see below) |
+|     7 | `07-explore-map.png`        | **Removed 2026-12-09** (it showed a real library). Recapture from a demo account via `MAP_IMAGE`, see below |
 
 ## Regenerate
 

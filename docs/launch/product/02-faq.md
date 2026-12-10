@@ -3,7 +3,7 @@
 _Honest answers for users and press. Last updated 2026-06-29._
 
 > **Sirius — Your life, in context.** Capture anything; AI drafts it into something
-> worth keeping; you decide. **Feel lesswhelmed.**
+> worth keeping; you decide who sees it. **Feel lesswhelmed.**
 
 ---
 
@@ -30,8 +30,9 @@ documents, and voice memos — through the in-app **Capture** tab or the iOS sys
 ### What happens to a capture?
 It's drafted by AI into a structured post and auto-classified by type — **FINDING**
 (from URLs), **SIGHT** (from image batches), **BLOG** (from notes), plus dedicated
-Instagram and YouTube paths. You then **review** the draft and decide what to keep.
-Nothing is published silently.
+Instagram and YouTube paths. The finished post is saved straight to your **private
+Catalog** — there's no approval step. Edit or delete anything, and nothing is shared
+until you choose.
 
 ---
 
@@ -69,15 +70,15 @@ stays PRIVATE, goes to FRIENDS, a named GROUP, or PUBLIC.
 ### Do you sell my data or run ads?
 **No third-party ads, no cross-app tracking, no selling your data.** Period.
 
-### What runs on-device?
-On iPhone, the AI **drafting** can run **entirely on-device** with a local model
-(llama.rn) — your capture never leaves the phone for that step. It's a toggle in the
-composer when on-device AI is enabled.
+### Does the AI run on my phone?
+Not today. AI drafting runs on our server (Gemini), and so does the "Ask your library"
+chat. On-device drafting with a local model (llama.rn) is built but parked — it isn't
+available in the app. Your posts stay private by default either way.
 
 ### Does it work offline?
 The mobile app keeps a local mirror so you can browse your catalog offline. Some
 features need a connection: server-side AI drafting, curated search, and syncing new
-captures. On-device drafting on iPhone works without a server round-trip.
+captures. Captures made offline are queued on the phone and sent when you reconnect.
 
 ### Can I export my data or leave?
 Yes. Every uploaded **original is retained privately** and kept until you delete the
