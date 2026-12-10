@@ -2,7 +2,11 @@
 # Local deploy orchestration for sirius-2-simple.
 #   1. Load deploy config from .env.production
 #   2. Push the deploy branch to origin
-#   3. SSH into the shared server and run ./deploy.sh in the app checkout
+#   3. Start ./deploy.sh DETACHED on the server (setsid + nohup, output to
+#      ~/logs/sirius-deploy-<run>.log), then stream that log back over SSH.
+#      A dropped or stalled connection can't kill a half-finished deploy or
+#      hang this script: keepalives detect a dead link, we reconnect and resume
+#      the log, and the deploy's real exit code is read from a status file.
 #   4. Verify the public URL returns HTTP 200
 #
 # Run from the repo root: `bun run deploy`.
@@ -50,14 +54,67 @@ fi
 DEPLOY_SSH_KEY="${DEPLOY_SSH_KEY/#\~/$HOME}"
 SSH_TARGET="${DEPLOY_USER}@${DEPLOY_HOST}"
 # Use only the configured key (an agent full of keys can trip MaxAuthTries).
-SSH_OPTS=(-i "$DEPLOY_SSH_KEY" -o IdentitiesOnly=yes -o ConnectTimeout=15)
+# Keepalives: a dead link fails within ~60s instead of hanging forever.
+SSH_OPTS=(-i "$DEPLOY_SSH_KEY" -o IdentitiesOnly=yes -o ConnectTimeout=15
+  -o ServerAliveInterval=15 -o ServerAliveCountMax=4)
 
 echo "==> deploying $DEPLOY_APP_NAME"
 echo "==> push origin $DEPLOY_BRANCH"
 git push origin "$DEPLOY_BRANCH"
 
-echo "==> remote deploy ($SSH_TARGET:$DEPLOY_APP_DIR)"
-ssh "${SSH_OPTS[@]}" "$SSH_TARGET" "cd '$DEPLOY_APP_DIR' && ./deploy.sh"
+RUN_ID="$(date -u +%Y%m%d-%H%M%S)"
+echo "==> remote deploy ($SSH_TARGET:$DEPLOY_APP_DIR, run $RUN_ID)"
+
+# Start: refuse if a deploy is already running; detach the run from this SSH
+# session (all fds redirected, so the session closes right away).
+ssh "${SSH_OPTS[@]}" "$SSH_TARGET" bash -s -- "$DEPLOY_APP_DIR" "$RUN_ID" <<'REMOTE'
+set -euo pipefail
+app_dir="$1"; run_id="$2"; logs="$HOME/logs"
+mkdir -p "$logs"
+pidf="$logs/sirius-deploy.pid"
+if [[ -f "$pidf" ]] && kill -0 "$(cat "$pidf")" 2>/dev/null; then
+  echo "✗ another deploy is already running (pid $(cat "$pidf")); see $logs" >&2
+  exit 1
+fi
+# Keep the last 20 run logs.
+ls -1t "$logs"/sirius-deploy-*.log 2>/dev/null | tail -n +21 | xargs -r rm -f
+ls -1t "$logs"/sirius-deploy-*.exit 2>/dev/null | tail -n +21 | xargs -r rm -f
+cd "$app_dir"
+setsid nohup bash -c 'echo $$ > "$0/sirius-deploy.pid"; ./deploy.sh; s=$?; echo "$s" > "$0/sirius-deploy-$1.exit"; rm -f "$0/sirius-deploy.pid"' \
+  "$logs" "$run_id" > "$logs/sirius-deploy-$run_id.log" 2>&1 < /dev/null &
+for _ in $(seq 1 50); do
+  [[ -f "$pidf" || -f "$logs/sirius-deploy-$run_id.exit" ]] && exit 0
+  sleep 0.2
+done
+echo "✗ remote deploy did not start" >&2
+exit 1
+REMOTE
+
+# Follow: stream the log, reconnecting (and resuming at the next line) until
+# the run writes its exit code.
+LOCAL_LOG="$(mktemp)"
+trap 'rm -f "$LOCAL_LOG"' EXIT
+REMOTE_LOG="logs/sirius-deploy-$RUN_ID.log"
+REMOTE_EXIT="logs/sirius-deploy-$RUN_ID.exit"
+EXIT_CODE=""
+for attempt in $(seq 1 40); do
+  lines="$(wc -l < "$LOCAL_LOG" | tr -d ' ')"
+  ssh "${SSH_OPTS[@]}" "$SSH_TARGET" \
+    "p=\$(cat logs/sirius-deploy.pid 2>/dev/null || true); if [ -n \"\$p\" ] && kill -0 \"\$p\" 2>/dev/null; then tail -n +$((lines + 1)) -f --pid=\"\$p\" $REMOTE_LOG; else tail -n +$((lines + 1)) $REMOTE_LOG; fi" \
+    | tee -a "$LOCAL_LOG" || true
+  EXIT_CODE="$(ssh "${SSH_OPTS[@]}" "$SSH_TARGET" "cat $REMOTE_EXIT 2>/dev/null" || true)"
+  [[ -n "$EXIT_CODE" ]] && break
+  echo "    (log stream dropped; reconnecting, attempt $attempt)" >&2
+  sleep 5
+done
+if [[ -z "$EXIT_CODE" ]]; then
+  echo "✗ lost track of the remote deploy; it may still be running. Check ~/$REMOTE_LOG on the server." >&2
+  exit 1
+fi
+if [[ "$EXIT_CODE" != "0" ]]; then
+  echo "✗ remote deploy failed (exit $EXIT_CODE); full log: ~/$REMOTE_LOG on the server" >&2
+  exit "$EXIT_CODE"
+fi
 
 # Retries briefly: on a first deploy (or a new domain) Caddy needs a few seconds
 # to obtain the TLS certificate after the site file is installed.
