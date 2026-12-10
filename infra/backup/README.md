@@ -12,6 +12,13 @@ off the server.
 | `sirius-backup.{service,timer}` | `/etc/systemd/system/` (root:root 0644): daily at 03:30 UTC |
 | `sirius-restore-test.{service,timer}` | `/etc/systemd/system/` (root:root 0644): 1st of each month at 04:30 UTC |
 
+The restore test treats the dump as **untrusted**. The `sirius` role owns every object
+in it, so a compromised app could plant functions that would run as superuser if
+`postgres` replayed the dump. The test therefore restores into a throwaway PostgreSQL
+instance owned by the unprivileged system user `sirius-restore`. That instance listens
+only on a unix socket in a private temp dir and is deleted afterwards. The live DB is
+read only through `pg_catalog` statistics.
+
 Output goes to `/var/backups/sirius/` (`root:deploy`: directories 0750, files 0640):
 
 - `db/`: `pg_dump` custom-format files, checked with `pg_restore --list`
@@ -30,6 +37,9 @@ sudo install -m 0755 -o root -g root infra/backup/sirius-backup.sh /usr/local/sb
 sudo install -m 0755 -o root -g root infra/backup/sirius-restore-test.sh /usr/local/sbin/sirius-restore-test
 sudo install -m 0644 -o root -g root infra/backup/sirius-{backup,restore-test}.{service,timer} /etc/systemd/system/
 sudo install -d -m 0750 -o root -g deploy /var/backups/sirius
+# unprivileged owner of the restore test's throwaway Postgres instance (once)
+getent passwd sirius-restore >/dev/null || sudo useradd --system --user-group --no-create-home \
+  --home-dir /nonexistent --shell /usr/sbin/nologin sirius-restore
 sudo systemctl daemon-reload
 sudo systemctl start sirius-backup.service && sudo systemctl start sirius-restore-test.service
 sudo systemctl enable --now sirius-backup.timer sirius-restore-test.timer
