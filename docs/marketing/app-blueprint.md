@@ -45,7 +45,8 @@ bodies with **Streamdown**; mobile has bespoke components (e.g. `Collapsible`).
   `SOCIAL`.)_ The worker **forces the type after the model returns** so a model regression can't
   drift it: URL → `FINDING`, images → `SIGHT`, note → `BLOG`, Instagram/Twitter → social paths.
 - **`PostStatus`:** `PUBLISHED · DRAFT · ARCHIVED`.
-- **Per-post visibility:** `PRIVATE · FRIENDS · GROUP · PUBLIC` (private by default).
+- **Per-post visibility:** `PRIVATE · FRIENDS · GROUP · PUBLIC` (private by default). While
+  `PUBLIC_CATALOG_ENABLED=false`, a PUBLIC post is readable by the owner's friends only.
 - **`IngestSubmission`** is the producer/consumer queue row: state machine
   `pending → processing → completed | failed`, with a dedup `contentHash`, optional
   `submittedById`, `batchId` for image batches, and `retainedFilePath` for the kept original.
@@ -132,7 +133,9 @@ block is **display-only** — it does **not** feed an entity graph or the relate
 - **Friends hub + shared feed** — merged feed of your shared posts + friends', with
   `People →` / `Groups →`; per-post `PRIVATE/FRIENDS/GROUP/PUBLIC`; own rows carry an owner-only
   audience badge. Web `/friends`; mobile **Friends** tab (route `feed`).
-- **Queue** — the live ingest state machine (`pending → processing → done/failed`).
+- **In flight** (no Queue tab) — the live ingest state machine (`pending → processing → done/failed`),
+  shown as a board in the Catalog (mobile Catalog tab; signed-in web `/catalog`). `siriusapp://queue`
+  and web `/queue` redirect to the Catalog.
 - **Explore / Connections** — related-topics + related-posts surfacing.
 
 _(The "ROOT / analysis" text map glimpsed at 0:16 is the taxonomy/outline view of the

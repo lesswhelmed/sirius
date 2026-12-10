@@ -95,7 +95,8 @@ story). MRR uses ~$6.30 **net** revenue per Pro user (post store cut + RC).
 | Target CAC (LTV:CAC ≥ 3:1) | **≤ ~$33** |
 
 **CAC posture:** early growth should lean on **near-zero-CAC channels** — iOS
-Share Sheet, public catalogs (SEO), and the invite/Friends graph — keeping
+Share Sheet and the invite/Friends graph (public catalogs as an SEO channel are
+blocked until the public catalog ships — currently off (`PUBLIC_CATALOG_ENABLED=false`)) — keeping
 blended CAC well under the ~$33 ceiling. Paid acquisition only makes sense once
 activation + D30 retention are validated; otherwise we'd buy users who churn
 before the corpus (and its compounding context) locks them in.

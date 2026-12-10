@@ -71,7 +71,7 @@ becomes private context about your life instead of a backlog.
 
 **Eyebrow (folio):** IV — Why Sirius
 
-- **Private by default.** Your catalog is yours. Per-post control: keep it private, share with friends or a group, or go public.
+- **Private by default.** Your catalog is yours. Per-post control: keep it private, or share it with friends or a named group.
 - **Your data, your terms.** Every original is retained privately. One tap exports everything — emailed to you.
 - **Mapped by meaning.** The Tree shows your whole corpus as a living taxonomy and a 3D space.
 - **Search that gets it.** Full-text and embedding similarity, fused — find the thing even when you forget the words.
@@ -126,7 +126,7 @@ saved privately, visible only to you, until you choose to share it.
 
 **Organized automatically**
 Captures are auto-classified and filed into your catalog, private by default. A live
-queue means nothing gets lost.
+"In flight" board shows what's still processing, so nothing gets lost.
 
 **Mapped by meaning**
 The Tree shows your whole corpus as a taxonomy outline and a 3D space, grouping what
@@ -137,7 +137,7 @@ Find anything with combined full-text and similarity search — even when you ca
 remember the exact words.
 
 **Share on your terms**
-Keep posts private, share with friends, share to a named group, or make them public.
+Keep posts private, share with friends, or share to a named group.
 A shared feed, separate from your private catalog.
 
 **Your data, your terms**

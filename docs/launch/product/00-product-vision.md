@@ -88,10 +88,11 @@ to act. Phases 1–2 feed the graph; phases 3–4 spend it.
 | AI drafting into structured posts (title, summary, tags, body) | **Ships today** | Schema-validated Gemini pipeline |
 | On-device drafting on iPhone | **Parked** | llama.rn bridge built but not user-facing; all drafting runs on the server today |
 | Auto post types: FINDING / SIGHT / BLOG (+ Instagram, YouTube) | **Ships today** | Type forced by the worker |
-| Catalog (draft → published, private by default) | **Ships today** | Optional public `/catalog/[handle]` |
-| Queue state machine (pending → processing → done/failed) | **Ships today** | Nothing is lost |
+| Catalog (draft → published, private by default) | **Ships today** | Private library; share with friends or a named group |
+| Public catalog `/catalog/[handle]` | **Planned** | currently off (`PUBLIC_CATALOG_ENABLED=false`); the "Public" audience reaches friends only today |
+| Processing state machine (pending → processing → done/failed) | **Ships today** | Shown in the Catalog's "In flight" board; nothing is lost |
 | The Tree / Observatory (taxonomy + 3D embedding space) | **Ships today** | Web `/space`, mobile Tree tab |
-| Friends hub + shared feed (PRIVATE/FRIENDS/GROUP/PUBLIC) | **Ships today** | Named friend-groups; merged feed |
+| Friends hub + shared feed (PRIVATE/FRIENDS/GROUP/PUBLIC) | **Ships today** | Named friend-groups; merged feed; PUBLIC reaches friends only today |
 | Curated search (full-text + embedding, RRF-fused) | **Ships today** | Visibility-gated |
 | Retained originals + one-tap full export/archive | **Ships today** | Emailed download link |
 | MCP corpus server (per-user API key) | **Ships today** | `mcp.lesswhelmed.com` |

@@ -9,7 +9,7 @@ _Total ≈ 5 min. A 30-sec version is at the bottom._
 - [ ] Phone on **Do Not Disturb**, brightness up, screen-record ready if capturing.
 - [ ] Logged in to the **demo account** (seeded — Catalog/Tree/search look full).
 - [ ] Pre-pick **one article** (in Safari) + **one photo** (in Photos) to share.
-- [ ] Have **one capture already "done"** in the Queue (in case live drafting is slow).
+- [ ] Have **one capture already drafted** into a finished post in the Catalog (in case live drafting is slow).
 - [ ] Web open in a tab at **lesswhelmed.com** → the **Observatory** (`/space`), for the big-screen moment.
 - [ ] Wi-Fi check — AI drafting runs on the server, so live drafting needs a connection.
 
@@ -35,8 +35,8 @@ _Total ≈ 5 min. A 30-sec version is at the bottom._
 ---
 
 ## 2️⃣ The magic moment — AI drafts it — 45 sec
-**Open the Queue tab.** Show the row(s) moving **pending → processing → done**.
-> "Everything I capture lands here so nothing's lost. Sirius is drafting each one right now."
+**Open the Catalog tab.** Show the capture(s) in the **In flight** board at the top while they process; when drafting finishes, the row leaves the board and the post appears in the Catalog.
+> "Everything I capture shows up here while it's processing, so nothing's lost. Sirius is drafting each one right now."
 
 **Tap the finished post.** Show the **title, summary, tags, body**.
 > "That messy link came back as a clean post — title, summary, tags — written for me."

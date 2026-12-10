@@ -74,7 +74,7 @@ Three pillars. Every proof point below **ships today.**
 - In-app **Capture** tab **and** the iOS system Share Sheet — share anything into Sirius with no app-switching.
 - AI drafts every capture into a structured post (title, summary, tags, categories, body) with schema-validated output.
 - Auto-classified post types: **Finding** (URLs), **Sight** (image batches), **Blog** (notes), plus Instagram and YouTube paths.
-- A live **Queue** state machine (pending → processing → completed/failed) so nothing is silently lost.
+- A live processing state machine (pending → processing → completed/failed), shown in the Catalog's **In flight** board, so nothing is silently lost.
 
 ### Pillar 2 — Context that compounds
 > Captures aren't clutter; they're context. The more you add, the more Sirius understands.
@@ -83,7 +83,7 @@ Three pillars. Every proof point below **ships today.**
 - **The Tree / Observatory** maps your whole corpus by meaning — a taxonomy outline plus a 3D embedding "space," with related posts grouped (web `/space`, mobile Tree tab).
 - **Curated search** fuses Postgres full-text and embedding similarity (Reciprocal Rank Fusion), visibility-gated, with exact/similar match badges.
 - **Catalog** holds your whole library, draft → published, private by default.
-- **Friends hub + shared feed** with per-post visibility (Private / Friends / Group / Public) and named friend-groups — a merged feed separate from your private catalog.
+- **Friends hub + shared feed** with per-post visibility (Private / Friends / Group / Public — Public reaches friends only while the public catalog is off) and named friend-groups — a merged feed separate from your private catalog.
 
 ### Pillar 3 — Your data, your terms
 > Private by default. Yours to keep, export, or expose only when you choose.
@@ -143,7 +143,7 @@ Use these terms exactly. Capitalize feature surfaces as proper nouns.
 | **Catalog** | Your whole private library of posts, draft → published. | "It's in your Catalog." Private by default. |
 | **the Tree / the Observatory** | Your corpus mapped by meaning. **Observatory** = web `/space`; **Tree** = mobile tab. Same idea, two surfaces. | "Open the Observatory." / "the Tree tab." |
 | **Friends** | The hub + shared feed with per-post visibility and named groups. | "Share it to a Friends group." |
-| **Queue** | The live processing state machine. | "It's in the Queue, processing." |
+| **In flight** | The Catalog's board of captures still processing (the live state machine). Not a separate tab. | "It's in flight — Sirius is drafting it." |
 | **Finding / Sight / Blog** | Auto-classified post types (from URLs / image batches / notes). | Capitalized as type names. |
 | **Pro** | The paid subscription tier. | "Upgrade to Pro." |
 

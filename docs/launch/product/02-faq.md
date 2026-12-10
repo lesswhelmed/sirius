@@ -65,7 +65,8 @@ something worth keeping, and connects it to the rest of your context.
 
 ### Is my data private?
 Yes. Your catalog is **private by default**. You choose per post whether something
-stays PRIVATE, goes to FRIENDS, a named GROUP, or PUBLIC.
+stays PRIVATE, goes to FRIENDS, a named GROUP, or PUBLIC. (While the public catalog
+is off, PUBLIC posts are visible to your friends only — see below.)
 
 ### Do you sell my data or run ads?
 **No third-party ads, no cross-app tracking, no selling your data.** Period.
@@ -95,9 +96,13 @@ set per-post visibility (PRIVATE / FRIENDS / GROUP / PUBLIC), and friends' share
 posts merge into one feed alongside your own shared posts. Your **PRIVATE** posts
 never appear there.
 
-### What's the public catalog?
-An optional public profile at **/catalog/[handle]** for posts you choose to make
-PUBLIC. It's off unless you opt in.
+### Is there a public catalog?
+Not yet. A public profile at **/catalog/[handle]** is planned, but it's switched off
+today. Until it ships, a post set to **Public** is visible to your friends only —
+nobody outside your friends can browse it, and no post pages are open to search
+engines. Your shareable link today is **/u/<handle>**: an invite card for visitors,
+and your published Friends and Public posts for accepted friends
+(group-only posts stay in their groups).
 
 ---
 

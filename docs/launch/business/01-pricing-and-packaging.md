@@ -50,11 +50,11 @@ store-cut drag). Pricing is an **ASSUMPTION to validate** — anchored below.
 | AI drafting — on-device (iPhone) _(parked — not shipped)_ | — | — | — |
 | Private by default (edit/delete anything; share only by choice) | ✅ | ✅ | ✅ |
 | Catalog (private library, draft → published) | ✅ | ✅ | ✅ |
-| Public catalog `/catalog/[handle]` | ✅ | ✅ | ✅ |
-| Queue (live state machine) | ✅ | ✅ | ✅ |
+| Public catalog `/catalog/[handle]` _(planned — currently off (`PUBLIC_CATALOG_ENABLED=false`))_ | — | — | — |
+| "In flight" processing status in the Catalog (live state machine) | ✅ | ✅ | ✅ |
 | **Curated search** (FTS + embeddings, RRF) | Basic² | Full | Full |
 | **The Tree / Observatory** (meaning map, 3D space) | Preview³ | Full | Full |
-| **Friends + per-post visibility** (PRIVATE/FRIENDS/PUBLIC) | ✅ | ✅ | ✅ |
+| **Friends + per-post visibility** (PRIVATE/FRIENDS/PUBLIC; PUBLIC currently reaches friends only) | ✅ | ✅ | ✅ |
 | **Named friend-Groups (GROUP audience)** | View/join | ✅ Create | ✅ + team groups |
 | **Retain originals (private)** | ✅ | ✅ | ✅ |
 | **Full export / archive (emailed)** | ✅ | ✅ | ✅ |

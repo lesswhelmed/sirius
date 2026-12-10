@@ -28,14 +28,17 @@ Ratings are an editorial read of each product's *current shipped* capability as 
 | **Rewind / Limitless** | ●●● | ●● | ●●● | ● | ● | ●● | ●● | ● |
 | **Readwise Reader** | ●● | ●● | ●● | ● | ● | ● | ●● | ● |
 | **Native ChatGPT / Apple / Google memory** | ●● | ●● | ●● | ●● | ● | ●● | ● | — |
-| **Sirius** | ●●● | ●●● | ●●● | ●● → ●●● (roadmap) | ● → ●●● (roadmap) | ●● | ●●● | ●●● |
+| **Sirius** | ●●● | ●●● | ●●● | ●● → ●●● (roadmap) | ● → ●●● (roadmap) | ●● | ●●● | ● → ●●● (roadmap) |
 
-**How to read the two arrows on Sirius.** Life-context and close-the-loop show
+**How to read the arrows on Sirius.** Life-context, close-the-loop, and public catalog show
 both *today* and *roadmap* because honesty is the rule. Today Sirius captures the
 seed of life-context (your posts, organized by meaning in the Tree) and does not
 yet take autonomous action. The arrows are the north star — clearly *not shipped*.
 Sirius's Privacy score is ●● (private by default, opt-in sharing) rather than ●●●
 because AI drafting runs on the server today; on-device drafting is parked.
+Sirius's Public catalog score is ● today: the public catalog (`/catalog/[handle]`) is
+built but currently off (`PUBLIC_CATALOG_ENABLED=false`), so there are no public or search-indexable pages yet and a
+"Public" post reaches the owner's friends only. ●●● is the roadmap once it ships.
 
 ---
 
@@ -103,8 +106,8 @@ brain and an ambient agent. Concretely, what ships today and stacks into that:
 - **Usable by the AI you choose.** A per-user **MCP corpus server** exposes your
   context to external AI agents via your own API key — your context, your tools.
 - **Sharing without surveillance.** Per-post visibility (PRIVATE / FRIENDS / GROUP
-  / PUBLIC), named friend-groups, a merged shared feed, and an optional public
-  catalog at `/catalog/[handle]`.
+  / PUBLIC), named friend-groups, and a merged shared feed. ("Public" reaches friends only today; a
+  public catalog at `/catalog/[handle]` is planned — currently off (`PUBLIC_CATALOG_ENABLED=false`).)
 
 No competitor combines **broad capture + AI structuring + ownership + private-by-default
 sharing + an MCP-exposable context layer.** That combination is the differentiation.

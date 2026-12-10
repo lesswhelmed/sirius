@@ -34,8 +34,8 @@ The single sentence: **"Capture anything. Get something worth keeping. On your t
 - **iOS Share Sheet** — share anything from any app straight into Sirius, no app-switching.
   Reading an article, see a photo, watch a clip → share → done. (The "no-app" superpower.)
 - **Voice capture** — talk instead of type; Sirius drafts from the voice memo.
-- **Nothing gets lost** — every capture lands in a live **Queue** that shows its status
-  (waiting → drafting → done), so you can always see what's in flight.
+- **Nothing gets lost** — every capture shows up in the Catalog's live **In flight** board
+  with its status until it's drafted, so you can always see what's still processing.
 
 ### B. AI drafts it into something worth keeping
 - **Automatic drafting** — every capture comes back as a clean, structured post: a title, a
@@ -90,10 +90,12 @@ The single sentence: **"Capture anything. Get something worth keeping. On your t
 - **Friends hub + shared feed** — a feed separate from your private library, for the things
   you choose to share.
 - **Per-post visibility** — each post is **Private / Friends / Group / Public**. Private by
-  default; you open the door only when you want to.
+  default; you open the door only when you want to. (Today "Public" reaches your friends
+  only — the public catalog is currently off (`PUBLIC_CATALOG_ENABLED=false`).)
 - **Named friend-groups** — share to "Work," "Family," or any group you define.
-- **Public page** — optionally publish a public catalog at `lesswhelmed.com/catalog/<your
-  handle>` — a personal page with no website to build.
+- **Public catalog (planned — not live)** — a public page at `lesswhelmed.com/catalog/<your
+  handle>` is built but currently off (`PUBLIC_CATALOG_ENABLED=false`). Today the "Public" audience reaches your
+  friends only. Don't market it as live.
 - **Invite-share** — a polished invite card + QR + public landing page for bringing people in.
 
 ### E. Your data, your terms
@@ -129,8 +131,8 @@ The single sentence: **"Capture anything. Get something worth keeping. On your t
 
 ### The Creator ("capture → publish")
 - Share-sheet inspiration the second you see it; turn raw input into a publishable draft.
-- A clean private → public path: keep most of it, publish some to your public catalog.
-- A public page with no site to stand up.
+- A clean private → shared path: keep most of it, share some with friends or a named group.
+- (A public page with no site to stand up is planned — the public catalog is currently off (`PUBLIC_CATALOG_ENABLED=false`).)
 - **Lands with:** _"Everything you capture, drafted into something worth keeping."_
 
 ### Everyday cross-cutting moments
@@ -176,7 +178,7 @@ a feature tour. Lead with the universal hook; let segments self-select.
 |---|---|---|---|
 | **1. The problem** | 0–8s | Fast montage: a chaotic Photos grid, 30 open tabs, a notes app full of fragments | "We capture more than ever — and understand less of it." |
 | **2. The capture (the hook)** | 8–20s | iPhone: an article in Safari → **Share Sheet → Sirius**. Then a photo shared. Then a quick voice memo. | "Capture anything — a link, a photo, a thought — right where you are." |
-| **3. The magic moment** | 20–38s | The Queue ticks pending → done; a capture **blooms into a clean post** (title, summary, tags appear). | "Sirius drafts it into something worth keeping." |
+| **3. The magic moment** | 20–38s | The Catalog's **In flight** row shows the capture processing; it **blooms into a clean post** (title, summary, tags appear). | "Sirius drafts it into something worth keeping." |
 | **4. Private, then shared by choice** | 38–46s | The new post sits in the private Catalog (visible only to you); open the audience picker and choose Friends or a named group. | "Private by default. AI drafts it. You decide who sees it." |
 | **5. It compounds** | 46–60s | The Catalog fills; cut to **the Tree / Observatory** rotating, related posts grouped; a search types a vague phrase and surfaces the right post by meaning. | "Everything, mapped by meaning — so you can actually find it later." |
 | **6. Your terms + close** | 60–72s | One-tap export screen flashes; "No ads. No tracking." Then the wordmark + cat. | "Private by default. Yours to keep. **Your life, in context. Feel lesswhelmed.**" |
@@ -205,7 +207,8 @@ context that compounds → your terms.*
 - **6s bumper (pre-roll):** one capture → one clean post → wordmark. "Capture anything."
 - **30s App Store preview:** beats 2–6 above, voiceover on, ends on download CTA.
 - **Segment cuts (optional):** swap beat 5 emphasis — power-user cut ends on MCP + export;
-  creator cut ends on the public `/catalog/<handle>` page.
+  creator cut ends on sharing a post to a named friend-group (not a public page — the
+  public catalog is currently off (`PUBLIC_CATALOG_ENABLED=false`)).
 
 ### 5.5 Do / Don't (from the voice guide)
 - **Do** show real transformation, concrete verbs (capture, draft, keep, map, find), and the
@@ -216,7 +219,7 @@ context that compounds → your terms.*
 ### 5.6 Suggested production checklist
 1. Pick length(s) + platform(s); lock the script from the table above.
 2. Seed a demo account so every surface looks lived-in.
-3. Capture clean stills of each beat (Share Sheet, Queue, post bloom, audience picker, Tree, search,
+3. Capture clean stills of each beat (Share Sheet, In flight board, post bloom, audience picker, Tree, search,
    export) on iOS sim + web.
 4. Render brand-font caption PNGs (headless browser, transparent bg).
 5. Assemble with ffmpeg (`zoompan`/`xfade`, `-loop 1 -t` on overlays); add voiceover for the

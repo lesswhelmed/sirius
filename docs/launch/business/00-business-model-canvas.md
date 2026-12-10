@@ -21,9 +21,9 @@ lives in [`01-pricing-and-packaging.md`](./01-pricing-and-packaging.md).
 | For whom | The job | What Sirius does **today** | The north-star payoff |
 | --- | --- | --- | --- |
 | Everyone (universal hook) | "I capture things and lose them." | Capture anything — link, photo, screenshot, note, repo, YouTube, document, voice memo — and get back a clean, structured post in your private Catalog. | "Capture now. Sorted later." becomes "Capture now. Sirius acts later." |
-| The overwhelmed professional | Too many inputs, no time to organize. | AI drafting + auto-classification + a live queue, so nothing is lost and nothing demands manual filing. | An Opportunity Dashboard that tells you what to act on. |
+| The overwhelmed professional | Too many inputs, no time to organize. | AI drafting + auto-classification + a live "In flight" status board in the Catalog, so nothing is lost and nothing demands manual filing. | An Opportunity Dashboard that tells you what to act on. |
 | The second-brain power user | Wants a corpus that is theirs and queryable. | The Tree/Observatory (meaning map), curated search (full-text + embeddings), MCP corpus server, full export. | Connect-the-dots surfacing across the entire private corpus. |
-| The creator | Drafts and publishes from scattered sources. | Public catalog at `/catalog/[handle]`, Friends hub + shared feed, per-post visibility. | Automations that turn a finding into a published artifact. |
+| The creator | Drafts and publishes from scattered sources. | Friends hub + shared feed, per-post visibility, named friend-groups. (Public catalog at `/catalog/[handle]` is planned — currently off (`PUBLIC_CATALOG_ENABLED=false`).) | Automations that turn a finding into a published artifact. |
 
 **The single sentence:** _Everything you capture, drafted into something worth
 keeping — and, over time, a system that understands your goals and helps close
@@ -58,7 +58,7 @@ Broad **prosumer**. Lead with the universal hook and let segments self-select.
 - **Adjacent / developer wedge:** people who live in AI tools and want their own
   corpus available over MCP.
 - **Free, non-converting (still valuable):** casual capturers — they seed
-  word-of-mouth, public catalogs, and the Friends graph (network effects).
+  word-of-mouth and the Friends graph (network effects). Public catalogs would add an SEO surface once they ship (planned — currently off (`PUBLIC_CATALOG_ENABLED=false`)).
 
 Not targeting (today): regulated-enterprise/team admin buyers. That is a
 post-Team-tier motion.
@@ -72,7 +72,7 @@ post-Team-tier motion.
 | Apple App Store (iOS) | Live | Store name **Sirius**. Primary acquisition + billing rails. |
 | Web app (`lesswhelmed.com`) | Live | Full product; web checkout avoids the store cut where allowed. |
 | iOS Share Sheet | Live | "Share anything into Sirius, no app-switching" — a product-led growth surface, not just a feature. |
-| Public catalogs (`/catalog/[handle]`) | Live | Each published catalog is an SEO + referral surface. |
+| Public catalogs (`/catalog/[handle]`) | Planned — currently off (`PUBLIC_CATALOG_ENABLED=false`) | Would make each published catalog an SEO + referral surface. Not a channel today. |
 | Friends hub + invite cards | Live | Per-user invite (OG card + QR + public `/u/<handle>`) drives viral, in-graph growth. |
 | Google Play (Android) | Build exists in EAS | Channel opens when Android ships. |
 | MCP ecosystem (`mcp.lesswhelmed.com`) | Live | Developer/AI-tool distribution; per-user API keys. |

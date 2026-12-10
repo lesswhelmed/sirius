@@ -23,8 +23,10 @@ objectives are ordered; if we have to trade, protect the one above.
 3. **Plant the category flag.** Be the clearest articulation of "life-context engine /
    close the loop" while the personal-context category is still forming (it's being
    called the defining AI capability of 2026).
-4. **Generate durable distribution.** Light the built-in growth loops (public catalog,
-   invite/QR share, Friends, MCP) so acquisition compounds past launch week.
+4. **Generate durable distribution.** Light the built-in growth loops that exist today
+   (Share Sheet, invite/QR share, Friends groups, MCP) so acquisition compounds past
+   launch week. The public-catalog loop is blocked until the public catalog ships
+   (planned — currently off (`PUBLIC_CATALOG_ENABLED=false`)).
 
 ### What we are NOT optimizing for
 - Not a one-day Product Hunt rank for its own sake.
@@ -65,8 +67,8 @@ yet. Lock real baselines after week 1 and re-cut these.
   this is a proxy for draft quality, and an ASSUMPTION to validate (it needs delete +
   heavy-edit instrumentation). If acquisition rises while this falls, the AI quality is
   degrading under load — pause spend, fix the pipeline.
-- **Queue failure rate** (`failed` ÷ submissions). The Queue state machine is the
-  promise that "nothing is lost." Watch it like an SRE metric.
+- **Queue failure rate** (`failed` ÷ submissions). The ingest state machine (surfaced as the
+  Catalog's "In flight" board) is the promise that "nothing is lost." Watch it like an SRE metric.
 
 ---
 
@@ -75,15 +77,16 @@ yet. Lock real baselines after week 1 and re-cut these.
 ```
 Awareness        →  Product Hunt · Show HN · X/LinkedIn · press · niche communities
    ↓
-Consideration    →  lesswhelmed.com landing · /product page · public /catalog posts · demo video
+Consideration    →  lesswhelmed.com landing · /product page · demo video (public /catalog posts: blocked — public catalog currently off (`PUBLIC_CATALOG_ENABLED=false`))
    ↓
 Acquisition      →  App Store install · web sign-up
    ↓
 Activation       →  first capture → first KEPT draft (the aha)
    ↓
-Retention        →  Share Sheet habit · Queue trust · Tree/Observatory payoff · Friends feed
+Retention        →  Share Sheet habit · "In flight" trust · Tree/Observatory payoff · Friends feed
    ↓
-Referral / Loops →  public catalog · invite + QR card · Friends groups · MCP API key
+Referral / Loops →  invite + QR card · Friends groups · MCP API key
+                    (public catalog: blocked — not shipped)
 ```
 
 The job of every channel is to deposit the right person at Consideration with the
@@ -130,8 +133,9 @@ the creator.
 - **Cornerstone posts:** _What is a life-context engine?_ · _Private by default:
   how sharing works in Sirius_ · _Second brains store; Sirius understands_ · _Own your data: export,
   retention, MCP_.
-- **Programmatic surface:** public `/catalog/[handle]` pages are indexable, real-content
-  SEO that grows with the user base — every public post is a landing page.
+- **Programmatic surface — BLOCKED, not in the current plan:** public `/catalog/[handle]`
+  pages would be indexable, real-content SEO, but the public catalog is currently off (`PUBLIC_CATALOG_ENABLED=false`)
+  and no post pages are indexable today. Revisit only after it ships.
 - **Comparison pages:** honest "Sirius vs Notion AI / Mem / NotebookLM / Readwise"
   pages that win on the context-layer + ownership + private-by-default angle.
 
@@ -151,12 +155,14 @@ the creator.
 ### G. Built-in growth loops (the durable engine)
 | Loop | Mechanism | How we light it |
 |---|---|---|
-| **Public catalog** | `/catalog/[handle]` shares are public, indexable pages | Prompt users to publish; every share is an ad + SEO page |
 | **Invite + QR** | rich OG invite card + QR + public `/u/<handle>` landing | One-tap share from web modal + mobile sheet |
 | **Friends + groups** | per-post FRIENDS/GROUP feed pulls invitees in | Onboarding nudge to add ≥1 friend; shared feed needs peers |
 | **MCP / API** | per-user MCP server (mcp.lesswhelmed.com) | Power users wire Sirius into their own AI tools → lock-in |
 
-Referral isn't a bolt-on coupon; it's these four product surfaces. Instrument each with
+_Blocked, not counted:_ a **public catalog** loop (public, indexable `/catalog/[handle]`
+pages) is planned but currently off (`PUBLIC_CATALOG_ENABLED=false`); it is not part of this plan until it ships.
+
+Referral isn't a bolt-on coupon; it's these three product surfaces. Instrument each with
 its own attribution so we know which loop actually compounds.
 
 ---
@@ -168,7 +174,7 @@ its own attribution so we know which loop actually compounds.
 |---|---|
 | −6 | Lock positioning + this GTM plan. Finalize App Store metadata + screenshots. Stand up lesswhelmed.com landing + `/product` page. |
 | −5 | Record the 45–60s demo video (Share Sheet → draft → private Catalog + audience → Tree). Draft all [announcement copy](./04-launch-announcement.md). |
-| −4 | Open a waitlist. Seed 25–50 real users (dogfood). Confirm Queue + server drafting are solid under load. |
+| −4 | Open a waitlist. Seed 25–50 real users (dogfood). Confirm the ingest queue + server drafting are solid under load. |
 | −3 | Line up PH hunter. Soft-publish 2 cornerstone SEO posts. Brief any friendly press/newsletters under embargo. |
 | −2 | TestFlight → App Store submission (use the `ios-app-store-deploy` runbook). Build the invite/QR assets. Rehearse launch-day ops. |
 | −1 | Warm the list. Pre-write X thread + Show HN. Final QA: sign-up, capture, draft, keep, export, MCP key mint. Freeze the build. |
@@ -188,8 +194,8 @@ its own attribution so we know which loop actually compounds.
 - **30 days:** Lock real funnel baselines; re-cut targets. Ship the top 3 activation
   fixes surfaced at launch. Publish 2 more cornerstone SEO posts. First comparison page.
 - **60 days:** Optimize Free→Pro (paywall placement, the AI-draft cap experience). A/B
-  the first-run/onboarding path to the aha. Stand up the public-catalog SEO flywheel
-  (sitemaps, structured data). Begin creator/PKM partner outreach.
+  the first-run/onboarding path to the aha. Public-catalog SEO flywheel
+  (sitemaps, structured data) stays blocked until the public catalog ships — not in this plan. Begin creator/PKM partner outreach.
 - **90 days:** Evaluate paid acquisition _only if_ the organic funnel + retention are
   healthy. Ship the first **north-star** teaser (Aspiration Core / Insight Engine) to
   the build-in-public audience as the "what's next" narrative. Review the moat: is

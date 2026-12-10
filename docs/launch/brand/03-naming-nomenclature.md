@@ -45,10 +45,11 @@ The mobile app's **UI labels do not always match internal route names.** For bra
 | **Catalog** | `library` | Your whole private library, draft → published. |
 | **Friends** | `feed` | The shared-posts hub + merged feed. (`friends` route = the off-tab People manager.) |
 | **Explore** | `tree` | The taxonomy outline + 3D map (native counterpart of web's Observatory). |
-| **Queue** | `queue` | The live processing state machine. |
 | **Account** | `settings` | Account and settings. |
 
-**Capitalization:** all six are **proper nouns** — capitalize them (Capture, Catalog, Friends, Explore, Queue, Account).
+**Capitalization:** all five are **proper nouns** — capitalize them (Capture, Catalog, Friends, Explore, Account).
+
+**No Queue tab.** There is no standalone Queue surface on either host. Captures still being processed show in the Catalog's **In flight** board (mobile Catalog tab; signed-in web `/catalog`). The legacy `siriusapp://queue` deep link and the web `/queue` URL both redirect to the Catalog.
 
 **Web parallel:** the web "Observatory" lives at `/space`. **Explore** (mobile Tree tab) and **Observatory** (web) are the same idea on two surfaces — see naming for "the Tree / the Observatory" below.
 
@@ -65,7 +66,7 @@ The mobile app's **UI labels do not always match internal route names.** For bra
 | **the Observatory** | Capitalized | The web corpus-map surface (`/space`). |
 | **the Tree** | Capitalized | The mobile Explore tab — native counterpart of the Observatory. |
 | **the Catalog** | Capitalized | Your private library. |
-| **the Queue** | Capitalized | The processing state machine. |
+| **In flight** | As written in the UI | The Catalog's board of captures still being processed (the ingest state machine: pending → processing → completed/failed). Not a separate tab. |
 | **Friends hub / shared feed** | Capitalize "Friends" | The merged shared-posts surface, separate from the Catalog. |
 | **MCP corpus server** | lowercase "corpus server", uppercase "MCP" | Per-user API-key access to expose your corpus to external AI agents. |
 
@@ -91,13 +92,13 @@ Per-post visibility is one of four named audiences. Capitalize them as set value
 | **Private** | Only you. (Default.) |
 | **Friends** | Your mutual friends. |
 | **Group** | A named friend-group you created. |
-| **Public** | Anyone (optional public catalog at `/catalog/[handle]`). |
+| **Public** | Today: your friends only. A cross-user public catalog (`/catalog/[handle]`) is planned — currently off (`PUBLIC_CATALOG_ENABLED=false`), so there are no public catalog pages yet. |
 
 ---
 
 ## VI. User identity conventions
 
-- **Handle:** written with a leading `@` in UI and copy — e.g. **@mina.** A user's public catalog lives at **lesswhelmed.com/catalog/[handle]**, and their public landing at **/u/<handle>**.
+- **Handle:** written with a leading `@` in UI and copy — e.g. **@mina.** A user's shareable profile/invite link is **lesswhelmed.com/u/<handle>** — visitors see an invite card; accepted friends see your published Friends and Public posts (group-only posts stay in their groups). A public catalog at `/catalog/[handle]` is planned — currently off (`PUBLIC_CATALOG_ENABLED=false`).
 - **Email:** team and correspondence addresses are **name@lesswhelmed.com.**
 - **Proposed social handles** (ASSUMPTION — confirm availability before claiming): prefer **@sirius** where available, else **@trysirius** or **@siriusapp**. Keep it consistent across platforms. Do **not** use a "lesswhelmed" social handle — it would read as a co-brand.
 
@@ -118,11 +119,11 @@ Per-post visibility is one of four named audiences. Capitalize them as set value
 - **Feel lesswhelmed.** — the emotional payoff.
 - **Life Context** — accumulated private context; the moat.
 - **the Loop** — inputs → drafts → organization → action; "closing the Loop" is the roadmap north star.
-- **Capture / Catalog / Friends / Explore / Queue / Account** — the six app surfaces (UI labels, capitalized).
+- **Capture / Catalog / Friends / Explore / Account** — the five app tabs (UI labels, capitalized). Processing status = the Catalog's **In flight** board.
 - **the Observatory** (web) / **the Tree** (mobile) — the corpus map.
 - **Finding / Sight / Blog** — auto-classified post types.
 - **Free / Pro** — the tiers.
-- **Private / Friends / Group / Public** — the four post audiences.
+- **Private / Friends / Group / Public** — the four post audiences (Public currently reaches friends only).
 - **MCP corpus server** — per-user, key-gated corpus access for external AI agents.
 
 See siblings: [Brand Strategy](./00-brand-strategy.md) · [Messaging Framework](./01-messaging-framework.md) · [Visual Identity](./02-visual-identity.md).

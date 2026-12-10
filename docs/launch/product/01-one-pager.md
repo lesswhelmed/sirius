@@ -48,7 +48,7 @@ privacy as defaults, not upsells.
 | **Auto-classified posts** | FINDING (URLs, GitHub, YouTube, documents), SIGHT (images, video), BLOG (notes, audio), SOCIAL (Instagram, X) |
 | **Catalog** | Private-by-default library, with an "In flight" board for captures still processing |
 | **The Tree / Observatory** | Your corpus mapped by meaning: taxonomy + 3D embedding space |
-| **Friends + shared feed** | Per-post PRIVATE / FRIENDS / GROUP / PUBLIC; named groups |
+| **Friends + shared feed** | Per-post PRIVATE / FRIENDS / GROUP / PUBLIC (PUBLIC reaches friends only today); named groups |
 | **Curated search** | Full-text + embedding similarity, RRF-fused, visibility-gated |
 | **Your data, your terms** | Originals retained privately; one-tap full export |
 | **MCP corpus server** | Expose your corpus to the AI agents you choose, via per-user key |

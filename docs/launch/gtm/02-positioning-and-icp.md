@@ -85,9 +85,9 @@ get something worth keeping* — and the funnel lets each segment recognize itse
 | --- | --- |
 | **Context** | Writes, posts, ships. Collects references, screenshots, links, clips as raw material; needs to turn input into output without a heavy workflow. |
 | **Jobs-to-be-done** | "Capture inspiration the second I see it." "Turn raw input into a draft worth publishing." "Share some of it; keep the rest private." |
-| **Pains** | The gap between collecting and publishing; reformatting by hand; no clean private→public path; tools that are either notes *or* a CMS, never both. |
-| **Trigger moments** | Share-sheeting a link/image mid-scroll; a backlog of "content ideas"; wanting a public page without standing up a site. |
-| **Message that lands** | _"Everything you capture, drafted into something worth keeping."_ Lead with the iOS Share Sheet, AI drafting you can edit, and the public catalog at `/catalog/[handle]`. |
+| **Pains** | The gap between collecting and publishing; reformatting by hand; no clean private→shared path; tools that are either notes *or* a CMS, never both. |
+| **Trigger moments** | Share-sheeting a link/image mid-scroll; a backlog of "content ideas"; wanting to share a set of posts with specific people without standing up a site. |
+| **Message that lands** | _"Everything you capture, drafted into something worth keeping."_ Lead with the iOS Share Sheet, AI drafting you can edit, and sharing with friends or a named group. (Don't promise a public page — the public catalog is planned, currently off (`PUBLIC_CATALOG_ENABLED=false`).) |
 | **Where to reach them** | Creator Twitter/X; TikTok/Reels on workflow; the Share Sheet as a viral demo ("share anything into Sirius"); creator newsletters. |
 
 ---
