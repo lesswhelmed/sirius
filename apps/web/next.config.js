@@ -1,11 +1,25 @@
 /* global process */
+import { readFileSync, realpathSync } from "node:fs";
+import { join, relative } from "node:path";
 import { DEV_HOSTS } from "@repo/auth/dev-hosts";
+
+const buildDir = process.env.BUILD_DIR || ".next";
+const startingDeployedBuild = buildDir === ".next-builds/current";
+// Resolve the pointer at startup so a process never reads chunks through a symlink
+// that can change while it is still handling requests. Keep the artifact's real ID
+// on rollback, including legacy artifacts built without a deployment ID.
+const distDir = startingDeployedBuild
+	? relative(realpathSync(process.cwd()), realpathSync(buildDir))
+	: buildDir;
+const deploymentId = startingDeployedBuild
+	? JSON.parse(readFileSync(join(distDir, "required-server-files.json"), "utf8"))
+			.config.deploymentId
+	: undefined;
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-	// Local dev uses `.next`; production builds go into `.next-builds/<id>` with
-	// `.next-builds/current` symlinked to the active build (server deploy flow).
-	distDir: process.env.BUILD_DIR || ".next",
+	distDir,
+	deploymentId,
 	cacheComponents: true,
 	// Prefetch one reusable static App Shell per route; URL-specific data
 	// (params/searchParams) streams in after navigation. Requires cacheComponents.

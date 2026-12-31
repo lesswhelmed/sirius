@@ -10,7 +10,7 @@
 # Build/rollback model (shared-server protocol):
 #   apps/web/.next-builds/<deploy-id>/   timestamped builds
 #   apps/web/.next-builds/current ->     symlink to the active build
-#   PM2 sirius-web runs `next start` with BUILD_DIR=.next-builds/current.
+#   PM2 sirius-web resolves .next-builds/current to one build at startup.
 set -euo pipefail
 
 cd "$(dirname "$0")"
@@ -134,12 +134,9 @@ bun run db:generate
 echo "==> prisma migrate deploy"
 bun run db:migrate:deploy
 
-# Next.js encrypts Server Action closures with this key. It MUST be byte-identical
-# at build time and at runtime, and stable across deploys — otherwise browser tabs
-# loaded from a prior build hit "Failed to find Server Action" after every redeploy.
-# We pull it from .env here so the build (this shell, passed through via turbo.json
-# globalEnv) and the pm2 runtime (Bun auto-loads root .env via the apps/<app>/.env
-# symlinks) use the same value.
+# Next.js embeds this key at build time to encrypt Server Action closures. Keep
+# it stable, but it cannot make a removed action from an older manifest callable.
+# Read it from .env and pass it to the build through turbo.json globalEnv.
 # Generate once with: openssl rand -base64 32
 echo "==> resolve Server Action encryption key"
 NEXT_SERVER_ACTIONS_ENCRYPTION_KEY="$(grep -E '^NEXT_SERVER_ACTIONS_ENCRYPTION_KEY=' .env | cut -d= -f2- || true)"
@@ -156,13 +153,16 @@ mkdir -p "$WEB_BUILDS_DIR"
 # --cache=local:r: read the turbo cache but never write it. BUILD_DIR is a new
 # path every deploy (and in turbo.json globalEnv), so web can never cache-hit,
 # and writing would archive ~250 MB per deploy into .turbo with nothing pruning it.
-BUILD_DIR=".next-builds/$DEPLOY_ID" bun run build --cache=local:r
+BUILD_DIR=".next-builds/$DEPLOY_ID" NEXT_DEPLOYMENT_ID="$DEPLOY_ID" bun run build --cache=local:r
 
 echo "==> symlink current -> $DEPLOY_ID"
 ln -sfn "$DEPLOY_ID" "$WEB_BUILDS_DIR/current"
 
 echo "==> pm2 startOrReload"
 pm2 startOrReload ecosystem.config.cjs --update-env
+
+echo "==> verify sirius-web serves $DEPLOY_ID"
+bash scripts/verify-web-release.sh http://127.0.0.1:3003/ "$DEPLOY_ID"
 
 # Caddy: install our own site file into the shared /etc/caddy/sites/ (imported by
 # the main Caddyfile that copt-dev's provisioning owns). Validate the WHOLE config

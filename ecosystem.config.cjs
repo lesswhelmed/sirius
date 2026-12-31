@@ -27,8 +27,8 @@ module.exports = {
 				NODE_ENV: "production",
 				// Shared server: copt-dev owns 3000; sirius-web = 3003.
 				PORT: 3003,
-				// `next start` resolves distDir from BUILD_DIR (see apps/web/next.config.js),
-				// so it serves the build symlinked at .next-builds/current.
+				// At startup Next pins the build behind this pointer and loads its
+				// deployment ID from the artifact (see apps/web/next.config.js).
 				BUILD_DIR: ".next-builds/current",
 			},
 			instances: 1,

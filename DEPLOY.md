@@ -47,9 +47,21 @@ the new version once, so script changes apply on the same deploy) →
 creates the data dirs from `.env` (mode 700) → checks each app sees its env →
 `bun install --frozen-lockfile` → prisma generate + migrate deploy → builds into
 `apps/web/.next-builds/<id>` (`--cache=local:r`: the build reads but never writes the turbo
-cache, so ~250 MB builds don't pile up in `.turbo`) and points `current` at it → `pm2 startOrReload` →
-installs/validates/reloads the Caddy site file → scene backfills → `pm2 save` → keeps
-the last 3 builds.
+cache, so ~250 MB builds don't pile up in `.turbo`) and points `current` at it → `pm2 startOrReload` → verifies the expected deployment ID in the HTML served on port 3003 → installs/validates/reloads the Caddy site file → scene backfills → `pm2 save` → keeps the last 3 builds.
+
+### Next.js release skew
+
+Each web build uses its build directory name as its [Next.js deployment ID](https://nextjs.org/docs/app/api-reference/config/next-config-js/deploymentId). At startup, Next pins the target of `current` and reads the ID from that artifact. Changing the symlink alone does not reload an existing process. The deploy stops before saving or pruning builds if a loopback request still serves the old release.
+
+A [missing Server Action](https://nextjs.org/docs/messages/failed-to-find-server-action) can also come from a tab left open across deploys. Keep `NEXT_SERVER_ACTIONS_ENCRYPTION_KEY` stable; it does not preserve actions removed from a build. The deployment ID helps Next detect skew during navigation, but it does not route old requests to the old build or retry a stale mutation. Reload the tab and retry the intended action. If a fresh tab still fails, check the served deployment before restarting anything:
+
+```sh
+expected=$(readlink apps/web/.next-builds/current)
+bash scripts/verify-web-release.sh http://127.0.0.1:3003/ "$expected" 1
+bash scripts/verify-web-release.sh https://lesswhelmed.com/ "$expected" 1
+```
+
+Run these commands on the server from the repo root. Builds made before deployment IDs were enabled do not have the HTML marker.
 
 ## Environment
 
