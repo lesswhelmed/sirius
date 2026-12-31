@@ -16,14 +16,13 @@ throughout `apps/worker` reference what was removed.
 
 ## Commands
 
-Package manager is **bun** (`bun@1.3.14`, hoisted linker). Run from repo root unless noted.
+Package manager is **bun** (`bun@1.3.14`, hoisted linker). Run from repo root unless noted. For local setup, simulator selection, and launch troubleshooting, use the [development runbook](docs/development.md#run-locally).
 
 ```sh
 bun install                     # install (use --frozen-lockfile on deploy)
 bun run build                   # turbo build all
-bun run dev                     # one-shot full stack: boot iOS Simulator + trust CA + web + worker + mobile. Mobile dev = `prebuild-if-native-changed.mjs && bun run verify:native-ai && expo run:ios`: clean-prebuilds (+ pod install) ONLY when a native input changed (deps, app.json/plugins, llama.rn override) or ios/ is missing — else fast incremental run (no Pod reinstall). Native build (on-device-AI/llama.rn JSI bridge baked in + verified) still FINISHES before Metro. Fast JS-only escape hatch: `bun --cwd apps/mobile ios`. web at https://sirius.local. Wrapper: scripts/dev.sh
-bun run dev:stack               # raw `turbo dev` all (persistent), NO simulator/proxy prep — escape hatch
-bun run dev:proxy               # heavy proxy reset / macOS re-trust / one-time iPhone CA-trust runbook (scripts/setup-dev-proxy.sh)
+bun run dev                     # full stack, including iOS; see the development runbook
+bun run dev:stack --filter=web --filter=worker  # web + worker only
 bun run lint                    # turbo lint (eslint --max-warnings 0 per package; mobile uses `expo lint`)
 bun run check-types             # turbo tsc --noEmit (web also runs `next typegen` first)
 bun run format                  # prettier on **/*.{ts,tsx,md}
@@ -45,29 +44,7 @@ turbo dev --filter=web          # or --filter=worker, --filter=mobile
 turbo build --filter=web
 ```
 
-**Local dev URL (portless LAN mode).** The web app's `dev` script runs through
-[portless](https://www.npmjs.com/package/portless), a reverse proxy that serves it at the
-stable HTTPS name **`https://sirius.local`** (mDNS/LAN mode — reachable from this Mac, the
-iOS Simulator, AND phones on the same Wi-Fi; forwards to `next dev` on pinned port 3000).
-**LAN mode serves ONLY the `.local` name** — `sirius.localhost` 404s while it's active
-(it's the non-LAN-mode name; both stay whitelisted so switching modes is just an env
-change). Config is the `"portless"` key in `apps/web/package.json` (`name: sirius`,
-`appPort: 3000`). The everyday path is `bun run dev` (→ `scripts/dev.sh`), which boots the
-Simulator, starts the proxy in LAN mode (only if nothing already holds :443), runs `xcrun
-simctl keychain booted add-root-cert ~/.portless/ca.pem` so the **iOS Simulator** trusts
-portless's CA (the simulator does NOT inherit the macOS trust store), then execs `turbo run
-dev`. `bun run dev:proxy` (→ `scripts/setup-dev-proxy.sh`) remains the heavier path — it
-force-restarts the proxy to switch modes, re-trusts in the macOS store, and prints the
-one-time iPhone CA-trust steps. The port is pinned to 3000 so the
-worker's `WEB_REVALIDATE_URL=http://localhost:3000/...` keeps working (the worker isn't a
-portless child). Dev hostnames have ONE source of truth — **`packages/auth/dev-hosts.js`**
-(`DEV_HOSTS`) — from which both `apps/web/next.config.js` (`allowedDevOrigins`) and
-`packages/auth/src/index.ts` (`devTrustedOrigins`, as `https://<host>`) derive; the file's
-header documents the contract, including that `EXPO_PUBLIC_AUTH_BASE_URL`
-(apps/mobile/.env) and `BETTER_AUTH_URL`/`NEXT_PUBLIC_BETTER_AUTH_URL` (root .env) must
-all point at the host the current proxy mode serves (`https://sirius.local`). Bypass with
-`PORTLESS=0 bun --cwd=apps/web run dev:app`. The physical-device test runbook lives in
-`docs/HANDOFF-on-device-ai.md`.
+**Local dev URL:** `https://sirius.local`. See the [portless setup and recovery steps](docs/development.md#local-dev-urls-portless). Dev hosts are defined in `packages/auth/dev-hosts.js` (`DEV_HOSTS`), which feeds the web and auth allow-lists. The physical-device test runbook is [HANDOFF-on-device-ai.md](docs/HANDOFF-on-device-ai.md).
 
 **Tests.** Root `bun run test` = `turbo run test` (per-package `bun test`; not every package
 has a suite). Notable suites: the deterministic search harness in `packages/db` (one-time

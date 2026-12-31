@@ -78,21 +78,11 @@ intent): cache extracts on-device so URL drafting can happen fully offline + out
 
 ## Physical-device runbook (added 2026-06-12)
 
-Dev is reachable from a phone via portless **LAN mode**: `https://sirius.local` (mDNS).
-`bun run dev:proxy` now starts the proxy with `--lan` (persisted) and prints the
-phone CA-trust steps. One dev URL everywhere: `apps/mobile/.env` points the dev client
-at `https://sirius.local` (resolves on Mac, simulator, and phone); origins whitelisted
-in `next.config.js` + `packages/auth`.
+See the [physical-device network setup](./development.md#physical-devices) for LAN access, certificate trust, and auth URLs.
 
-**One-time:** `eas device:create` (register the iPhone) → from `apps/mobile`:
-`eas build --profile development-device --platform ios` (requireCommit: clean tree) →
-install from the EAS QR. AirDrop `~/.portless/ca.pem` to the phone → Settings →
-Profile Downloaded → Install → General → About → Certificate Trust Settings → full trust.
+**One-time:** Register the iPhone with `eas device:create`. From `apps/mobile`, run `eas build --profile development-device --platform ios` on a clean, committed tree, then install from the EAS QR code.
 
-**Per session:** `bun run dev:proxy` → `bun run dev` (or `bun run notmobile:dev` +
-`bun --cwd apps/mobile start` — always the package scripts) → open the dev client on the
-phone → scan Metro's QR → sign in (web at `https://sirius.local`; LAN mode serves ONLY
-the `.local` name, and `BETTER_AUTH_URL`/`NEXT_PUBLIC_BETTER_AUTH_URL` must match it).
+**Per session:** [Start web and worker without mobile](./development.md#web-and-worker-without-mobile). In another terminal, run `bun --cwd apps/mobile start --dev-client --lan` to start phone-reachable Metro. Open the installed dev client, scan Metro’s QR code, then sign in.
 
 **Acceptance checklist (in order, using the built-in benches):**
 

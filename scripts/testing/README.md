@@ -33,9 +33,7 @@ non-zero on failure.
    filling only. Anything that needs an assertion (was a submission queued?
    did it complete? did a Post land?) goes through `psql_q` against the row —
    so a UI redesign doesn't break the tests.
-4. **The worker must be running.** Submissions move `pending → processing →
-completed` because the worker daemon polls. `bun dev` from the repo root
-   covers it; `wait-completed.sh` times out if the worker is dead.
+4. **The worker must be running.** Submissions move `pending → processing → completed` because the worker polls. `wait-completed.sh` times out if the worker is down.
 
 ## What's stable, what's fragile
 
@@ -119,20 +117,14 @@ verification link.
 
 - `agent-browser` on `PATH` — `npm i -g agent-browser && agent-browser install`
 - `psql` on `PATH`
-- `bun dev` running from the repo root (web on `:3000`, also at `https://sirius.local` via
-  portless LAN mode — `bun run dev` starts the proxy; `bun run dev:proxy` is the heavier
-  reset — plus the worker). The scripts default `BASE_URL` to `http://localhost:3000`
-  (`creds.example.sh`).
+- Web and worker running. Follow [Web and worker without mobile](../../docs/development.md#web-and-worker-without-mobile); these tests do not need a simulator. `creds.example.sh` defaults `BASE_URL` to `http://localhost:3000`.
 - repo `.env` populated (`DATABASE_URL`, `BETTER_AUTH_SECRET`, `GEMINI_API_KEY`)
 - `scripts/testing/.creds.local` created — copy `creds.example.sh` and fill in
 
 ## Usage
 
 ```bash
-# one terminal — start the stack
-bun dev
-
-# another terminal
+# After starting web and worker in another terminal:
 cp scripts/testing/creds.example.sh scripts/testing/.creds.local
 $EDITOR scripts/testing/.creds.local
 chmod +x scripts/testing/*.sh

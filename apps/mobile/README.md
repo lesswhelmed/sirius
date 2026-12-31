@@ -1,48 +1,16 @@
 # `apps/mobile` — Sirius (Expo / React Native)
 
-The mobile client for **sirius-2-simple** — a content-ingest + AI publishing app.
-Capture URLs, notes, images, or voice memos; they flow into the same ingest queue the
-web app and worker share, get drafted (on-device or by the server's Gemini stage), and
-land as posts. See the repo-root [`CLAUDE.md`](../../CLAUDE.md) for the full pipeline.
+The Lesswhelmed mobile app captures URLs, notes, images, and voice memos. See the [architecture guide](../../docs/architecture.md) for how captures become posts. The app uses Expo, React Native, and Expo Router; see [`package.json`](./package.json) for installed version constraints.
 
-Built with Expo (SDK 56, RN 0.85, New Architecture), `expo-router`, the better-auth Expo
-client, `@tanstack/react-query`, and on-device LLM drafting via `llama.rn`.
+## Routes and AI features
 
-## Tabs & screens
-
-- **Capture** (`(tabs)/composer.tsx`) — stage notes / URLs / images / audio and submit.
-- **Catalog** (`(tabs)/library.tsx`) — your published posts.
-- **Queue** (`(tabs)/queue.tsx`) — submissions moving `pending → processing → done`.
-- **Tree** (`(tabs)/tree.tsx`) — an outline of the analysis taxonomy + focus areas; tap a
-  node to drill into its index of posts. The native counterpart of web's `/space`
-  Observatory, sharing tree/drill logic from [`@repo/embedding-scene`](../../packages/embedding-scene).
-- Detail/utility routes: `post/[slug]`, `space`, `focus`, `llm` (on-device AI chat),
-  `llm-test` (dev draft bench), `shareintent`.
-
-## On-device AI
-
-Notes/URLs/images can be drafted **locally** with `llama.rn` (`src/lib/llm/*`) before
-submitting — privacy + latency, soft-failing to the server's Gemini stage on any error.
-`llama.rn` is pinned at **0.12.4** (root `overrides`); the `verify:native-ai` gate asserts
-the native module is wired before every build. Deep design notes:
-[`docs/HANDOFF-on-device-ai.md`](../../docs/HANDOFF-on-device-ai.md).
+See the [mobile route map](./docs/ROUTES.md) for tabs, screens, and deep links. For which AI features run on the server or on-device, see the [LLM source of truth](../../docs/llm/LLM-SOURCE-OF-TRUTH.md).
 
 ## Develop
 
-Run from the **repo root** (everything reads the root `.env`):
+Use the [development runbook](../../docs/development.md#run-locally) for first-time setup, simulator selection, and the commands for running with or without mobile. If Xcode builds the app but it crashes on launch, see [iOS 27.3 launch crash](../../docs/development.md#ios-273-launch-crash).
 
-```sh
-bun run dev                  # full stack: boots the iOS Simulator, portless proxy, web,
-                             # worker, and this app (native build + Metro). Web at
-                             # https://sirius.local (LAN mode serves ONLY the .local name).
-bun --cwd apps/mobile ios    # fast JS-only escape hatch (skips the clean prebuild)
-bun --cwd apps/mobile start  # Metro / Expo dev server only
-bun --cwd apps/mobile android
-```
-
-`ios/` and `android/` are **gitignored** — regenerated from `app.json` + `bun.lock` by
-`expo prebuild`; never commit them. The everyday `bun run dev` does a clean prebuild only
-when a native input changed, else a fast incremental run.
+Expo prebuild generates `ios/` and `android/`. Both are gitignored; make lasting native changes in tracked configuration or plugins rather than editing generated projects.
 
 ## Release builds (EAS)
 

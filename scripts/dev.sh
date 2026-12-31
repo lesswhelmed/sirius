@@ -11,16 +11,9 @@
 #   1. boot the iOS Simulator (a target for the CA trust + the app launch)
 #   2. ensure the portless proxy is up in LAN mode (only if nothing holds :443)
 #   3. trust the portless CA inside the booted simulator
-#   4. exec `turbo run dev` — web + worker + mobile. The mobile `dev` task runs
-#      `prebuild-if-native-changed.mjs && verify:native-ai && expo run:ios`: it
-#      clean-prebuilds (+ pod install) ONLY when a native input changed (deps,
-#      app.json/plugins, the llama.rn override) or ios/ is missing, else skips
-#      to a fast incremental run — so you don't reinstall Pods every launch. The
-#      native build (on-device-AI / llama.rn JSI bridge baked in + verified)
-#      still FINISHES before Metro/the app. Fast escape hatch for a JS-only
-#      change: `bun --cwd apps/mobile ios` (never prebuilds). JSI bindings live
-#      in the binary, never the JS bundle, so a Metro reload alone can't install
-#      them — that's why the conditional rebuild is the pre-step.
+#   4. exec `turbo run dev` — web + worker + mobile. Mobile conditionally
+#      prebuilds, verifies the native AI module, then builds and installs the
+#      simulator app via dev-ios.sh before starting or reusing Metro.
 #
 # The heavy path — forcing a proxy mode-switch, re-trusting in the macOS store,
 # the one-time iPhone CA-trust runbook — still lives in `bun run dev:proxy`
@@ -33,37 +26,25 @@ cd "$ROOT"
 
 CA_PEM="${PORTLESS_STATE_DIR:-$HOME/.portless}/ca.pem"
 
-booted() { xcrun simctl list devices booted 2>/dev/null | grep -q "(Booted)"; }
-
-# --- 1. iOS Simulator: boot one so the CA trust + app launch have a target ---
-if ! booted; then
-  echo "==> Booting the iOS Simulator…"
-  open -a Simulator
-  for _ in $(seq 1 60); do
-    booted && break
-    sleep 1
-  done
-fi
-if ! booted; then
-  echo "error: no iOS Simulator booted after 60s." >&2
-  echo "       Open Simulator.app manually (or run \`bun --cwd apps/mobile ios\`) and retry." >&2
-  exit 1
-fi
+# --- 1. iOS Simulator: boot the same target the mobile task will use ---
+simulator=$(bash apps/mobile/scripts/dev-ios.sh --boot)
 
 # --- 2. portless proxy: start in LAN mode only if nothing already holds :443 ---
-# LAN mode (.local over mDNS) is persisted by portless across restarts, so a plain
-# start here keeps it. Skipping when :443 is already bound avoids a needless sudo
-# prompt and never silently tears down a running proxy.
-if ! lsof -nP -iTCP:443 -sTCP:LISTEN >/dev/null 2>&1; then
+# A sudo-owned listener can be invisible to lsof run as the dev user.
+if ! nc -z -w 1 127.0.0.1 443 2>/dev/null; then
   echo "==> Starting portless proxy (LAN mode; may prompt for sudo to bind :443)…"
-  portless proxy start --lan
+  portless proxy start --lan --port 443
+  if ! nc -z -w 1 127.0.0.1 443 2>/dev/null; then
+    echo 'error: portless did not bind port 443. Run `bun run dev:proxy` in a terminal and accept the sudo prompt, then retry.' >&2
+    exit 1
+  fi
   portless trust >/dev/null 2>&1 || true
 fi
 
 # --- 3. Trust the portless CA inside the booted simulator (idempotent) ---
 if [ -f "$CA_PEM" ]; then
   echo "==> Trusting portless CA in the booted simulator…"
-  xcrun simctl keychain booted add-root-cert "$CA_PEM" >/dev/null 2>&1 \
+  xcrun simctl keychain "$simulator" add-root-cert "$CA_PEM" >/dev/null 2>&1 \
     || echo "    warn: could not add CA to the simulator (continuing)." >&2
 else
   echo "    warn: portless CA not found at $CA_PEM — run \`bun run dev:proxy\` once." >&2

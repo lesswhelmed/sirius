@@ -57,13 +57,7 @@ q(){ psql "$PSQL_URL" -tAc "$1"; }
 
 ## Environment setup
 
-Full-stack dev (web at `https://sirius.local`, worker daemon, Metro, booted
-iOS Simulator):
-
-```sh
-bun run dev        # run interactively (`! bun run dev`) — portless :443 needs sudo;
-                   # backgrounded it silently falls back to :1355 and breaks auth
-```
+Follow the [development runbook](../development.md#run-locally) to start web and worker for web QA, or the full stack for mobile QA. Verify the selected simulator before running mobile scenarios.
 
 - The **worker must be running** for any ingest scenario — submissions only
   move `pending → processing → completed` because the worker polls.

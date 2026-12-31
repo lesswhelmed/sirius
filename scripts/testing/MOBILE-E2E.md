@@ -14,9 +14,7 @@ the test.
 
 - `agent-device >= 0.14` on `PATH` (`agent-device --version`).
 - iOS Simulator booted; the dev build of **`dev.copt.sirius`** installed (Sirius scheme `siriusapp`).
-- `bun run dev` running from repo root (web on :3000 via portless `https://sirius.local`,
-  Metro on :8081, **and the worker daemon** — submissions only move `pending → processing →
-completed` because the worker polls; check `ps aux | grep "src/index.ts"`).
+- The [full dev stack with iOS](../../docs/development.md#full-stack-with-ios) running, including the worker. Without the worker, submissions stay pending. Follow the runbook to ensure only the intended simulator is booted before running the harness.
 - `psql` on `PATH`; repo `.env` populated (`DATABASE_URL`, `DEV_LOGIN_PASSWORD`, `GEMINI_API_KEY`).
 - Dev user signed in (`<dev account email>` / `$DEV_LOGIN_PASSWORD`), userId
   `OJGsrO3g3QY33Oaj6B59KhHbEQ6p4cGS`.

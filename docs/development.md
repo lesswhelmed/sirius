@@ -1,8 +1,8 @@
 # Development guide
 
-How to run Lesswhelmed locally and work on it. For how the system fits together, see
-[`architecture.md`](./architecture.md). The authoritative agent/dev reference is
-[`../CLAUDE.md`](../CLAUDE.md) (the contributor/agent guide). The code is the source of truth: if this page or `CLAUDE.md` disagrees with it, the code wins.
+This is the runbook for local Lesswhelmed setup, commands, and troubleshooting. For system design, see the [architecture guide](./architecture.md).
+
+When a startup script or default changes, check the task graph and launch path against the code, update this runbook, then have a reviewer follow the steps without relying on prior context. Keep other guides pointed here instead of copying the setup steps.
 
 ## Getting started
 
@@ -11,8 +11,8 @@ Requirements:
 - [bun](https://bun.sh) `1.3.14` (the repo pins it via `packageManager`)
 - PostgreSQL
 - A Gemini API key
-- macOS with Xcode and the iOS Simulator, if you want the full `bun run dev` stack (it boots the Simulator and builds the mobile app)
-- [portless](https://www.npmjs.com/package/portless): installed with the web app's dependencies (`apps/web` devDependency). `bun run dev:proxy` also expects it on your `PATH` (`bun add -g portless`)
+- macOS with Xcode and an installed iOS Simulator runtime, if you want the full `bun run dev` stack
+- [portless](https://www.npmjs.com/package/portless): the web app installs it as a dev dependency. The root proxy wrappers also need `portless` on `PATH` (`bun add -g portless` if needed).
 
 First-time setup:
 
@@ -29,40 +29,64 @@ bun run worker:setup                        # preflight: checks env, generates I
 is gitignored, so typechecking and builds fail until you run it. Run it again after every schema
 change.
 
-Run the stack:
+## Run locally
+
+### Full stack with iOS
+
+On Xcode 27.3, [select an iOS 26.5 simulator first](#ios-273-launch-crash). Then run the stack from the repo root in a terminal that can accept a `sudo` prompt:
 
 ```sh
 bun run dev
 ```
 
-That one command (`scripts/dev.sh`):
+[`scripts/dev.sh`](../scripts/dev.sh) boots the selected simulator, starts portless in LAN mode if nothing answers on `127.0.0.1:443`, and attempts to add the portless certificate authority (CA) to the simulator’s keychain. It then runs Turbo’s dev tasks, including web, worker, and mobile. If the wrapper starts the proxy but port 443 remains unreachable, it exits before starting Turbo.
 
-1. Boots the iOS Simulator if none is booted.
-2. Starts the portless proxy in LAN mode, but only if nothing already holds port 443 (may prompt for `sudo`).
-3. Trusts the portless CA inside the booted Simulator.
-4. Runs `turbo run dev`: web, worker, and mobile together.
+The web app runs at **`https://sirius.local`**. The mobile task checks whether it needs a clean Expo prebuild, verifies the native AI module, then builds for a generic iOS Simulator destination. [`dev-ios.sh`](../apps/mobile/scripts/dev-ios.sh) installs the app, starts Metro on port 8081 (or reuses Metro for this checkout), and sends a launch link to the selected simulator.
 
-The web app is then at **`https://sirius.local`**. The mobile dev task rebuilds the native app
-(clean prebuild plus `pod install`) only when a native input changed (dependencies,
-`app.json`/plugins, the `llama.rn` override) or `apps/mobile/ios/` is missing; otherwise it does a
-fast incremental build. Either way the native build finishes before Metro starts.
+Tap **Open** if iOS asks for confirmation. If the link doesn’t open the app, launch **Lesswhelmed** from the simulator’s Home Screen. In the Expo launcher, select `http://127.0.0.1:8081` or enter it manually. To verify the app loaded, sign in with a verified local account, finish setup if prompted, and tap **Catalog**.
 
-Run `bun run dev` in an interactive terminal. If it can't answer the `sudo` prompt for port 443,
-portless falls back to another port and sign-in breaks.
-
-Narrower ways to run things:
+**Do not press `i` in Turbo.** When the mobile wrapper starts a new Metro process, it redirects standard input from `/dev/null`. Expo prints its keyboard shortcuts, but they are disabled even in Turbo’s interactive view. Use the simulator window to interact with the app. With Xcode 27.3, open DeviceHub if the window is not visible:
 
 ```sh
-bun run dev:stack                # raw `turbo run dev`: no Simulator boot, no proxy or CA prep
-bun run worker:dev               # just the ingest worker, with --watch
-turbo dev --filter=web           # just the web app (also --filter=worker, --filter=mobile)
-bun --cwd apps/mobile ios        # fast mobile run: skips the native-change check and verify:native-ai (still prebuilds if ios/ is missing)
-bun --cwd apps/mobile android    # Android emulator
-PORTLESS=0 bun --cwd=apps/web run dev:app   # web on plain http://localhost:3000, no proxy
+open -a "$(xcode-select -p)/../Applications/DeviceHub.app"
 ```
 
-The mobile app reads its own `apps/mobile/.env`, not the repo-root `.env`. Keep
-`EXPO_PUBLIC_AUTH_BASE_URL=https://sirius.local` there.
+The mobile app reads `apps/mobile/.env`, not the repo-root `.env`. Set `EXPO_PUBLIC_AUTH_BASE_URL=https://sirius.local`.
+
+### iOS 27.3 launch crash
+
+With Xcode 27.3 (build `27C47`), the native build installed on iOS 27.3, but UIKit refused to launch it: `UIScene life cycle is required for apps built with this SDK`. The same build loaded the Lesswhelmed Catalog on **Sirius 6.5 Plus (iOS 26.5)**. This is a native launch failure, not a Metro, portless, or backend issue. Restarting the stack won’t fix it.
+
+Until the app adopts the scene lifecycle, use iOS 26.5 for local mobile work:
+
+1. Stop the current `bun run dev` with **Ctrl+C** if it already targeted another simulator.
+2. Use `xcrun simctl list devices available` to find an iPhone under **iOS 26.5**. If the runtime is missing, install it through Xcode.
+3. Boot that device and make it the only booted iOS simulator before rerunning `bun run dev`. The wrapper picks the first booted iOS simulator; it does not prefer a runtime or accept a device argument. Shut down only other simulators you can safely interrupt. Use the device window or run `xcrun simctl bootstatus ios_26_5_device_uuid -b` with the UUID from step 2. Confirm the selection with `xcrun simctl list devices booted`.
+
+This is a local simulator workaround, not validation of an App Store build. See the [scene migration plan](./ios-scene-migration-plan.md) for the proposed native fix and release test gates.
+
+### Web and worker without mobile
+
+Stop any existing dev stack first to avoid competing for port 3000 or running a second worker. If you don’t already have the [LAN proxy](#local-dev-urls-portless) on port 443, set it up with `bun run dev:proxy` from an interactive terminal. That command restarts the proxy but does not boot a simulator.
+
+```sh
+bun run dev:stack --filter=web --filter=worker
+```
+
+This starts only web and worker. Once the web server is ready, open `https://sirius.local` before testing sign-in. If portless reports a fallback port such as 1355, stop the dev tasks and rerun `bun run dev:proxy`, accepting the `sudo` prompt. If port 443 belongs to another service, resolve the conflict before retrying.
+
+The unfiltered `bun run dev:stack` still runs the mobile task, which can boot a simulator; it skips only the root wrapper’s setup.
+
+Other task-specific commands:
+
+| Command | What it runs |
+| --- | --- |
+| `bun run worker:dev` | Worker with file watching |
+| `bun run dev:stack --filter=web` | Web through portless; prepare the proxy as above |
+| `bun --cwd apps/mobile dev` | Mobile simulator build with native checks; prepare the backend and simulator CA trust separately |
+| `bun --cwd apps/mobile ios` | Raw Expo iOS build with Expo’s own device detection; skips the repo’s native preflight |
+| `bun --cwd apps/mobile android` | Expo Android build |
+| `PORTLESS=0 bun --cwd=apps/web run dev:app` | Web directly on `http://localhost:3000`; auth settings must match the URL you use |
 
 ## Local dev URLs (portless)
 
@@ -124,8 +148,7 @@ Run from the repo root unless noted.
 
 | Command | What it does |
 | --- | --- |
-| `bun run dev` | Full local stack: Simulator, proxy, CA trust, then web + worker + mobile |
-| `bun run dev:stack` | Raw `turbo run dev`, no Simulator or proxy prep |
+| Dev commands | See [Run locally](#run-locally) for the full stack, web and worker, or individual apps |
 | `bun run dev:proxy` | Restart portless in LAN mode, re-trust the CA, print the iPhone trust steps |
 | `bun run build` | turbo build, all packages |
 | `bun run lint` | ESLint per package, `--max-warnings 0` (mobile uses `expo lint`) |
@@ -291,7 +314,7 @@ one). Server setup, Caddy, and the full runbook are in [`../DEPLOY.md`](../DEPLO
 - **Test coverage is partial.** There are suites (see [Tests](#command-reference)), but not every package has one.
 - **No publish history.** The worker writes posts straight to Postgres, so there is no PR review or git audit trail. This is by design.
 - **Instagram and X ingest need a paid Apify plan.** Other URL ingest works without it.
-- **The full `bun run dev` stack assumes macOS.** It boots the iOS Simulator and builds the iOS app. Use `bun run dev:stack` or per-app filters elsewhere.
+- **The full dev stack requires macOS.** To skip the iOS build, use [Web and worker without mobile](#web-and-worker-without-mobile).
 - **The post type is forced by the worker.** Routing is by input kind; the model can't choose the type.
 - **Auth rate limiting is production-only.** Dev has no auth rate limits.
 - **`apps/docs` is a vestigial Turborepo stub.** It isn't part of the product.

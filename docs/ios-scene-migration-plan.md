@@ -1,0 +1,16 @@
+# Plan: launch Lesswhelmed on iOS 27.3
+
+**Status: proposed.** This plan does not change the app. Use the [development runbook](./development.md#ios-273-launch-crash) for the current simulator workaround.
+
+## Recommendation
+
+Test the latest compatible Expo SDK 57 patch. Add a matching `expo-build-properties` version that supports [`ios.enableSceneSupport: true`](https://expo.fyi/ios-scene-lifecycle), then enable it in `apps/mobile/app.json`. The opt-in requires Expo 57.0.23 or later. Use SDK 58’s default scene template if SDK 57 fails an integration gate below. [Apple’s migration note](https://developer.apple.com/documentation/technotes/tn3187-migrating-to-the-uikit-scene-based-life-cycle) confirms that one scene is sufficient; adding a manifest alone does not migrate window startup or event delivery.
+
+## Implementation and review loop
+
+1. **Capture the failing baseline.** Record the Xcode version, app binary’s linked SDK, built app plist, and UIKit launch log on iOS 27.3. Keep iOS 26.5 as a control using the same binary. Build and install success are not launch success.
+2. **Generate native code from tracked configuration.** Align `apps/mobile/package.json`, the repo’s Expo and React overrides, and `bun.lock`. Select the matching [`expo-share-intent` major](https://github.com/achorein/expo-share-intent#versioning). Inspect the installed Expo template, then clean-prebuild a scratch copy twice. Review the generated host scene configuration and confirm the old window startup is gone. Verify the cookie-hardening and Capture Intent plugins, share extension and App Group, URL schemes, and the native AI build gate. Check that native-change detection covers the lockfile, plugins, and intent sources. Fix proven generation gaps in tracked config or a config plugin, not in gitignored `ios/` files.
+3. **Run the same Xcode 27.3 Debug build on both runtimes.** Verify cold icon launch, background and resume, and dev-client launch via Metro until the Catalog appears. Test that cold and warm `siriusapp://` links route once, including sign-in callbacks and password reset. Test sharing text, a Safari URL, and multiple photos, then share again after resuming. Check that there is no black screen, duplicate React root, or duplicate share sheet. If a gate fails, capture the exact runtime, app build, and reproduction, then review and retest the affected gates before proceeding.
+4. **Verify a signed Release build separately.** Use a production-like physical-device build without Metro. Verify the actual linked Xcode 27.x SDK; a passing build linked with an older SDK does not prove the hard launch requirement is met. Check cold launch, auth, share extension, Shortcuts, native AI module, and update fingerprint. Test headless outbox replay through `src/lib/outbox-task.ts` and scene reconnect on hardware: Expo tracks [background startup without a scene](https://github.com/expo/expo/issues/52878) and [duplicate roots on reconnect](https://github.com/expo/expo/issues/55145). Do not infer that either path works from the Catalog smoke test.
+
+End the loop only after the original launch failure turns green and the regression checks pass, or report a concrete blocker with evidence. Store submission and OTA rollout are out of scope.
